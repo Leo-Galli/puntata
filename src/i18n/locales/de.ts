@@ -11,6 +11,15 @@ export const de: Messages = {
     rules: 'Regeln',
     shortcutsHint: 'Drucke ? fur Tastenkuerzel',
   },
+  themes: {
+    title: 'Thema waehlen',
+    subtitle: '{n} Fragensets bereit',
+    search: 'Thema oder Kategorie suchen',
+    random: 'Zufallig (alle)',
+    randomHint: 'Kategorien aus allen Sets mischen',
+    empty: 'Kein Thema gefunden.',
+    back: 'Zurueck',
+  },
   setup: {
     title: 'Neues Spiel',
     teams: 'Teams',
@@ -22,6 +31,8 @@ export const de: Messages = {
     categories: 'Kategorien',
     questionSet: 'Fragensatz',
     randomBoard: 'Zufaellig (alle Saetze)',
+    selectedTheme: 'Gewaehltes Thema',
+    changeTheme: 'Thema aendern',
     timer: 'Timer (Sekunden, 0 = aus)',
     timerOff: 'Aus',
     timerHint: '0 = kein Limit. 10 bis 120 Sekunden pro Frage einstellen.',
@@ -62,6 +73,8 @@ export const de: Messages = {
     answer: 'Antwort',
     correct: 'Richtig (C)',
     wrong: 'Falsch (S)',
+    correctPts: 'Richtig (+{n})',
+    wrongPts: 'Falsch (-{n})',
     pauseTimer: 'Timer pausieren',
     resumeTimer: 'Timer fortsetzen',
     trueLabel: 'Wahr',
@@ -74,6 +87,8 @@ export const de: Messages = {
     incorrect: 'Falsche Antwort',
     answer: 'Antwort',
     continue: 'Weiter',
+    gained: '+{n} Punkte',
+    lost: '-{n} Punkte',
   },
   steal: {
     title: 'Klauen',
@@ -173,6 +188,7 @@ export const de: Messages = {
   },
   common: {
     points: 'Punkte',
+    questions: 'Fragen',
     close: 'Schliessen',
   },
 }

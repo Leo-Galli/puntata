@@ -11,6 +11,15 @@ export const pl: Messages = {
     rules: 'Zasady',
     shortcutsHint: 'Nacisnij ? aby zobaczyc skroty klawiszowe',
   },
+  themes: {
+    title: 'Wybierz temat',
+    subtitle: '{n} zestawow pytan gotowych',
+    search: 'Szukaj tematu lub kategorii',
+    random: 'Losowo (wszystkie)',
+    randomHint: 'Losuj kategorie ze wszystkich zestawow',
+    empty: 'Nie znaleziono tematu.',
+    back: 'Wstecz',
+  },
   setup: {
     title: 'Nowa gra',
     teams: 'Druzyny',
@@ -22,6 +31,8 @@ export const pl: Messages = {
     categories: 'Kategorie',
     questionSet: 'Zestaw pytan',
     randomBoard: 'Losowo (wszystkie zestawy)',
+    selectedTheme: 'Wybrany temat',
+    changeTheme: 'Zmien temat',
     timer: 'Stoper (sekundy, 0 = wylaczony)',
     timerOff: 'Wylaczony',
     timerHint: '0 = bez limitu. Ustaw od 10 do 120 sekund na pytanie.',
@@ -62,6 +73,8 @@ export const pl: Messages = {
     answer: 'Odpowiedz',
     correct: 'Trafione (C)',
     wrong: 'Bledne (S)',
+    correctPts: 'Trafione (+{n})',
+    wrongPts: 'Bledne (-{n})',
     pauseTimer: 'Wstrzymaj stoper',
     resumeTimer: 'Wznow stoper',
     trueLabel: 'Prawda',
@@ -74,6 +87,8 @@ export const pl: Messages = {
     incorrect: 'Bledna odpowiedz',
     answer: 'Odpowiedz',
     continue: 'Dalej',
+    gained: '+{n} punktow',
+    lost: '-{n} punktow',
   },
   steal: {
     title: 'Przejecie',
@@ -173,6 +188,7 @@ export const pl: Messages = {
   },
   common: {
     points: 'punktow',
+    questions: 'pytan',
     close: 'Zamknij',
   },
 }

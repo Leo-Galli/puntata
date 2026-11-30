@@ -11,6 +11,15 @@ export const nl: Messages = {
     rules: 'Regels',
     shortcutsHint: 'Druk op ? voor sneltoetsen',
   },
+  themes: {
+    title: 'Kies een thema',
+    subtitle: '{n} vragensets klaar',
+    search: 'Zoek thema of categorie',
+    random: 'Willekeurig (alle)',
+    randomHint: 'Mix categorieen uit alle sets',
+    empty: 'Geen thema gevonden.',
+    back: 'Terug',
+  },
   setup: {
     title: 'Nieuw spel',
     teams: 'Teams',
@@ -22,6 +31,8 @@ export const nl: Messages = {
     categories: 'Categorieen',
     questionSet: 'Vragenset',
     randomBoard: 'Willekeurig (alle sets)',
+    selectedTheme: 'Gekozen thema',
+    changeTheme: 'Thema wijzigen',
     timer: 'Timer (seconden, 0 = uit)',
     timerOff: 'Uit',
     timerHint: '0 = geen limiet. Stel 10 tot 120 seconden per vraag in.',
@@ -62,6 +73,8 @@ export const nl: Messages = {
     answer: 'Antwoord',
     correct: 'Goed (C)',
     wrong: 'Fout (S)',
+    correctPts: 'Goed (+{n})',
+    wrongPts: 'Fout (-{n})',
     pauseTimer: 'Timer pauzeren',
     resumeTimer: 'Timer hervatten',
     trueLabel: 'Waar',
@@ -74,6 +87,8 @@ export const nl: Messages = {
     incorrect: 'Fout antwoord',
     answer: 'Antwoord',
     continue: 'Verder',
+    gained: '+{n} punten',
+    lost: '-{n} punten',
   },
   steal: {
     title: 'Stelen',
@@ -173,6 +188,7 @@ export const nl: Messages = {
   },
   common: {
     points: 'punten',
+    questions: 'vragen',
     close: 'Sluiten',
   },
 }

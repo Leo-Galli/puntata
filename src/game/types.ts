@@ -85,6 +85,7 @@ export interface GameSettings {
 
 export type Phase =
   | 'home'
+  | 'themes'
   | 'setup'
   | 'board'
   | 'question'
@@ -122,6 +123,8 @@ export interface GameState {
   turnIndex: number
   board: Record<BoardCell, CellState>
   questionSetId?: string
+  // Chosen on the theme screen before setup ('random' or a set id).
+  setupSetId?: string
   settings: GameSettings
   phase: Phase
   previousPhase?: Phase

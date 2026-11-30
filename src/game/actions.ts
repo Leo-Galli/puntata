@@ -37,6 +37,8 @@ export type Action =
   // Rematch: keep teams, reset scores/stats and load a fresh board.
   | { type: 'RIVINCITA'; board: Record<BoardCell, CellState>; questionSetId?: string }
   | { type: 'SET_PHASE'; phase: Phase }
+  // Picks a theme (or random) then opens setup.
+  | { type: 'SELECT_THEME'; setId: string }
   // Keyboard focus on the board; does not affect game history.
   | { type: 'SELECT_BOARD_CELL_FOCUS'; cellKey?: BoardCell }
   // Patch settings without resetting the game (mute, volume, animation).

@@ -11,6 +11,15 @@ export const ro: Messages = {
     rules: 'Reguli',
     shortcutsHint: 'Apasa ? pentru scurtaturi de la tastatura',
   },
+  themes: {
+    title: 'Alege tema',
+    subtitle: '{n} seturi de intrebari gata',
+    search: 'Cauta tema sau categorie',
+    random: 'Aleator (toate)',
+    randomHint: 'Amesteca categorii din toate seturile',
+    empty: 'Nicio tema gasita.',
+    back: 'Inapoi',
+  },
   setup: {
     title: 'Joc nou',
     teams: 'Echipe',
@@ -22,6 +31,8 @@ export const ro: Messages = {
     categories: 'Categorii',
     questionSet: 'Set de intrebari',
     randomBoard: 'Aleator (toate seturile)',
+    selectedTheme: 'Tema aleasa',
+    changeTheme: 'Schimba tema',
     timer: 'Cronometru (secunde, 0 = oprit)',
     timerOff: 'Oprit',
     timerHint: '0 = fara limita. Seteaza intre 10 si 120 secunde pe intrebare.',
@@ -62,6 +73,8 @@ export const ro: Messages = {
     answer: 'Raspuns',
     correct: 'Corect (C)',
     wrong: 'Gresit (S)',
+    correctPts: 'Corect (+{n})',
+    wrongPts: 'Gresit (-{n})',
     pauseTimer: 'Opreste cronometrul',
     resumeTimer: 'Reia cronometrul',
     trueLabel: 'Adevarat',
@@ -74,6 +87,8 @@ export const ro: Messages = {
     incorrect: 'Raspuns gresit',
     answer: 'Raspuns',
     continue: 'Continua',
+    gained: '+{n} puncte',
+    lost: '-{n} puncte',
   },
   steal: {
     title: 'Furt',
@@ -173,6 +188,7 @@ export const ro: Messages = {
   },
   common: {
     points: 'puncte',
+    questions: 'intrebari',
     close: 'Inchide',
   },
 }

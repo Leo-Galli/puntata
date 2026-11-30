@@ -12,26 +12,17 @@ Interfaccia curata (non traduzione automatica) in **11 lingue**:
 
 Italiano, English, Espanol, Francais, Deutsch, Portugues, Nederlands, Polski, Romana, Svenska, Catala.
 
-Selettore in home e in Impostazioni. Le domande restano nella lingua del set scelto.
+Selettore in home e in Impostazioni. I **200 temi** di domande sono localizzati nelle stesse 11 lingue.
 
 ## Domande e temi
 
-**10 set** inclusi (**400 domande**), ciascuno con 8 categorie x 5 valori:
+**200 set** (8 categorie x 5 valori = **40 domande** ciascuno), scegliibili dalla pagina temi all'avvio di una nuova partita. Aree: geografia, scienza, spazio, storia, sport, cucina, animali, tech, arte, letteratura, matematica, cinema, musica, invenzioni.
 
-| Set | Temi |
-| --- | --- |
-| **Classico** / **Sfida** | Informatica, Storia, Scienze, Geografia, Sport, Cinema, Musica, Letteratura |
-| **Cultura** | Arte, Mitologia, Cucina, Moda, Filosofia, Economia, Astronomia, Natura |
-| **Pop** | Videogiochi, Anime, Social, Fumetti, Teatro, Invenzioni, Matematica, Lingue |
-| **Mondo** | Capitali, Monumenti, Oceani, Animali, Clima, Trasporti, Architettura, Festival |
-| **STEM** | Fisica, Chimica, Biologia, Matematica, Ingegneria, Medicina, Ambiente, Spazio |
-| **Epoche** | Roma, Medioevo, Rinascimento, Eta moderna, Novecento, Esplorazioni, Rivoluzioni, Guerre mondiali |
-| **Media** | Fotografia, Pubblicita, Podcast, Giornalismo, Creator, YA, Fiction audio, Design grafico |
-| **Italia** | Regioni, Citta, Cucina regionale, Dialetti, Sport, Cinema, Musica, Simboli |
-| **Classic EN** | Same 8 school themes, written in English |
-
+- Flusso: Home -> Scegli tema -> Setup squadre/timer/regole -> Tabellone.
+- Giusta = +puntata, sbagliata = -puntata (mostrato sui pulsanti e a fine domanda).
 - Editor in-app: crea, modifica, importa ed esporta set JSON (`localStorage`).
 - Formato: [docs/questions-format.md](docs/questions-format.md).
+- Rigenera il bank: `node scripts/gen-bank.mjs`.
 
 ## Regole del gioco
 

@@ -16,6 +16,15 @@ export interface Messages {
     rules: string
     shortcutsHint: string
   }
+  themes: {
+    title: string
+    subtitle: string
+    search: string
+    random: string
+    randomHint: string
+    empty: string
+    back: string
+  }
   setup: {
     title: string
     teams: string
@@ -27,6 +36,8 @@ export interface Messages {
     categories: string
     questionSet: string
     randomBoard: string
+    selectedTheme: string
+    changeTheme: string
     timer: string
     timerOff: string
     timerHint: string
@@ -67,6 +78,8 @@ export interface Messages {
     answer: string
     correct: string
     wrong: string
+    correctPts: string
+    wrongPts: string
     pauseTimer: string
     resumeTimer: string
     trueLabel: string
@@ -79,6 +92,8 @@ export interface Messages {
     incorrect: string
     answer: string
     continue: string
+    gained: string
+    lost: string
   }
   steal: {
     title: string
@@ -164,6 +179,7 @@ export interface Messages {
   }
   common: {
     points: string
+    questions: string
     close: string
   }
 }

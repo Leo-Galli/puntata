@@ -11,6 +11,15 @@ export const en: Messages = {
     rules: 'Rules',
     shortcutsHint: 'Press ? for keyboard shortcuts',
   },
+  themes: {
+    title: 'Pick a theme',
+    subtitle: '{n} question sets ready',
+    search: 'Search theme or category',
+    random: 'Random (all themes)',
+    randomHint: 'Mix categories from every set',
+    empty: 'No themes found.',
+    back: 'Back',
+  },
   setup: {
     title: 'New game',
     teams: 'Teams',
@@ -22,6 +31,8 @@ export const en: Messages = {
     categories: 'Categories',
     questionSet: 'Question set',
     randomBoard: 'Random (all sets)',
+    selectedTheme: 'Selected theme',
+    changeTheme: 'Change theme',
     timer: 'Timer (seconds, 0 = off)',
     timerOff: 'Off',
     timerHint: '0 = no limit. Set 10-120 seconds per question.',
@@ -62,6 +73,8 @@ export const en: Messages = {
     answer: 'Answer',
     correct: 'Correct (C)',
     wrong: 'Wrong (S)',
+    correctPts: 'Correct (+{n})',
+    wrongPts: 'Wrong (-{n})',
     pauseTimer: 'Pause timer',
     resumeTimer: 'Resume timer',
     trueLabel: 'True',
@@ -74,6 +87,8 @@ export const en: Messages = {
     incorrect: 'Wrong answer',
     answer: 'Answer',
     continue: 'Continue',
+    gained: '+{n} points',
+    lost: '-{n} points',
   },
   steal: {
     title: 'Steal',
@@ -173,6 +188,7 @@ export const en: Messages = {
   },
   common: {
     points: 'points',
+    questions: 'questions',
     close: 'Close',
   },
 }

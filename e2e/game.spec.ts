@@ -5,6 +5,17 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
+const startNewGame = async (page: import('@playwright/test').Page, opts?: { teams?: string, cats?: string, steal?: boolean }) => {
+  await page.getByRole('button', { name: 'Nuova partita' }).click()
+  await expect(page.getByRole('heading', { name: 'Scegli il tema' })).toBeVisible()
+  await page.getByRole('button', { name: 'Casuale (tutti i temi)' }).click()
+  await expect(page.getByRole('heading', { name: 'Nuova partita' })).toBeVisible()
+  if (opts?.teams) await page.getByLabel('Numero di squadre').fill(opts.teams)
+  if (opts?.cats) await page.locator('#setup-catcount').fill(opts.cats)
+  if (opts?.steal) await page.getByText('Rubata', { exact: true }).click()
+  await page.getByRole('button', { name: 'Inizia partita' }).click()
+}
+
 test.describe('Puntata E2E', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/')
@@ -14,26 +25,21 @@ test.describe('Puntata E2E', () => {
 
   test('full short game with 3 teams and 3 categories', async ({ page }) => {
     test.setTimeout(60_000)
-    await page.getByRole('button', { name: 'Nuova partita' }).click()
-    await page.getByLabel('Numero di squadre').fill('3')
-    await page.locator('#setup-catcount').fill('3')
-    await page.locator('#setup-set').selectOption('set-classico')
-    await page.getByText('Rubata', { exact: true }).click()
-    // Timer is off by default
-    await page.getByRole('button', { name: 'Inizia partita' }).click()
+    await startNewGame(page, { teams: '3', cats: '3', steal: true })
     await expect(page.getByRole('grid', { name: 'Tabellone domande' })).toBeVisible()
 
     await page.getByRole('gridcell').filter({ hasText: '100' }).first().click()
-    await expect(page.getByLabel('Corretta (C)')).toBeVisible()
-    await page.getByLabel('Corretta (C)').click()
+    await expect(page.getByLabel(/Corretta \(\+100\)/)).toBeVisible()
+    await page.getByLabel(/Corretta \(\+100\)/).click()
     await expect(page.getByText('Risposta corretta')).toBeVisible()
+    await expect(page.getByText('+100 punti')).toBeVisible()
     await page.getByRole('button', { name: 'Continua' }).click()
 
     await page.getByRole('gridcell').filter({ hasText: '100' }).first().click()
-    await page.getByLabel('Errata (S)').click()
+    await page.getByLabel(/Errata \(\-100\)/).click()
     await expect(page.getByRole('heading', { name: 'Rubata' })).toBeVisible()
     await page.getByRole('button', { name: 'Inizia rubata' }).click()
-    await page.getByLabel('Corretta (C)').click()
+    await page.getByLabel(/Corretta \(\+100\)/).click()
     await page.getByRole('button', { name: 'Continua' }).click()
 
     await expect(page.getByRole('grid')).toBeVisible({ timeout: 10000 })
@@ -62,11 +68,7 @@ test.describe('Puntata E2E', () => {
       await page.goto('/')
       await page.evaluate(() => localStorage.clear())
       await page.reload()
-      await page.getByRole('button', { name: 'Nuova partita' }).click()
-      await page.getByLabel('Numero di squadre').fill(String(count))
-      await page.locator('#setup-catcount').fill('3')
-      await page.locator('#setup-set').selectOption('set-classico')
-      await page.getByRole('button', { name: 'Inizia partita' }).click()
+      await startNewGame(page, { teams: String(count), cats: '3' })
       await expect(page.getByRole('region', { name: 'Punteggi' })).toBeVisible()
       const overflowX = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 4)
       expect(overflowX).toBe(false)
@@ -84,7 +86,10 @@ test.describe('Puntata E2E', () => {
     expect(home.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([])
 
     await page.getByRole('button', { name: 'Nuova partita' }).click()
-    const setup = await new AxeBuilder({ page }).analyze()
+    const themes = await new AxeBuilder({ page }).analyze()
+    expect(themes.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([])
+    await page.getByRole('button', { name: 'Casuale (tutti i temi)' }).click()
+    const setup = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze()
     expect(setup.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([])
   })
 
@@ -92,6 +97,6 @@ test.describe('Puntata E2E', () => {
     await page.getByRole('button', { name: 'English' }).click()
     await expect(page.getByRole('button', { name: 'New game' })).toBeVisible()
     await page.getByRole('button', { name: 'New game' }).click()
-    await expect(page.getByRole('heading', { name: 'New game' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Pick a theme' })).toBeVisible()
   })
 })

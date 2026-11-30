@@ -11,6 +11,15 @@ export const sv: Messages = {
     rules: 'Regler',
     shortcutsHint: 'Tryck ? for tangentgenvagar',
   },
+  themes: {
+    title: 'Valj tema',
+    subtitle: '{n} fragset redo',
+    search: 'Sok tema eller kategori',
+    random: 'Slumpmassigt (alla)',
+    randomHint: 'Blanda kategorier fran alla set',
+    empty: 'Inget tema hittades.',
+    back: 'Tillbaka',
+  },
   setup: {
     title: 'Nytt spel',
     teams: 'Lag',
@@ -22,6 +31,8 @@ export const sv: Messages = {
     categories: 'Kategorier',
     questionSet: 'Frageset',
     randomBoard: 'Slumpat (alla set)',
+    selectedTheme: 'Valt tema',
+    changeTheme: 'Byt tema',
     timer: 'Timer (sekunder, 0 = av)',
     timerOff: 'Av',
     timerHint: '0 = ingen tidsgrans. Stall in 10 till 120 sekunder per fraga.',
@@ -62,6 +73,8 @@ export const sv: Messages = {
     answer: 'Svar',
     correct: 'Ratt (C)',
     wrong: 'Fel (S)',
+    correctPts: 'Ratt (+{n})',
+    wrongPts: 'Fel (-{n})',
     pauseTimer: 'Pausa timer',
     resumeTimer: 'Fortsatt timer',
     trueLabel: 'Sant',
@@ -74,6 +87,8 @@ export const sv: Messages = {
     incorrect: 'Fel svar',
     answer: 'Svar',
     continue: 'Fortsatt',
+    gained: '+{n} poang',
+    lost: '-{n} poang',
   },
   steal: {
     title: 'Stjal',
@@ -173,6 +188,7 @@ export const sv: Messages = {
   },
   common: {
     points: 'poang',
+    questions: 'fragor',
     close: 'Stang',
   },
 }

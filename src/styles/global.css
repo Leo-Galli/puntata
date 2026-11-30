@@ -708,11 +708,126 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .reveal-result--correct { color: var(--color-correct); }
 .reveal-result--wrong { color: var(--color-wrong); }
 
+.reveal-delta {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.reveal-delta--up { color: var(--color-correct); }
+.reveal-delta--down { color: var(--color-wrong); }
+
 .reveal-answer,
 .reveal-explanation {
   max-width: 40rem;
   margin-inline: auto;
   text-align: center;
+}
+
+.themes-screen {
+  flex: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 20px 40px;
+  max-width: 1100px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.themes-header {
+  text-align: center;
+  display: grid;
+  gap: 10px;
+}
+
+.themes-sub {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+.themes-search input {
+  width: min(420px, 100%);
+  margin-inline: auto;
+  display: block;
+}
+
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.theme-card {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: 16px 16px 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background:
+    linear-gradient(160deg, rgba(36, 78, 150, 0.45), rgba(8, 24, 52, 0.85)),
+    radial-gradient(circle at 20% 0%, rgba(255, 213, 74, 0.12), transparent 55%);
+  color: var(--color-text);
+  min-height: 118px;
+  transition: border-color var(--duration-fast), transform var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.theme-card:hover,
+.theme-card:focus-visible {
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  outline: none;
+}
+
+.theme-card--random {
+  border-color: rgba(255, 213, 74, 0.45);
+  background:
+    linear-gradient(160deg, rgba(255, 213, 74, 0.18), rgba(8, 24, 52, 0.9)),
+    radial-gradient(circle at 80% 0%, rgba(74, 240, 176, 0.12), transparent 50%);
+}
+
+.theme-card-name {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 1.15rem;
+  color: var(--color-gold);
+}
+
+.theme-card-meta,
+.theme-card-count {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.themes-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.themes-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.setup-theme-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.setup-theme-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-gold);
 }
 
 .reveal-answer-label {

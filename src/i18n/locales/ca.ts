@@ -11,6 +11,15 @@ export const ca: Messages = {
     rules: 'Regles',
     shortcutsHint: 'Prem ? per veure les dreceres de teclat',
   },
+  themes: {
+    title: 'Tria el tema',
+    subtitle: '{n} conjunts de preguntes a punt',
+    search: 'Cerca tema o categoria',
+    random: 'Aleatori (tots)',
+    randomHint: 'Barreja categories de tots els conjunts',
+    empty: 'Cap tema trobat.',
+    back: 'Enrere',
+  },
   setup: {
     title: 'Partida nova',
     teams: 'Equips',
@@ -22,6 +31,8 @@ export const ca: Messages = {
     categories: 'Categories',
     questionSet: 'Conjunt de preguntes',
     randomBoard: 'Aleatori (tots els conjunts)',
+    selectedTheme: 'Tema triat',
+    changeTheme: 'Canvia el tema',
     timer: 'Temporitzador (segons, 0 = desactivat)',
     timerOff: 'Desactivat',
     timerHint: '0 = sense limit. Configura entre 10 i 120 segons per pregunta.',
@@ -62,6 +73,8 @@ export const ca: Messages = {
     answer: 'Resposta',
     correct: 'Correcta (C)',
     wrong: 'Incorrecta (S)',
+    correctPts: 'Correcta (+{n})',
+    wrongPts: 'Incorrecta (-{n})',
     pauseTimer: 'Pausar temporitzador',
     resumeTimer: 'Reprendre temporitzador',
     trueLabel: 'Cert',
@@ -74,6 +87,8 @@ export const ca: Messages = {
     incorrect: 'Resposta incorrecta',
     answer: 'Resposta',
     continue: 'Continuar',
+    gained: '+{n} punts',
+    lost: '-{n} punts',
   },
   steal: {
     title: 'Robatori',
@@ -173,6 +188,7 @@ export const ca: Messages = {
   },
   common: {
     points: 'punts',
+    questions: 'preguntes',
     close: 'Tancar',
   },
 }

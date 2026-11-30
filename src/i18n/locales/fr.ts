@@ -11,6 +11,15 @@ export const fr: Messages = {
     rules: 'Regles',
     shortcutsHint: 'Appuyez sur ? pour les raccourcis clavier',
   },
+  themes: {
+    title: 'Choisir le theme',
+    subtitle: '{n} series de questions pretes',
+    search: 'Chercher theme ou categorie',
+    random: 'Aleatoire (tous)',
+    randomHint: 'Melange des categories de toutes les series',
+    empty: 'Aucun theme trouve.',
+    back: 'Retour',
+  },
   setup: {
     title: 'Nouvelle partie',
     teams: 'Equipes',
@@ -22,6 +31,8 @@ export const fr: Messages = {
     categories: 'Categories',
     questionSet: 'Jeu de questions',
     randomBoard: 'Aleatoire (tous les jeux)',
+    selectedTheme: 'Theme choisi',
+    changeTheme: 'Changer de theme',
     timer: 'Minuteur (secondes, 0 = desactive)',
     timerOff: 'Desactive',
     timerHint: '0 = pas de limite. Regle entre 10 et 120 secondes par question.',
@@ -62,6 +73,8 @@ export const fr: Messages = {
     answer: 'Reponse',
     correct: 'Correct (C)',
     wrong: 'Incorrect (S)',
+    correctPts: 'Correct (+{n})',
+    wrongPts: 'Incorrect (-{n})',
     pauseTimer: 'Pause minuteur',
     resumeTimer: 'Reprendre minuteur',
     trueLabel: 'Vrai',
@@ -74,6 +87,8 @@ export const fr: Messages = {
     incorrect: 'Mauvaise reponse',
     answer: 'Reponse',
     continue: 'Continuer',
+    gained: '+{n} points',
+    lost: '-{n} points',
   },
   steal: {
     title: 'Vol',
@@ -173,6 +188,7 @@ export const fr: Messages = {
   },
   common: {
     points: 'points',
+    questions: 'questions',
     close: 'Fermer',
   },
 }

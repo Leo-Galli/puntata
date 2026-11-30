@@ -1,9 +1,10 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { GameProvider, useGameStore } from './hooks/useGameStore.ts'
 import { useKeyboard } from './hooks/useKeyboard.ts'
-import { I18nProvider } from './i18n/I18nContext.tsx'
-import { BUNDLED_SETS } from './data/sets/index.ts'
+import { I18nProvider, useI18n } from './i18n/I18nContext.tsx'
+import { getBundledSets } from './data/sets/index.ts'
 import { HomeScreen } from './components/HomeScreen.tsx'
+import { ThemePickerScreen } from './components/ThemePickerScreen.tsx'
 import { SetupScreen } from './components/SetupScreen.tsx'
 import { BoardScreen } from './components/BoardScreen.tsx'
 import { QuestionScreen } from './components/QuestionScreen.tsx'
@@ -45,6 +46,7 @@ const ScreenRouter = () => {
   return (
     <>
       {phase === 'home' && <HomeScreen />}
+      {phase === 'themes' && <ThemePickerScreen />}
       {phase === 'setup' && <SetupScreen />}
       {phase === 'board' && <BoardScreen />}
       {phase === 'question' && <QuestionScreen />}
@@ -60,11 +62,19 @@ const ScreenRouter = () => {
   )
 }
 
-const App = () => (
-  <I18nProvider>
-    <GameProvider sets={BUNDLED_SETS}>
+const AppInner = () => {
+  const { locale } = useI18n()
+  const sets = useMemo(() => getBundledSets(locale), [locale])
+  return (
+    <GameProvider sets={sets}>
       <ScreenRouter />
     </GameProvider>
+  )
+}
+
+const App = () => (
+  <I18nProvider>
+    <AppInner />
   </I18nProvider>
 )
 

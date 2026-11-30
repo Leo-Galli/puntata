@@ -205,6 +205,7 @@ const setupGame = (state: GameState, action: Extract<Action, { type: 'SETUP_GAME
     turnIndex: 0,
     board: structuredClone(action.board),
     questionSetId: action.questionSetId,
+    setupSetId: undefined,
     settings: action.settings,
     phase: 'board',
     history: [],
@@ -408,6 +409,9 @@ const apply = (state: GameState, action: Action): GameState => {
 
     case 'SET_PHASE':
       return { ...state, previousPhase: state.phase, phase: action.phase }
+
+    case 'SELECT_THEME':
+      return { ...state, setupSetId: action.setId, phase: 'setup', previousPhase: 'themes' }
 
     case 'SELECT_BOARD_CELL_FOCUS':
       return { ...state, focusedCell: action.cellKey }

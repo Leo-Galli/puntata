@@ -90,7 +90,9 @@ describe('QuestionScreen', () => {
       </I18nProvider>,
     )
     expect(screen.getByText(/Scienze/i)).toBeTruthy()
-    expect(screen.getByText(/200/)).toBeTruthy()
+    expect(screen.getByText('200')).toBeTruthy()
+    expect(screen.getByLabelText('Corretta (+200)')).toBeTruthy()
+    expect(screen.getByLabelText('Errata (-200)')).toBeTruthy()
     expect(screen.getByText(/ossigeno/i)).toBeTruthy()
   })
 })

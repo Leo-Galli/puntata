@@ -35,7 +35,7 @@ export const HomeScreen = () => {
       <nav className="home-menu" aria-label={m.home.title}>
         <button
           className="btn btn-primary home-btn"
-          onClick={() => dispatch({ type: 'SET_PHASE', phase: 'setup' })}
+          onClick={() => dispatch({ type: 'SET_PHASE', phase: 'themes' })}
           aria-label={m.home.newGame}
         >
           {m.home.newGame}

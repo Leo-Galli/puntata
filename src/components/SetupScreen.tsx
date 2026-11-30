@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { useGameStore } from '../hooks/useGameStore.ts'
 import { TEAM_COLORS, colorForIndex } from '../game/colors.ts'
 import { pickRandomBoard, buildBoard } from '../game/board.ts'
@@ -14,8 +14,9 @@ interface TeamSlot {
 }
 
 export const SetupScreen = () => {
-  const { dispatch, questionSets } = useGameStore()
+  const { state, dispatch, questionSets } = useGameStore()
   const { m, locale } = useI18n()
+  const selectedSetId = state.setupSetId ?? 'random'
 
   const defaultTeamName = (i: number) => {
     const n = i + 1
@@ -38,7 +39,6 @@ export const SetupScreen = () => {
     })),
   )
   const [categoryCount, setCategoryCount] = useState(6)
-  const [selectedSetId, setSelectedSetId] = useState('random')
   const [timerSeconds, setTimerSeconds] = useState(0)
   const [steal, setSteal] = useState(false)
   const [doubleBet, setDoubleBet] = useState(false)
@@ -46,6 +46,11 @@ export const SetupScreen = () => {
   const [sounds, setSounds] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [shuffling, setShuffling] = useState(false)
+
+  const themeLabel = useMemo(() => {
+    if (selectedSetId === 'random') return m.setup.randomBoard
+    return questionSets.find((s) => s.id === selectedSetId)?.name ?? selectedSetId
+  }, [selectedSetId, questionSets, m.setup.randomBoard])
 
   const handleTeamCountChange = useCallback((n: number) => {
     const count = Math.max(1, Math.min(20, n))
@@ -145,6 +150,21 @@ export const SetupScreen = () => {
       {error && <div className="setup-error" role="alert">{error}</div>}
 
       <section className="setup-section">
+        <h2>{m.setup.selectedTheme}</h2>
+        <div className="setup-theme-row">
+          <strong className="setup-theme-name">{themeLabel}</strong>
+          <button
+            type="button"
+            className="btn btn-sm btn-secondary"
+            onClick={() => dispatch({ type: 'SET_PHASE', phase: 'themes' })}
+            aria-label={m.setup.changeTheme}
+          >
+            {m.setup.changeTheme}
+          </button>
+        </div>
+      </section>
+
+      <section className="setup-section">
         <h2>{m.setup.teams}</h2>
         <div className="setup-team-count">
           <button className="btn btn-icon" onClick={() => handleTeamCountChange(teamCount - 1)} aria-label={m.setup.removeTeam}>-</button>
@@ -203,16 +223,6 @@ export const SetupScreen = () => {
             onChange={(e) => setCategoryCount(Number(e.target.value))}
           />
           <span>{categoryCount}</span>
-        </div>
-
-        <div className="setup-row">
-          <label htmlFor="setup-set">{m.setup.questionSet}</label>
-          <select id="setup-set" value={selectedSetId} onChange={(e) => setSelectedSetId(e.target.value)}>
-            <option value="random">{m.setup.randomBoard}</option>
-            {questionSets.map((s) => (
-              <option key={s.id} value={s.id}>{s.name}</option>
-            ))}
-          </select>
         </div>
 
         <div className="setup-timer-block">
@@ -279,7 +289,7 @@ export const SetupScreen = () => {
       </section>
 
       <div className="setup-actions">
-        <button className="btn btn-secondary" onClick={() => dispatch({ type: 'SET_PHASE', phase: 'home' })}>
+        <button className="btn btn-secondary" onClick={() => dispatch({ type: 'SET_PHASE', phase: 'themes' })}>
           {m.setup.back}
         </button>
         <button className="btn btn-primary" onClick={handleStart}>

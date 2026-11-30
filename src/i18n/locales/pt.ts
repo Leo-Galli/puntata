@@ -11,6 +11,15 @@ export const pt: Messages = {
     rules: 'Regras',
     shortcutsHint: 'Prima ? para ver os atalhos do teclado',
   },
+  themes: {
+    title: 'Escolhe o tema',
+    subtitle: '{n} sets de perguntas prontos',
+    search: 'Procurar tema ou categoria',
+    random: 'Aleatorio (todos)',
+    randomHint: 'Mistura categorias de todos os sets',
+    empty: 'Nenhum tema encontrado.',
+    back: 'Voltar',
+  },
   setup: {
     title: 'Novo jogo',
     teams: 'Equipas',
@@ -22,6 +31,8 @@ export const pt: Messages = {
     categories: 'Categorias',
     questionSet: 'Conjunto de perguntas',
     randomBoard: 'Aleatorio (todos os conjuntos)',
+    selectedTheme: 'Tema escolhido',
+    changeTheme: 'Mudar tema',
     timer: 'Temporizador (segundos, 0 = desligado)',
     timerOff: 'Desligado',
     timerHint: '0 = sem limite. Defina entre 10 e 120 segundos por pergunta.',
@@ -62,6 +73,8 @@ export const pt: Messages = {
     answer: 'Resposta',
     correct: 'Certa (C)',
     wrong: 'Errada (S)',
+    correctPts: 'Certa (+{n})',
+    wrongPts: 'Errada (-{n})',
     pauseTimer: 'Pausar temporizador',
     resumeTimer: 'Retomar temporizador',
     trueLabel: 'Verdadeiro',
@@ -74,6 +87,8 @@ export const pt: Messages = {
     incorrect: 'Resposta errada',
     answer: 'Resposta',
     continue: 'Continuar',
+    gained: '+{n} pontos',
+    lost: '-{n} pontos',
   },
   steal: {
     title: 'Roubo',
@@ -173,6 +188,7 @@ export const pt: Messages = {
   },
   common: {
     points: 'pontos',
+    questions: 'perguntas',
     close: 'Fechar',
   },
 }

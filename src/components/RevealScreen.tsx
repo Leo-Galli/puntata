@@ -22,7 +22,12 @@ export const RevealScreen = () => {
 
   const cell = board[activeQuestion.cellKey]
   const wasCorrect = cell?.correct
-  const answeringTeam = teams.find((t) => t.id === activeQuestion.ownerTeamId)
+  const mult = activeQuestion.doubleBet ? 2 : 1
+  const stake = activeQuestion.value * mult
+  const scoringTeam = teams.find((t) => t.id === (wasCorrect ? cell?.teamId : activeQuestion.ownerTeamId))
+  const deltaLabel = wasCorrect
+    ? m.reveal.gained.replace('{n}', String(stake))
+    : m.reveal.lost.replace('{n}', String(stake))
 
   const answerText =
     question.type === 'truefalse'
@@ -41,6 +46,13 @@ export const RevealScreen = () => {
         {wasCorrect ? m.reveal.correct : m.reveal.incorrect}
       </div>
 
+      <div
+        className={`reveal-delta ${wasCorrect ? 'reveal-delta--up' : 'reveal-delta--down'}`}
+        aria-live="polite"
+      >
+        {deltaLabel}
+      </div>
+
       <div className="reveal-answer">
         <div className="reveal-answer-label">{m.reveal.answer}</div>
         <div className="reveal-answer-text">{answerText}</div>
@@ -50,9 +62,9 @@ export const RevealScreen = () => {
         <div className="reveal-explanation">{question.explanation}</div>
       )}
 
-      {answeringTeam && (
-        <div className="reveal-team" style={{ color: answeringTeam.color }}>
-          {answeringTeam.name}: {answeringTeam.score} {m.common.points}
+      {scoringTeam && (
+        <div className="reveal-team" style={{ color: scoringTeam.color }}>
+          {scoringTeam.name}: {scoringTeam.score} {m.common.points}
         </div>
       )}
 

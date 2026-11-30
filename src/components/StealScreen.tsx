@@ -35,6 +35,8 @@ export const StealScreen = () => {
     stealQueue.length === 1
       ? m.steal.remainingOne
       : `${stealQueue.length} ${m.steal.remainingMany}`
+  const stake = activeQuestion.value
+  const correctLabel = m.question.correctPts.replace('{n}', String(stake))
 
   return (
     <div className="steal-screen animate-fade-in">
@@ -63,10 +65,10 @@ export const StealScreen = () => {
           <button
             className="btn question-judge-correct"
             onClick={handleStealCorrect}
-            aria-label={m.question.correct}
+            aria-label={correctLabel}
             style={{ background: 'var(--color-correct)', color: '#042316' }}
           >
-            {m.question.correct}
+            {correctLabel}
           </button>
           <button
             className="btn btn-danger"

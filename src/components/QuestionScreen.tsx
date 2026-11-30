@@ -109,6 +109,9 @@ export const QuestionScreen = () => {
 
   const answeringTeam = teams.find((t) => t.id === activeQuestion.teamId)
   const isUrgent = timerEnabled && timeLeft <= 5
+  const stake = activeQuestion.value * (activeQuestion.doubleBet ? 2 : 1)
+  const correctLabel = m.question.correctPts.replace('{n}', String(stake))
+  const wrongLabel = m.question.wrongPts.replace('{n}', String(stake))
 
   return (
     <div className="question-screen animate-fade-in">
@@ -202,16 +205,16 @@ export const QuestionScreen = () => {
         <button
           className="btn btn-primary question-judge-correct"
           onClick={handleCorrect}
-          aria-label={m.question.correct}
+          aria-label={correctLabel}
         >
-          {m.question.correct}
+          {correctLabel}
         </button>
         <button
           className="btn btn-danger question-judge-wrong"
           onClick={handleWrong}
-          aria-label={m.question.wrong}
+          aria-label={wrongLabel}
         >
-          {m.question.wrong}
+          {wrongLabel}
         </button>
       </div>
     </div>

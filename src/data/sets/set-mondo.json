@@ -1,0 +1,889 @@
+{
+  "id": "set-mondo",
+  "name": "Mondo",
+  "version": 1,
+  "categories": [
+    "Capitali e bandiere",
+    "Monumenti",
+    "Oceani e mari",
+    "Animali",
+    "Clima e meteo",
+    "Trasporti",
+    "Architettura",
+    "Festival e tradizioni"
+  ],
+  "questions": [
+    {
+      "id": "mo-CAP-100",
+      "category": "Capitali e bandiere",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual e la capitale del Giappone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tokyo"
+        },
+        {
+          "id": "b",
+          "text": "Osaka"
+        },
+        {
+          "id": "c",
+          "text": "Kyoto"
+        },
+        {
+          "id": "d",
+          "text": "Nagoya"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Tokyo e la capitale del Giappone.",
+      "source": "https://www.britannica.com/place/Tokyo"
+    },
+    {
+      "id": "mo-CAP-200",
+      "category": "Capitali e bandiere",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "La bandiera del Giappone presenta un cerchio rosso su fondo bianco.",
+      "answer": "true",
+      "explanation": "E il hinomaru.",
+      "source": "https://www.britannica.com/topic/flag-of-Japan"
+    },
+    {
+      "id": "mo-CAP-300",
+      "category": "Capitali e bandiere",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Qual e la capitale del Canada?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ottawa"
+        },
+        {
+          "id": "b",
+          "text": "Toronto"
+        },
+        {
+          "id": "c",
+          "text": "Vancouver"
+        },
+        {
+          "id": "d",
+          "text": "Montreal"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Ottawa e la capitale federale.",
+      "source": "https://www.britannica.com/place/Ottawa"
+    },
+    {
+      "id": "mo-CAP-400",
+      "category": "Capitali e bandiere",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quante stelle ha la bandiera degli Stati Uniti?",
+      "options": [
+        {
+          "id": "a",
+          "text": "50"
+        },
+        {
+          "id": "b",
+          "text": "13"
+        },
+        {
+          "id": "c",
+          "text": "48"
+        },
+        {
+          "id": "d",
+          "text": "52"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Una stella per ciascuno dei 50 stati.",
+      "source": "https://www.britannica.com/topic/flag-of-the-United-States-of-America"
+    },
+    {
+      "id": "mo-CAP-500",
+      "category": "Capitali e bandiere",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Qual e la capitale dell Australia?",
+      "answer": "Canberra",
+      "explanation": "Canberra fu scelta come compromesso tra Sydney e Melbourne.",
+      "source": "https://www.britannica.com/place/Canberra"
+    },
+    {
+      "id": "mo-MON-100",
+      "category": "Monumenti",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In quale citta si trova la Torre Eiffel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parigi"
+        },
+        {
+          "id": "b",
+          "text": "Lione"
+        },
+        {
+          "id": "c",
+          "text": "Marsiglia"
+        },
+        {
+          "id": "d",
+          "text": "Nizza"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La Torre Eiffel e a Parigi.",
+      "source": "https://www.toureiffel.paris"
+    },
+    {
+      "id": "mo-MON-200",
+      "category": "Monumenti",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Il Colosseo si trova a Roma.",
+      "answer": "true",
+      "explanation": "Il Colosseo e nell antica Roma.",
+      "source": "https://www.britannica.com/topic/Colosseum"
+    },
+    {
+      "id": "mo-MON-300",
+      "category": "Monumenti",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Dove si trova il Machu Picchu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Peru"
+        },
+        {
+          "id": "b",
+          "text": "Messico"
+        },
+        {
+          "id": "c",
+          "text": "Cile"
+        },
+        {
+          "id": "d",
+          "text": "Bolivia"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Machu Picchu e nelle Ande peruviane.",
+      "source": "https://www.britannica.com/place/Machu-Picchu"
+    },
+    {
+      "id": "mo-MON-400",
+      "category": "Monumenti",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Chi commissiono il Taj Mahal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shah Jahan"
+        },
+        {
+          "id": "b",
+          "text": "Akbar"
+        },
+        {
+          "id": "c",
+          "text": "Ashoka"
+        },
+        {
+          "id": "d",
+          "text": "Gandhi"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Shah Jahan lo fece costruire in memoria di Mumtaz Mahal.",
+      "source": "https://www.britannica.com/topic/Taj-Mahal"
+    },
+    {
+      "id": "mo-MON-500",
+      "category": "Monumenti",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la statua gigante nel porto di New York?",
+      "answer": "Statua della Liberta",
+      "explanation": "La Statue of Liberty e un dono francese.",
+      "source": "https://www.nps.gov/stli/"
+    },
+    {
+      "id": "mo-OCE-100",
+      "category": "Oceani e mari",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual e l oceano piu grande?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pacifico"
+        },
+        {
+          "id": "b",
+          "text": "Atlantico"
+        },
+        {
+          "id": "c",
+          "text": "Indiano"
+        },
+        {
+          "id": "d",
+          "text": "Artico"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Pacifico e il piu esteso.",
+      "source": "https://www.britannica.com/place/Pacific-Ocean"
+    },
+    {
+      "id": "mo-OCE-200",
+      "category": "Oceani e mari",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Il Mediterraneo bagna l Italia.",
+      "answer": "true",
+      "explanation": "L Italia e una penisola mediterranea.",
+      "source": "https://www.britannica.com/place/Mediterranean-Sea"
+    },
+    {
+      "id": "mo-OCE-300",
+      "category": "Oceani e mari",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale stretto collega Mediterraneo e Atlantico?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gibilterra"
+        },
+        {
+          "id": "b",
+          "text": "Messina"
+        },
+        {
+          "id": "c",
+          "text": "Bosforo"
+        },
+        {
+          "id": "d",
+          "text": "Dover"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Lo Stretto di Gibilterra separa Europa e Africa.",
+      "source": "https://www.britannica.com/place/Strait-of-Gibraltar"
+    },
+    {
+      "id": "mo-OCE-400",
+      "category": "Oceani e mari",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale mare e senza coste ed e pieno di alghe sargasso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mar dei Sargassi"
+        },
+        {
+          "id": "b",
+          "text": "Mar Nero"
+        },
+        {
+          "id": "c",
+          "text": "Mar Rosso"
+        },
+        {
+          "id": "d",
+          "text": "Mar Caspio"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Mar dei Sargassi e delimitato da correnti.",
+      "source": "https://www.britannica.com/place/Sargasso-Sea"
+    },
+    {
+      "id": "mo-OCE-500",
+      "category": "Oceani e mari",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il punto piu profondo degli oceani (fossa)?",
+      "answer": "Fossa delle Marianne",
+      "explanation": "La Challenger Deep e nella Fossa delle Marianne.",
+      "source": "https://www.britannica.com/place/Mariana-Trench"
+    },
+    {
+      "id": "mo-ANI-100",
+      "category": "Animali",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale animale e il piu grande vivente sulla Terra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Balena azzurra"
+        },
+        {
+          "id": "b",
+          "text": "Elefante"
+        },
+        {
+          "id": "c",
+          "text": "Squalo balena"
+        },
+        {
+          "id": "d",
+          "text": "Giraffa"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La balena azzurra e il piu grande animale.",
+      "source": "https://www.britannica.com/animal/blue-whale"
+    },
+    {
+      "id": "mo-ANI-200",
+      "category": "Animali",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "I pinguini vivono soprattutto nell emisfero australe.",
+      "answer": "true",
+      "explanation": "La maggior parte delle specie e antartica o subantartica.",
+      "source": "https://www.britannica.com/animal/penguin"
+    },
+    {
+      "id": "mo-ANI-300",
+      "category": "Animali",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale mammifero depone le uova?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ornitorinco"
+        },
+        {
+          "id": "b",
+          "text": "Canguro"
+        },
+        {
+          "id": "c",
+          "text": "Delfino"
+        },
+        {
+          "id": "d",
+          "text": "Pipistrello"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L ornitorinco e un monotremo.",
+      "source": "https://www.britannica.com/animal/platypus"
+    },
+    {
+      "id": "mo-ANI-400",
+      "category": "Animali",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa mangia principalmente il panda gigante?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bambù"
+        },
+        {
+          "id": "b",
+          "text": "Carne"
+        },
+        {
+          "id": "c",
+          "text": "Pesce"
+        },
+        {
+          "id": "d",
+          "text": "Insetti"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il panda si nutre soprattutto di bambù.",
+      "source": "https://www.britannica.com/animal/giant-panda"
+    },
+    {
+      "id": "mo-ANI-500",
+      "category": "Animali",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la trasformazione da larva a adulto negli insetti?",
+      "answer": "Metamorfosi",
+      "explanation": "La metamorfosi completa include larva e pupa.",
+      "source": "https://www.britannica.com/science/metamorphosis"
+    },
+    {
+      "id": "mo-CLI-100",
+      "category": "Clima e meteo",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Cosa misura un termometro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La temperatura"
+        },
+        {
+          "id": "b",
+          "text": "La pressione"
+        },
+        {
+          "id": "c",
+          "text": "Il vento"
+        },
+        {
+          "id": "d",
+          "text": "L umidita"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il termometro misura la temperatura.",
+      "source": "https://www.britannica.com/technology/thermometer"
+    },
+    {
+      "id": "mo-CLI-200",
+      "category": "Clima e meteo",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "La pioggia e una forma di precipitazione.",
+      "answer": "true",
+      "explanation": "Pioggia, neve e grandine sono precipitazioni.",
+      "source": "https://www.britannica.com/science/precipitation"
+    },
+    {
+      "id": "mo-CLI-300",
+      "category": "Clima e meteo",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Cosa indica la scala Beaufort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La forza del vento"
+        },
+        {
+          "id": "b",
+          "text": "La temperatura"
+        },
+        {
+          "id": "c",
+          "text": "Le maree"
+        },
+        {
+          "id": "d",
+          "text": "I terremoti"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La scala Beaufort classifica il vento.",
+      "source": "https://www.britannica.com/science/Beaufort-scale"
+    },
+    {
+      "id": "mo-CLI-400",
+      "category": "Clima e meteo",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale gas e il principale responsabile dell effetto serra naturale legato all uomo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anidride carbonica"
+        },
+        {
+          "id": "b",
+          "text": "Elio"
+        },
+        {
+          "id": "c",
+          "text": "Ossigeno"
+        },
+        {
+          "id": "d",
+          "text": "Neon"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La CO2 e un gas serra importante.",
+      "source": "https://www.britannica.com/science/greenhouse-gas"
+    },
+    {
+      "id": "mo-CLI-500",
+      "category": "Clima e meteo",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama lo strumento che misura la pressione atmosferica?",
+      "answer": "Barometro",
+      "explanation": "Il barometro misura la pressione.",
+      "source": "https://www.britannica.com/technology/barometer"
+    },
+    {
+      "id": "mo-TRA-100",
+      "category": "Trasporti",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale veicolo corre su rotaie?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treno"
+        },
+        {
+          "id": "b",
+          "text": "Aereo"
+        },
+        {
+          "id": "c",
+          "text": "Nave"
+        },
+        {
+          "id": "d",
+          "text": "Bicicletta"
+        }
+      ],
+      "answer": "a",
+      "explanation": "I treni viaggiano su binari.",
+      "source": "https://www.britannica.com/technology/railroad"
+    },
+    {
+      "id": "mo-TRA-200",
+      "category": "Trasporti",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "L elicottero puo decollare in verticale.",
+      "answer": "true",
+      "explanation": "Il rotore consente il volo verticale.",
+      "source": "https://www.britannica.com/technology/helicopter"
+    },
+    {
+      "id": "mo-TRA-300",
+      "category": "Trasporti",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Cosa significa TGV in Francia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Train a Grande Vitesse"
+        },
+        {
+          "id": "b",
+          "text": "Transport General Vehiculaire"
+        },
+        {
+          "id": "c",
+          "text": "Turbo Gas Vehicle"
+        },
+        {
+          "id": "d",
+          "text": "Train de Guerre Vite"
+        }
+      ],
+      "answer": "a",
+      "explanation": "TGV e il treno ad alta velocita francese.",
+      "source": "https://www.britannica.com/topic/TGV"
+    },
+    {
+      "id": "mo-TRA-400",
+      "category": "Trasporti",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale canale collega Mediterraneo e Mar Rosso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Canale di Suez"
+        },
+        {
+          "id": "b",
+          "text": "Canale di Panama"
+        },
+        {
+          "id": "c",
+          "text": "Canale della Manica"
+        },
+        {
+          "id": "d",
+          "text": "Canale di Corinto"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Canale di Suez e in Egitto.",
+      "source": "https://www.britannica.com/topic/Suez-Canal"
+    },
+    {
+      "id": "mo-TRA-500",
+      "category": "Trasporti",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il veicolo spaziale riutilizzabile della NASA usato fino al 2011?",
+      "answer": "Space Shuttle",
+      "explanation": "Lo Space Shuttle ha volato dal 1981 al 2011.",
+      "source": "https://www.nasa.gov/space-shuttle/"
+    },
+    {
+      "id": "mo-ARC-100",
+      "category": "Architettura",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Che forma ha tipicamente una cupola?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arrotondata"
+        },
+        {
+          "id": "b",
+          "text": "Cubica"
+        },
+        {
+          "id": "c",
+          "text": "Piramidale piatta"
+        },
+        {
+          "id": "d",
+          "text": "Triangolare"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La cupola e una copertura curva.",
+      "source": "https://www.britannica.com/technology/dome-architecture"
+    },
+    {
+      "id": "mo-ARC-200",
+      "category": "Architettura",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Il Pantheon di Roma ha una grande cupola.",
+      "answer": "true",
+      "explanation": "Il Pantheon e famoso per la cupola e loculo.",
+      "source": "https://www.britannica.com/topic/Pantheon-building-Rome-Italy"
+    },
+    {
+      "id": "mo-ARC-300",
+      "category": "Architettura",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi progetto la basilica di San Pietro nel suo disegno piu celebre cinquecentesco?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Michelangelo tra gli altri"
+        },
+        {
+          "id": "b",
+          "text": "Brunelleschi solo"
+        },
+        {
+          "id": "c",
+          "text": "Gaudí"
+        },
+        {
+          "id": "d",
+          "text": "Le Corbusier"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Michelangelo contribuì in modo decisivo alla cupola.",
+      "source": "https://www.britannica.com/topic/Saint-Peters-Basilica"
+    },
+    {
+      "id": "mo-ARC-400",
+      "category": "Architettura",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale stile e tipico delle cattedrali medievali con archi a sesto acuto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gotico"
+        },
+        {
+          "id": "b",
+          "text": "Barocco"
+        },
+        {
+          "id": "c",
+          "text": "Neoclassico"
+        },
+        {
+          "id": "d",
+          "text": "Brutalismo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il gotico usa archi acuti e volte a croce.",
+      "source": "https://www.britannica.com/art/Gothic-architecture"
+    },
+    {
+      "id": "mo-ARC-500",
+      "category": "Architettura",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama l architetto della Sagrada Familia a Barcellona?",
+      "answer": "Antoni Gaudi",
+      "explanation": "Gaudi lavoro per decenni alla Sagrada Familia.",
+      "source": "https://www.britannica.com/biography/Antoni-Gaudi"
+    },
+    {
+      "id": "mo-FES-100",
+      "category": "Festival e tradizioni",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In quale citta italiana e famoso il Carnevale con le maschere?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Venezia"
+        },
+        {
+          "id": "b",
+          "text": "Milano"
+        },
+        {
+          "id": "c",
+          "text": "Torino"
+        },
+        {
+          "id": "d",
+          "text": "Bari"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Carnevale di Venezia e celebre in tutto il mondo.",
+      "source": "https://www.britannica.com/art/Carnival-pre-Lent-festival"
+    },
+    {
+      "id": "mo-FES-200",
+      "category": "Festival e tradizioni",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Halloween si celebra tipicamente il 31 ottobre.",
+      "answer": "true",
+      "explanation": "Halloween cade il 31 ottobre.",
+      "source": "https://www.britannica.com/topic/Halloween-holiday"
+    },
+    {
+      "id": "mo-FES-300",
+      "category": "Festival e tradizioni",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Cosa si festeggia a Capodanno?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L inizio del nuovo anno"
+        },
+        {
+          "id": "b",
+          "text": "La fine dell estate"
+        },
+        {
+          "id": "c",
+          "text": "Il raccolto del grano"
+        },
+        {
+          "id": "d",
+          "text": "Il solstizio solo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Capodanno marca l inizio dell anno civile.",
+      "source": "https://www.britannica.com/topic/New-Year-festival"
+    },
+    {
+      "id": "mo-FES-400",
+      "category": "Festival e tradizioni",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale festa brasiliana e famosa per samba e sfilate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carnevale di Rio"
+        },
+        {
+          "id": "b",
+          "text": "Diwali"
+        },
+        {
+          "id": "c",
+          "text": "Thanksgiving"
+        },
+        {
+          "id": "d",
+          "text": "Hanukkah"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Carnevale di Rio e celebre per le scuole di samba.",
+      "source": "https://www.britannica.com/place/Rio-de-Janeiro"
+    },
+    {
+      "id": "mo-FES-500",
+      "category": "Festival e tradizioni",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la festa dei colori tipica dell India?",
+      "answer": "Holi",
+      "explanation": "Holi e la festa primaverile dei colori.",
+      "source": "https://www.britannica.com/topic/Holi"
+    }
+  ]
+}

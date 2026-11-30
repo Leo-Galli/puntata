@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { QuestionScreen } from './QuestionScreen.tsx'
+import { I18nProvider } from '../i18n/I18nContext.tsx'
 import type { GameState, Question, QuestionSet } from '../game/types.ts'
 import { DEFAULT_SETTINGS } from '../game/reducer.ts'
 
@@ -83,7 +84,11 @@ vi.mock('../hooks/useGameStore.ts', () => ({
 
 describe('QuestionScreen', () => {
   it('renders category, value and question text', () => {
-    render(<QuestionScreen />)
+    render(
+      <I18nProvider>
+        <QuestionScreen />
+      </I18nProvider>,
+    )
     expect(screen.getByText(/Scienze/i)).toBeTruthy()
     expect(screen.getByText(/200/)).toBeTruthy()
     expect(screen.getByText(/ossigeno/i)).toBeTruthy()

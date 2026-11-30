@@ -1,21 +1,21 @@
 import { useMemo, useCallback } from 'react'
 import { useGameStore } from '../hooks/useGameStore.ts'
-import { parseCellKey, BET_VALUES } from '../game/board.ts'
+import { parseCellKey, BET_VALUES, cellKey as makeKey } from '../game/board.ts'
 import { sfx } from '../audio/sfx.ts'
 import { Scoreboard } from './Scoreboard.tsx'
 import { HostToolbar } from './HostToolbar.tsx'
+import { useI18n } from '../i18n/I18nContext.tsx'
 import type { BoardCell } from '../game/types.ts'
 
 export const BoardScreen = () => {
   const { state, dispatch } = useGameStore()
+  const { m } = useI18n()
   const { board, teams, turnIndex, settings, focusedCell } = state
 
-  // Derive categories from board keys
   const categories = useMemo(() => {
     const cats = new Set<string>()
     for (const key of Object.keys(board)) {
-      const { category } = parseCellKey(key)
-      cats.add(category)
+      cats.add(parseCellKey(key).category)
     }
     return [...cats]
   }, [board])
@@ -48,14 +48,14 @@ export const BoardScreen = () => {
           <button
             className="btn btn-sm btn-secondary board-double-btn"
             onClick={() => dispatch({ type: 'DECLARE_DOUBLE', teamId: currentTeam.id })}
-            aria-label="Dichiara punti doppi"
+            aria-label={m.board.doubleBet}
           >
-            Punti doppi
+            {m.board.doubleBet}
           </button>
         )}
         {state.pendingDoubleBetTeamId && (
           <div className="board-double-banner" role="status" aria-live="polite">
-            Punti doppi attivi per {currentTeam?.name}
+            {m.board.doubleActive} {currentTeam?.name}
           </div>
         )}
       </div>
@@ -63,10 +63,9 @@ export const BoardScreen = () => {
       <div
         className="board-grid"
         role="grid"
-        aria-label="Tabellone domande"
+        aria-label={m.board.aria}
         style={{ '--col-count': categories.length } as React.CSSProperties}
       >
-        {/* Category headers */}
         <div className="board-grid-headers" role="row">
           {categories.map((cat) => (
             <div key={cat} className="board-cell-header" role="columnheader">
@@ -75,11 +74,10 @@ export const BoardScreen = () => {
           ))}
         </div>
 
-        {/* Value rows */}
         {BET_VALUES.map((value) => (
           <div key={value} className="board-grid-row" role="row">
             {categories.map((cat) => {
-              const key = `${cat}::${value}` as BoardCell
+              const key = makeKey(cat, value)
               const cell = board[key]
               if (!cell) return <div key={key} className="board-cell board-cell--empty" role="gridcell" />
               const isFocused = focusedCell === key
@@ -88,7 +86,7 @@ export const BoardScreen = () => {
                   key={key}
                   className={`board-cell ${cell.used ? 'board-cell--used' : 'board-cell--active'} ${isFocused ? 'board-cell--focused' : ''}`}
                   role="gridcell"
-                  aria-label={`${cat}, ${value} punti${cell.used ? ', gia risposta' : ''}`}
+                  aria-label={`${cat}, ${value} ${m.common.points}${cell.used ? `, ${m.board.used}` : ''}`}
                   aria-disabled={cell.used}
                   tabIndex={cell.used ? -1 : 0}
                   onClick={() => handleCellClick(key)}
@@ -115,7 +113,7 @@ export const BoardScreen = () => {
       <HostToolbar />
 
       <div className="live-region" aria-live="polite" aria-atomic="true">
-        {currentTeam && `Turno di ${currentTeam.name}`}
+        {currentTeam && `${m.board.turnOf} ${currentTeam.name}`}
       </div>
     </div>
   )

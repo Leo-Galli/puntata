@@ -34,14 +34,25 @@ npm run build
 npm run preview
 ```
 
-## Domande
+## Lingue
 
-Due set inclusi (**Classico** e **Sfida**), ciascuno con 8 categorie x 5 valori (40 domande).
+Interfaccia curata (non traduzione automatica) in **Italiano, English, Espanol, Francais, Deutsch**.
+Selettore in home e in Impostazioni. Le domande restano nella lingua del set scelto.
 
-Categorie: Informatica e tecnologia, Storia, Scienze, Geografia, Sport, Cinema e serie TV, Musica, Lingua italiana e letteratura.
+## Domande e temi
 
-- Editor in-app: crea, modifica, importa ed esporta set JSON (salvati in `localStorage`).
-- Formato dettagliato: [docs/questions-format.md](docs/questions-format.md).
+Sei set inclusi (240 domande):
+
+| Set | Temi |
+| --- | --- |
+| **Classico** / **Sfida** | Informatica, Storia, Scienze, Geografia, Sport, Cinema, Musica, Letteratura |
+| **Cultura** | Arte, Mitologia, Cucina, Moda, Filosofia, Economia, Astronomia, Natura |
+| **Pop** | Videogiochi, Anime, Social, Fumetti, Teatro, Invenzioni, Matematica, Lingue |
+| **Mondo** | Capitali, Monumenti, Oceani, Animali, Clima, Trasporti, Architettura, Festival |
+| **Classic EN** | Same 8 school themes, written in English |
+
+- Editor in-app: crea, modifica, importa ed esporta set JSON (`localStorage`).
+- Formato: [docs/questions-format.md](docs/questions-format.md).
 
 ## Scorciatoie da tastiera
 

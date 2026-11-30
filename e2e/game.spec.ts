@@ -18,37 +18,33 @@ test.describe('Puntata E2E', () => {
     await page.getByLabel('Numero di squadre').fill('3')
     await page.locator('#setup-catcount').fill('3')
     await page.locator('#setup-set').selectOption('set-classico')
-    await page.getByText('Rubata (steal)').click()
+    await page.getByText('Rubata', { exact: true }).click()
     await page.locator('#setup-timer').fill('0')
     await page.getByRole('button', { name: 'Inizia partita' }).click()
     await expect(page.getByRole('grid', { name: 'Tabellone domande' })).toBeVisible()
 
-    // Correct
     await page.getByRole('gridcell').filter({ hasText: '100' }).first().click()
-    await expect(page.getByLabel('Risposta corretta (C)')).toBeVisible()
-    await page.getByLabel('Risposta corretta (C)').click()
+    await expect(page.getByLabel('Corretta (C)')).toBeVisible()
+    await page.getByLabel('Corretta (C)').click()
     await expect(page.getByText('Risposta corretta')).toBeVisible()
-    await page.getByRole('button', { name: 'Continua al prossimo turno' }).click()
+    await page.getByRole('button', { name: 'Continua' }).click()
 
-    // Wrong -> steal
     await page.getByRole('gridcell').filter({ hasText: '100' }).first().click()
-    await page.getByLabel('Risposta errata (S)').click()
+    await page.getByLabel('Errata (S)').click()
     await expect(page.getByRole('heading', { name: 'Rubata' })).toBeVisible()
     await page.getByRole('button', { name: 'Inizia rubata' }).click()
-    await page.getByLabel('Rubata corretta (C)').click()
-    await page.getByRole('button', { name: 'Continua al prossimo turno' }).click()
+    await page.getByLabel('Corretta (C)').click()
+    await page.getByRole('button', { name: 'Continua' }).click()
 
-    // Board: undo last turn advance, then manual score correction
     await expect(page.getByRole('grid')).toBeVisible({ timeout: 10000 })
-    await page.getByRole('button', { name: 'Annulla ultima azione' }).click()
-    // Undo may leave reveal; advance again if needed
-    if (await page.getByRole('button', { name: 'Continua al prossimo turno' }).isVisible().catch(() => false)) {
-      await page.getByRole('button', { name: 'Continua al prossimo turno' }).click()
+    await page.getByRole('button', { name: 'Annulla' }).click()
+    if (await page.getByRole('button', { name: 'Continua' }).isVisible().catch(() => false)) {
+      await page.getByRole('button', { name: 'Continua' }).click()
     }
     await expect(page.getByRole('grid')).toBeVisible()
     await page.getByRole('button', { name: 'Correggi punteggio' }).click()
-    await page.getByLabel('Variazione punti').fill('50')
-    await page.getByLabel('Motivo della correzione').fill('Bonus host')
+    await page.getByLabel('Variazione').fill('50')
+    await page.getByLabel('Motivo').fill('Bonus host')
     await page.getByRole('button', { name: 'Applica' }).click()
 
     await page.reload()
@@ -57,7 +53,7 @@ test.describe('Puntata E2E', () => {
     await expect(page.getByRole('grid')).toBeVisible()
 
     page.once('dialog', (d) => d.accept())
-    await page.getByRole('button', { name: 'Termina partita' }).click()
+    await page.getByRole('button', { name: 'Termina' }).click()
     await expect(page.getByText(/Classifica finale/i)).toBeVisible()
   })
 
@@ -91,5 +87,12 @@ test.describe('Puntata E2E', () => {
     await page.getByRole('button', { name: 'Nuova partita' }).click()
     const setup = await new AxeBuilder({ page }).analyze()
     expect(setup.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([])
+  })
+
+  test('english UI language switch', async ({ page }) => {
+    await page.getByRole('button', { name: 'English' }).click()
+    await expect(page.getByRole('button', { name: 'New game' })).toBeVisible()
+    await page.getByRole('button', { name: 'New game' }).click()
+    await expect(page.getByRole('heading', { name: 'New game' })).toBeVisible()
   })
 })

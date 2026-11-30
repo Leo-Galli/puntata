@@ -3,6 +3,7 @@ import { useGameStore } from '../hooks/useGameStore.ts'
 import { TEAM_COLORS, colorForIndex } from '../game/colors.ts'
 import { pickRandomBoard, buildBoard } from '../game/board.ts'
 import { DEFAULT_SETTINGS } from '../game/reducer.ts'
+import { useI18n } from '../i18n/I18nContext.tsx'
 import type { GameSettings } from '../game/types.ts'
 import type { TeamInput } from '../game/actions.ts'
 
@@ -14,17 +15,25 @@ interface TeamSlot {
 
 export const SetupScreen = () => {
   const { dispatch, questionSets } = useGameStore()
+  const { m, locale } = useI18n()
+
+  const defaultTeamName = (i: number) =>
+    locale === 'en' ? `Team ${i + 1}`
+      : locale === 'es' ? `Equipo ${i + 1}`
+        : locale === 'fr' ? `Equipe ${i + 1}`
+          : locale === 'de' ? `Team ${i + 1}`
+            : `Squadra ${i + 1}`
 
   const [teamCount, setTeamCount] = useState(4)
   const [teams, setTeams] = useState<TeamSlot[]>(() =>
     Array.from({ length: 4 }, (_, i) => ({
       id: `team-${i}`,
-      name: `Squadra ${i + 1}`,
+      name: defaultTeamName(i),
       color: colorForIndex(i).hex,
-    }))
+    })),
   )
-  const [categoryCount, setCategoryCount] = useState(5)
-  const [selectedSetId, setSelectedSetId] = useState<string>('random')
+  const [categoryCount, setCategoryCount] = useState(6)
+  const [selectedSetId, setSelectedSetId] = useState('random')
   const [timerSeconds, setTimerSeconds] = useState(30)
   const [steal, setSteal] = useState(false)
   const [doubleBet, setDoubleBet] = useState(false)
@@ -40,14 +49,14 @@ export const SetupScreen = () => {
       if (count <= prev.length) return prev.slice(0, count)
       const next = [...prev]
       for (let i = prev.length; i < count; i++) {
-        next.push({ id: `team-${i}`, name: `Squadra ${i + 1}`, color: colorForIndex(i).hex })
+        next.push({ id: `team-${i}`, name: defaultTeamName(i), color: colorForIndex(i).hex })
       }
       return next
     })
-  }, [])
+  }, [locale])
 
   const handleUpdateTeam = useCallback((index: number, patch: Partial<TeamSlot>) => {
-    setTeams((prev) => prev.map((t, i) => i === index ? { ...t, ...patch } : t))
+    setTeams((prev) => prev.map((t, i) => (i === index ? { ...t, ...patch } : t)))
   }, [])
 
   const handleRandomOrder = useCallback(() => {
@@ -69,20 +78,21 @@ export const SetupScreen = () => {
 
   const handleStart = useCallback(() => {
     setError(null)
-
-    // Validate names
     const names = teams.map((t) => t.name.trim())
     if (names.some((n) => n.length === 0)) {
-      setError('Tutti i nomi delle squadre devono essere compilati.')
+      setError(m.setup.emptyNames)
       return
     }
-    const lowerNames = names.map((n) => n.toLowerCase())
-    if (new Set(lowerNames).size !== lowerNames.length) {
-      setError('I nomi delle squadre devono essere univoci.')
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) {
+      setError(m.setup.duplicateNames)
       return
     }
 
-    const teamInputs: TeamInput[] = teams.map((t) => ({ id: t.id, name: t.name.trim(), color: t.color }))
+    const teamInputs: TeamInput[] = teams.map((t) => ({
+      id: t.id,
+      name: t.name.trim(),
+      color: t.color,
+    }))
 
     const settings: GameSettings = {
       ...DEFAULT_SETTINGS,
@@ -94,25 +104,19 @@ export const SetupScreen = () => {
       sounds,
     }
 
-    // Build board
     let board: Record<string, { questionId: string, used: boolean }>
     let questionSetId: string | undefined
 
     if (selectedSetId === 'random') {
       const result = pickRandomBoard(questionSets, categoryCount, Math.random)
       board = result.board
-      questionSetId = undefined
     } else {
       const set = questionSets.find((s) => s.id === selectedSetId)
       if (!set) {
-        setError('Set di domande non trovato.')
+        setError(m.setup.setNotFound)
         return
       }
       const cats = set.categories.slice(0, categoryCount)
-      if (cats.length < categoryCount) {
-        setError(`Il set "${set.name}" ha solo ${cats.length} categorie.`)
-        return
-      }
       board = buildBoard(cats, set.questions)
       questionSetId = set.id
     }
@@ -124,24 +128,18 @@ export const SetupScreen = () => {
       board,
       questionSetId,
     })
-  }, [teams, categoryCount, selectedSetId, timerSeconds, steal, doubleBet, freeChoice, sounds, questionSets, dispatch])
+  }, [teams, categoryCount, selectedSetId, timerSeconds, steal, doubleBet, freeChoice, sounds, questionSets, dispatch, m])
 
   return (
     <div className="setup-screen animate-fade-in">
-      <h1>Nuova partita</h1>
+      <h1>{m.setup.title}</h1>
 
-      {error && (
-        <div className="setup-error" role="alert">{error}</div>
-      )}
+      {error && <div className="setup-error" role="alert">{error}</div>}
 
       <section className="setup-section">
-        <h2>Squadre</h2>
+        <h2>{m.setup.teams}</h2>
         <div className="setup-team-count">
-          <button
-            className="btn btn-icon"
-            onClick={() => handleTeamCountChange(teamCount - 1)}
-            aria-label="Riduci squadre"
-          >-</button>
+          <button className="btn btn-icon" onClick={() => handleTeamCountChange(teamCount - 1)} aria-label={m.setup.removeTeam}>-</button>
           <input
             type="number"
             min={1}
@@ -149,20 +147,11 @@ export const SetupScreen = () => {
             value={teamCount}
             onChange={(e) => handleTeamCountChange(Number(e.target.value))}
             className="setup-count-input"
-            aria-label="Numero di squadre"
+            aria-label={m.setup.teamCount}
           />
-          <button
-            className="btn btn-icon"
-            onClick={() => handleTeamCountChange(teamCount + 1)}
-            aria-label="Aggiungi squadra"
-          >+</button>
-          <button
-            className="btn btn-sm btn-secondary"
-            onClick={handleRandomOrder}
-            disabled={shuffling}
-            aria-label="Ordine casuale"
-          >
-            {shuffling ? 'Mescolo...' : 'Ordine casuale'}
+          <button className="btn btn-icon" onClick={() => handleTeamCountChange(teamCount + 1)} aria-label={m.setup.addTeam}>+</button>
+          <button className="btn btn-sm btn-secondary" onClick={handleRandomOrder} disabled={shuffling} aria-label={m.setup.randomOrder}>
+            {shuffling ? m.setup.shuffling : m.setup.randomOrder}
           </button>
         </div>
 
@@ -175,15 +164,15 @@ export const SetupScreen = () => {
                 value={team.name}
                 onChange={(e) => handleUpdateTeam(i, { name: e.target.value })}
                 className="setup-team-name"
-                aria-label={`Nome squadra ${i + 1}`}
+                aria-label={`${m.setup.teams} ${i + 1}`}
                 maxLength={30}
               />
               <select
                 value={team.color}
                 onChange={(e) => handleUpdateTeam(i, { color: e.target.value })}
                 className="setup-team-color"
-                aria-label={`Colore squadra ${i + 1}`}
-                style={{ borderLeftColor: team.color, borderLeftWidth: '4px' }}
+                aria-label={`${m.setup.teams} ${i + 1} color`}
+                style={{ borderLeftColor: team.color, borderLeftWidth: 4 }}
               >
                 {TEAM_COLORS.map((c) => (
                   <option key={c.hex} value={c.hex}>{c.name}</option>
@@ -195,9 +184,8 @@ export const SetupScreen = () => {
       </section>
 
       <section className="setup-section">
-        <h2>Gioco</h2>
         <div className="setup-row">
-          <label htmlFor="setup-catcount">Categorie</label>
+          <label htmlFor="setup-catcount">{m.setup.categories}</label>
           <input
             id="setup-catcount"
             type="range"
@@ -210,13 +198,9 @@ export const SetupScreen = () => {
         </div>
 
         <div className="setup-row">
-          <label htmlFor="setup-set">Set di domande</label>
-          <select
-            id="setup-set"
-            value={selectedSetId}
-            onChange={(e) => setSelectedSetId(e.target.value)}
-          >
-            <option value="random">Casuale (tutti i set)</option>
+          <label htmlFor="setup-set">{m.setup.questionSet}</label>
+          <select id="setup-set" value={selectedSetId} onChange={(e) => setSelectedSetId(e.target.value)}>
+            <option value="random">{m.setup.randomBoard}</option>
             {questionSets.map((s) => (
               <option key={s.id} value={s.id}>{s.name}</option>
             ))}
@@ -224,7 +208,7 @@ export const SetupScreen = () => {
         </div>
 
         <div className="setup-row">
-          <label htmlFor="setup-timer">Timer (secondi, 0 = disattivato)</label>
+          <label htmlFor="setup-timer">{m.setup.timer}</label>
           <input
             id="setup-timer"
             type="number"
@@ -238,37 +222,31 @@ export const SetupScreen = () => {
       </section>
 
       <section className="setup-section">
-        <h2>Regole opzionali</h2>
+        <h2>{m.setup.optionalRules}</h2>
         <label className="setup-toggle">
           <input type="checkbox" checked={steal} onChange={(e) => setSteal(e.target.checked)} />
-          <span>Rubata (steal)</span>
+          <span>{m.setup.steal}</span>
         </label>
         <label className="setup-toggle">
           <input type="checkbox" checked={doubleBet} onChange={(e) => setDoubleBet(e.target.checked)} />
-          <span>Punti doppi</span>
+          <span>{m.setup.doubleBet}</span>
         </label>
         <label className="setup-toggle">
           <input type="checkbox" checked={freeChoice} onChange={(e) => setFreeChoice(e.target.checked)} />
-          <span>Scelta libera (chi risponde correttamente sceglie ancora)</span>
+          <span>{m.setup.freeChoice}</span>
         </label>
         <label className="setup-toggle">
           <input type="checkbox" checked={sounds} onChange={(e) => setSounds(e.target.checked)} />
-          <span>Suoni</span>
+          <span>{m.setup.sounds}</span>
         </label>
       </section>
 
       <div className="setup-actions">
-        <button
-          className="btn btn-secondary"
-          onClick={() => dispatch({ type: 'SET_PHASE', phase: 'home' })}
-        >
-          Indietro
+        <button className="btn btn-secondary" onClick={() => dispatch({ type: 'SET_PHASE', phase: 'home' })}>
+          {m.setup.back}
         </button>
-        <button
-          className="btn btn-primary"
-          onClick={handleStart}
-        >
-          Inizia partita
+        <button className="btn btn-primary" onClick={handleStart}>
+          {m.setup.start}
         </button>
       </div>
     </div>

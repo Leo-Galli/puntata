@@ -1,0 +1,889 @@
+{
+  "id": "set-cultura",
+  "name": "Cultura",
+  "version": 1,
+  "categories": [
+    "Arte e musei",
+    "Mitologia",
+    "Cucina e cibo",
+    "Moda e design",
+    "Filosofia",
+    "Economia",
+    "Astronomia",
+    "Natura e ambiente"
+  ],
+  "questions": [
+    {
+      "id": "cu-ART-100",
+      "category": "Arte e musei",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi ha dipinto la Gioconda?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leonardo da Vinci"
+        },
+        {
+          "id": "b",
+          "text": "Michelangelo"
+        },
+        {
+          "id": "c",
+          "text": "Raffaello"
+        },
+        {
+          "id": "d",
+          "text": "Botticelli"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La Gioconda e opera di Leonardo da Vinci.",
+      "source": "https://www.louvre.fr"
+    },
+    {
+      "id": "cu-ART-200",
+      "category": "Arte e musei",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "In quale citta si trova il Museo del Prado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Madrid"
+        },
+        {
+          "id": "b",
+          "text": "Barcellona"
+        },
+        {
+          "id": "c",
+          "text": "Lisbona"
+        },
+        {
+          "id": "d",
+          "text": "Sevilla"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Prado e a Madrid.",
+      "source": "https://www.museodelprado.es"
+    },
+    {
+      "id": "cu-ART-300",
+      "category": "Arte e musei",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il David di Michelangelo e scolpito in marmo di Carrara.",
+      "answer": "true",
+      "explanation": "Il David e in marmo di Carrara.",
+      "source": "https://www.galleriaaccademiafirenze.it"
+    },
+    {
+      "id": "cu-ART-400",
+      "category": "Arte e musei",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale movimento artistico e legato a Claude Monet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Impressionismo"
+        },
+        {
+          "id": "b",
+          "text": "Cubismo"
+        },
+        {
+          "id": "c",
+          "text": "Surrealismo"
+        },
+        {
+          "id": "d",
+          "text": "Futurismo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Monet e tra i fondatori dell Impressionismo.",
+      "source": "https://www.britannica.com/art/Impressionism-art"
+    },
+    {
+      "id": "cu-ART-500",
+      "category": "Arte e musei",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il museo di Bilbao progettato da Frank Gehry?",
+      "answer": "Guggenheim",
+      "explanation": "Il Guggenheim Museum Bilbao e famoso per l architettura di Gehry.",
+      "source": "https://www.guggenheim-bilbao.eus"
+    },
+    {
+      "id": "cu-MIT-100",
+      "category": "Mitologia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi e il re degli dei nella mitologia greca?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Zeus"
+        },
+        {
+          "id": "b",
+          "text": "Ares"
+        },
+        {
+          "id": "c",
+          "text": "Apollo"
+        },
+        {
+          "id": "d",
+          "text": "Poseidone"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Zeus e il sovrano dell Olimpo.",
+      "source": "https://www.britannica.com/topic/Zeus"
+    },
+    {
+      "id": "cu-MIT-200",
+      "category": "Mitologia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale eroe greco uccise Medusa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perseo"
+        },
+        {
+          "id": "b",
+          "text": "Eracle"
+        },
+        {
+          "id": "c",
+          "text": "Teseo"
+        },
+        {
+          "id": "d",
+          "text": "Achille"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Perseo decapito Medusa.",
+      "source": "https://www.britannica.com/topic/Perseus-Greek-mythology"
+    },
+    {
+      "id": "cu-MIT-300",
+      "category": "Mitologia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Nella mitologia romana, Marte e il dio della guerra.",
+      "answer": "true",
+      "explanation": "Marte corrisponde al greco Ares.",
+      "source": "https://www.britannica.com/topic/Mars-Roman-god"
+    },
+    {
+      "id": "cu-MIT-400",
+      "category": "Mitologia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale creatura mitologica ha testa di toro e corpo d uomo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Minotauro"
+        },
+        {
+          "id": "b",
+          "text": "Centauro"
+        },
+        {
+          "id": "c",
+          "text": "Ciclope"
+        },
+        {
+          "id": "d",
+          "text": "Sfinge"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Minotauro viveva nel labirinto di Creta.",
+      "source": "https://www.britannica.com/topic/Minotaur"
+    },
+    {
+      "id": "cu-MIT-500",
+      "category": "Mitologia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il traghettatore delle anime negli Inferi greci?",
+      "answer": "Caronte",
+      "explanation": "Caronte traghetta le anime attraverso i fiumi infernali.",
+      "source": "https://www.treccani.it/enciclopedia/caronte/"
+    },
+    {
+      "id": "cu-CUC-100",
+      "category": "Cucina e cibo",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Da quale cereale e fatta la pasta italiana tradizionale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grano duro"
+        },
+        {
+          "id": "b",
+          "text": "Riso"
+        },
+        {
+          "id": "c",
+          "text": "Mais"
+        },
+        {
+          "id": "d",
+          "text": "Orzo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La pasta secca tipica usa semola di grano duro.",
+      "source": "https://www.treccani.it/enciclopedia/pasta/"
+    },
+    {
+      "id": "cu-CUC-200",
+      "category": "Cucina e cibo",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale formaggio francese e famoso per le venature blu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roquefort"
+        },
+        {
+          "id": "b",
+          "text": "Brie"
+        },
+        {
+          "id": "c",
+          "text": "Camembert"
+        },
+        {
+          "id": "d",
+          "text": "Comte"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Roquefort e erborinato di pecora.",
+      "source": "https://www.britannica.com/topic/Roquefort"
+    },
+    {
+      "id": "cu-CUC-300",
+      "category": "Cucina e cibo",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il sushi nasce tradizionalmente in Giappone.",
+      "answer": "true",
+      "explanation": "Il sushi moderno si sviluppa in Giappone.",
+      "source": "https://www.britannica.com/topic/sushi"
+    },
+    {
+      "id": "cu-CUC-400",
+      "category": "Cucina e cibo",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale spezia da il colore giallo al curry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Curcuma"
+        },
+        {
+          "id": "b",
+          "text": "Pepe nero"
+        },
+        {
+          "id": "c",
+          "text": "Cannella"
+        },
+        {
+          "id": "d",
+          "text": "Noce moscata"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La curcuma contiene curcumina.",
+      "source": "https://www.britannica.com/plant/turmeric"
+    },
+    {
+      "id": "cu-CUC-500",
+      "category": "Cucina e cibo",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la cottura a bassa temperatura in sacchetto sottovuoto?",
+      "answer": "Sous vide",
+      "explanation": "Il sous vide cuoce alimenti sigillati a temperatura controllata.",
+      "source": "https://www.britannica.com/topic/sous-vide"
+    },
+    {
+      "id": "cu-MOD-100",
+      "category": "Moda e design",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale citta italiana e capitale della moda con Parigi e New York?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Milano"
+        },
+        {
+          "id": "b",
+          "text": "Napoli"
+        },
+        {
+          "id": "c",
+          "text": "Torino"
+        },
+        {
+          "id": "d",
+          "text": "Genova"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Milano ospita la Fashion Week.",
+      "source": "https://www.britannica.com/place/Milan"
+    },
+    {
+      "id": "cu-MOD-200",
+      "category": "Moda e design",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Chi ha fondato il marchio Chanel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Coco Chanel"
+        },
+        {
+          "id": "b",
+          "text": "Christian Dior"
+        },
+        {
+          "id": "c",
+          "text": "Yves Saint Laurent"
+        },
+        {
+          "id": "d",
+          "text": "Gianni Versace"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Gabrielle Coco Chanel fondò la maison.",
+      "source": "https://www.britannica.com/biography/Coco-Chanel"
+    },
+    {
+      "id": "cu-MOD-300",
+      "category": "Moda e design",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Salvatore Ferragamo e nato in Italia.",
+      "answer": "true",
+      "explanation": "Ferragamo nacque a Bonito in Campania.",
+      "source": "https://www.treccani.it/enciclopedia/salvatore-ferragamo/"
+    },
+    {
+      "id": "cu-MOD-400",
+      "category": "Moda e design",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa indica haute couture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alta moda sartoriale"
+        },
+        {
+          "id": "b",
+          "text": "Abbigliamento sportivo"
+        },
+        {
+          "id": "c",
+          "text": "Fast fashion"
+        },
+        {
+          "id": "d",
+          "text": "Denim di massa"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L haute couture e moda su misura.",
+      "source": "https://www.britannica.com/art/haute-couture"
+    },
+    {
+      "id": "cu-MOD-500",
+      "category": "Moda e design",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Quale designer italiano ha la Medusa come logo?",
+      "answer": "Versace",
+      "explanation": "La Medusa e il logo di Versace.",
+      "source": "https://www.britannica.com/biography/Gianni-Versace"
+    },
+    {
+      "id": "cu-FIL-100",
+      "category": "Filosofia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "A chi si attribuisce So di non sapere?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Socrate"
+        },
+        {
+          "id": "b",
+          "text": "Platone"
+        },
+        {
+          "id": "c",
+          "text": "Aristotele"
+        },
+        {
+          "id": "d",
+          "text": "Epicuro"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La consapevolezza dell ignoranza e socratica.",
+      "source": "https://www.treccani.it/enciclopedia/socrate/"
+    },
+    {
+      "id": "cu-FIL-200",
+      "category": "Filosofia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Chi scrisse Il Principe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Machiavelli"
+        },
+        {
+          "id": "b",
+          "text": "Tommaso d Aquino"
+        },
+        {
+          "id": "c",
+          "text": "Erasmo"
+        },
+        {
+          "id": "d",
+          "text": "Hobbes"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Niccolo Machiavelli pubblico Il Principe.",
+      "source": "https://www.britannica.com/topic/The-Prince"
+    },
+    {
+      "id": "cu-FIL-300",
+      "category": "Filosofia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Immanuel Kant e un filosofo dell Illuminismo tedesco.",
+      "answer": "true",
+      "explanation": "Kant e figura centrale dell Illuminismo.",
+      "source": "https://www.britannica.com/biography/Immanuel-Kant"
+    },
+    {
+      "id": "cu-FIL-400",
+      "category": "Filosofia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa studia l etica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il bene e la condotta morale"
+        },
+        {
+          "id": "b",
+          "text": "Solo la logica"
+        },
+        {
+          "id": "c",
+          "text": "Solo la fisica"
+        },
+        {
+          "id": "d",
+          "text": "Le lingue antiche"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L etica riflette sul bene e sul giusto.",
+      "source": "https://www.britannica.com/topic/ethics-philosophy"
+    },
+    {
+      "id": "cu-FIL-500",
+      "category": "Filosofia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il metodo dialogico di Socrate?",
+      "answer": "Maieutica",
+      "explanation": "La maieutica fa emergere le idee con domande.",
+      "source": "https://www.treccani.it/enciclopedia/maieutica/"
+    },
+    {
+      "id": "cu-ECO-100",
+      "category": "Economia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Cosa misura il PIL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La produzione di beni e servizi"
+        },
+        {
+          "id": "b",
+          "text": "Solo l inflazione"
+        },
+        {
+          "id": "c",
+          "text": "Il numero di banche"
+        },
+        {
+          "id": "d",
+          "text": "Il debito privato"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il PIL misura il valore di beni e servizi prodotti.",
+      "source": "https://www.britannica.com/money/gross-domestic-product"
+    },
+    {
+      "id": "cu-ECO-200",
+      "category": "Economia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Cosa significa inflazione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aumento generale dei prezzi"
+        },
+        {
+          "id": "b",
+          "text": "Calo dei prezzi"
+        },
+        {
+          "id": "c",
+          "text": "Aumento della popolazione"
+        },
+        {
+          "id": "d",
+          "text": "Riduzione delle tasse"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L inflazione e l aumento del livello dei prezzi.",
+      "source": "https://www.britannica.com/money/inflation-economics"
+    },
+    {
+      "id": "cu-ECO-300",
+      "category": "Economia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "La domanda e l offerta influenzano i prezzi di mercato.",
+      "answer": "true",
+      "explanation": "E un principio base dell economia di mercato.",
+      "source": "https://www.britannica.com/money/supply-and-demand"
+    },
+    {
+      "id": "cu-ECO-400",
+      "category": "Economia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Chi scrisse La ricchezza delle nazioni?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adam Smith"
+        },
+        {
+          "id": "b",
+          "text": "Karl Marx"
+        },
+        {
+          "id": "c",
+          "text": "John Maynard Keynes"
+        },
+        {
+          "id": "d",
+          "text": "Milton Friedman"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Adam Smith pubblico l opera nel 1776.",
+      "source": "https://www.britannica.com/biography/Adam-Smith"
+    },
+    {
+      "id": "cu-ECO-500",
+      "category": "Economia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la moneta unica di molti paesi UE?",
+      "answer": "Euro",
+      "explanation": "L euro e la valuta dell eurozona.",
+      "source": "https://www.ecb.europa.eu"
+    },
+    {
+      "id": "cu-AST-100",
+      "category": "Astronomia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual e il pianeta piu vicino al Sole?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mercurio"
+        },
+        {
+          "id": "b",
+          "text": "Venere"
+        },
+        {
+          "id": "c",
+          "text": "Marte"
+        },
+        {
+          "id": "d",
+          "text": "Terra"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Mercurio e il primo pianeta.",
+      "source": "https://science.nasa.gov/mercury/"
+    },
+    {
+      "id": "cu-AST-200",
+      "category": "Astronomia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Cosa e una supernova?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L esplosione di una stella massiccia"
+        },
+        {
+          "id": "b",
+          "text": "Un tipo di cometa"
+        },
+        {
+          "id": "c",
+          "text": "Un satellite"
+        },
+        {
+          "id": "d",
+          "text": "Una galassia nana"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Una supernova e l esplosione di una stella.",
+      "source": "https://science.nasa.gov/universe/stars/supernovae/"
+    },
+    {
+      "id": "cu-AST-300",
+      "category": "Astronomia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "La Luna e un satellite naturale della Terra.",
+      "answer": "true",
+      "explanation": "La Luna orbita intorno alla Terra.",
+      "source": "https://science.nasa.gov/moon/"
+    },
+    {
+      "id": "cu-AST-400",
+      "category": "Astronomia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale galassia ospita il Sistema Solare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Via Lattea"
+        },
+        {
+          "id": "b",
+          "text": "Andromeda"
+        },
+        {
+          "id": "c",
+          "text": "Triangolo"
+        },
+        {
+          "id": "d",
+          "text": "Sombrero"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Sole si trova nella Via Lattea.",
+      "source": "https://science.nasa.gov/mission/hubble/"
+    },
+    {
+      "id": "cu-AST-500",
+      "category": "Astronomia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la forza che tiene i pianeti in orbita?",
+      "answer": "Gravita",
+      "explanation": "La gravitazione spiega le orbite planetarie.",
+      "source": "https://science.nasa.gov/solar-system/"
+    },
+    {
+      "id": "cu-NAT-100",
+      "category": "Natura e ambiente",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale gas le piante assorbono nella fotosintesi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anidride carbonica"
+        },
+        {
+          "id": "b",
+          "text": "Ossigeno"
+        },
+        {
+          "id": "c",
+          "text": "Azoto"
+        },
+        {
+          "id": "d",
+          "text": "Elio"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le piante usano CO2, acqua e luce.",
+      "source": "https://www.britannica.com/science/photosynthesis"
+    },
+    {
+      "id": "cu-NAT-200",
+      "category": "Natura e ambiente",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Cosa indica la sigla CO2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anidride carbonica"
+        },
+        {
+          "id": "b",
+          "text": "Monossido di carbonio"
+        },
+        {
+          "id": "c",
+          "text": "Ozono"
+        },
+        {
+          "id": "d",
+          "text": "Metano"
+        }
+      ],
+      "answer": "a",
+      "explanation": "CO2 e l anidride carbonica.",
+      "source": "https://www.britannica.com/science/carbon-dioxide"
+    },
+    {
+      "id": "cu-NAT-300",
+      "category": "Natura e ambiente",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il riciclo riduce i rifiuti destinati alle discariche.",
+      "answer": "true",
+      "explanation": "Il riciclo recupera materiali.",
+      "source": "https://www.epa.gov/recycle"
+    },
+    {
+      "id": "cu-NAT-400",
+      "category": "Natura e ambiente",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale ecosistema e ricco di biodiversita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Foresta pluviale tropicale"
+        },
+        {
+          "id": "b",
+          "text": "Deserto polare"
+        },
+        {
+          "id": "c",
+          "text": "Ghiacciaio"
+        },
+        {
+          "id": "d",
+          "text": "Steppe aride"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le foreste pluviali ospitano moltissime specie.",
+      "source": "https://www.britannica.com/science/tropical-rainforest"
+    },
+    {
+      "id": "cu-NAT-500",
+      "category": "Natura e ambiente",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama lo strato che protegge dai raggi UV?",
+      "answer": "Ozono",
+      "explanation": "Lo strato di ozono filtra i raggi UV.",
+      "source": "https://www.britannica.com/science/ozone-layer"
+    }
+  ]
+}

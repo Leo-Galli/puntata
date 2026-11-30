@@ -1,47 +1,51 @@
 :root {
-  /* Surface */
-  --color-bg: #0b1a3a;
-  --color-bg-deep: #060f24;
-  --color-surface: #0d2248;
-  --color-surface-hover: #122d5c;
-  --color-surface-active: #163470;
-  --color-border: #1e3a6e;
-  --color-border-subtle: #152c56;
+  /* Jeopardy-inspired midnight stage */
+  --color-bg: #050d1f;
+  --color-bg-deep: #02060f;
+  --color-stage: #071428;
+  --color-surface: #0a1f45;
+  --color-surface-2: #0e2a5c;
+  --color-surface-hover: #143872;
+  --color-border: #1a4a8a;
+  --color-border-bright: #2a6ab8;
 
-  /* Text */
-  --color-text: #e8ecf4;
-  --color-text-muted: #8fa3c4;
+  --color-text: #f0f4fc;
+  --color-text-muted: #8ba0c4;
   --color-text-heading: #ffffff;
 
-  /* Accent: gold / amber */
-  --color-gold: #f5c542;
-  --color-gold-dim: #c99d2e;
-  --color-gold-glow: rgba(245, 197, 66, 0.25);
+  --color-gold: #ffd54a;
+  --color-gold-hot: #ffe27a;
+  --color-gold-dim: #c9a227;
+  --color-gold-deep: #8a6b12;
+  --color-gold-glow: rgba(255, 213, 74, 0.35);
 
-  /* Feedback */
-  --color-correct: #3dd68c;
-  --color-correct-bg: rgba(61, 214, 140, 0.15);
-  --color-wrong: #ff5c6c;
-  --color-wrong-bg: rgba(255, 92, 108, 0.15);
+  --color-correct: #2ee59d;
+  --color-correct-bg: rgba(46, 229, 157, 0.18);
+  --color-wrong: #ff4d6d;
+  --color-wrong-bg: rgba(255, 77, 109, 0.18);
 
-  /* Fonts */
   --font-display: 'Outfit', system-ui, sans-serif;
   --font-body: 'Source Sans 3', system-ui, sans-serif;
 
-  /* Sizing */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
 
-  /* Shadows */
-  --shadow-cell: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5);
-  --shadow-glow-gold: 0 0 20px rgba(245, 197, 66, 0.3);
+  --shadow-cell:
+    0 4px 0 #04102a,
+    0 8px 24px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-cell-hover:
+    0 2px 0 #04102a,
+    0 0 28px var(--color-gold-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.55);
 
-  /* Transitions */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-slow: 400ms;
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --duration-slow: 420ms;
+
+  --board-gap: clamp(6px, 0.7vw, 12px);
+  --cell-min-h: clamp(56px, 9vh, 96px);
 }

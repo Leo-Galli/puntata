@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useGameStore } from '../hooks/useGameStore.ts'
 import { sfx } from '../audio/sfx.ts'
 import { setCurrentQuestionRef } from '../hooks/useKeyboard.ts'
+import { useI18n } from '../i18n/I18nContext.tsx'
 import type { Question, Option } from '../game/types.ts'
 
 // Fisher-Yates seeded by question id
@@ -21,6 +22,7 @@ const shuffleOptions = (options: Option[], seed: string): Option[] => {
 
 export const QuestionScreen = () => {
   const { state, dispatch, currentSet, questionSets } = useGameStore()
+  const { m } = useI18n()
   const { activeQuestion, settings, teams } = state
 
   const question = useMemo((): Question | undefined => {
@@ -112,7 +114,7 @@ export const QuestionScreen = () => {
     <div className="question-screen animate-fade-in">
       {activeQuestion.doubleBet && (
         <div className="question-double-banner" role="status">
-          Punti doppi
+          {m.question.doubleBanner}
         </div>
       )}
 
@@ -120,10 +122,7 @@ export const QuestionScreen = () => {
         <span className="question-category">{activeQuestion.category}</span>
         <span className="question-value">{activeQuestion.value}</span>
         {answeringTeam && (
-          <span
-            className="question-team"
-            style={{ color: answeringTeam.color }}
-          >
+          <span className="question-team" style={{ color: answeringTeam.color }}>
             {answeringTeam.name}
           </span>
         )}
@@ -133,16 +132,16 @@ export const QuestionScreen = () => {
         <div
           className={`question-timer ${isUrgent ? 'question-timer--urgent' : ''}`}
           role="timer"
-          aria-label={`Tempo rimanente: ${timeLeft} secondi`}
+          aria-label={`${m.question.timeLeft}: ${timeLeft}`}
           aria-live="polite"
         >
           <span className="question-timer-value">{timeLeft}</span>
           <button
             className="btn btn-sm btn-icon"
             onClick={handleToggleTimer}
-            aria-label={paused ? 'Riprendi timer' : 'Pausa timer'}
+            aria-label={paused ? m.question.resumeTimer : m.question.pauseTimer}
           >
-            {paused ? 'Riprendi' : 'Pausa'}
+            {paused ? m.question.resumeTimer : m.question.pauseTimer}
           </button>
         </div>
       )}
@@ -152,14 +151,14 @@ export const QuestionScreen = () => {
       </div>
 
       {question.type === 'multiple' && (
-        <div className="question-options" role="list" aria-label="Opzioni di risposta">
+        <div className="question-options" role="list" aria-label={m.question.options}>
           {shuffledOptions.map((opt, i) => (
             <div
               key={opt.id}
               className="question-option"
               role="listitem"
               tabIndex={0}
-              aria-label={`Opzione ${i + 1}: ${opt.text}`}
+              aria-label={`${i + 1}: ${opt.text}`}
             >
               <span className="question-option-key">{i + 1}</span>
               <span className="question-option-text">{opt.text}</span>
@@ -169,13 +168,13 @@ export const QuestionScreen = () => {
       )}
 
       {question.type === 'truefalse' && (
-        <div className="question-tf" role="group" aria-label="Vero o Falso">
-          <div className="question-tf-btn question-tf-vero" tabIndex={0} aria-label="Vero (V)">
-            Vero
+        <div className="question-tf" role="group" aria-label={`${m.question.trueLabel} / ${m.question.falseLabel}`}>
+          <div className="question-tf-btn question-tf-vero" tabIndex={0} aria-label={`${m.question.trueLabel} (V)`}>
+            {m.question.trueLabel}
             <kbd>V</kbd>
           </div>
-          <div className="question-tf-btn question-tf-falso" tabIndex={0} aria-label="Falso (F)">
-            Falso
+          <div className="question-tf-btn question-tf-falso" tabIndex={0} aria-label={`${m.question.falseLabel} (F)`}>
+            {m.question.falseLabel}
             <kbd>F</kbd>
           </div>
         </div>
@@ -187,33 +186,32 @@ export const QuestionScreen = () => {
             <button
               className="btn btn-secondary"
               onClick={() => setRevealed(true)}
-              aria-label="Rivela risposta"
+              aria-label={m.question.revealAnswer}
             >
-              Rivela risposta (R)
+              {m.question.revealAnswer}
             </button>
           ) : (
             <div className="question-open-answer animate-fade-in" aria-live="polite">
-              <strong>Risposta:</strong> {question.answer}
+              <strong>{m.question.answer}:</strong> {question.answer}
             </div>
           )}
         </div>
       )}
 
-      <div className="question-judge" role="group" aria-label="Giudizio host">
+      <div className="question-judge" role="group" aria-label="host">
         <button
           className="btn btn-primary question-judge-correct"
           onClick={handleCorrect}
-          aria-label="Risposta corretta (C)"
-          style={{ background: 'var(--color-correct)' }}
+          aria-label={m.question.correct}
         >
-          Corretta (C)
+          {m.question.correct}
         </button>
         <button
           className="btn btn-danger question-judge-wrong"
           onClick={handleWrong}
-          aria-label="Risposta errata (S)"
+          aria-label={m.question.wrong}
         >
-          Errata (S)
+          {m.question.wrong}
         </button>
       </div>
     </div>

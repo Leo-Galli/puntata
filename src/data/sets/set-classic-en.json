@@ -1,0 +1,889 @@
+{
+  "id": "set-classic-en",
+  "name": "Classic EN",
+  "version": 1,
+  "categories": [
+    "Computer Science",
+    "History",
+    "Science",
+    "Geography",
+    "Sports",
+    "Movies and TV",
+    "Music",
+    "Literature"
+  ],
+  "questions": [
+    {
+      "id": "en-COM-100",
+      "category": "Computer Science",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "What does CPU stand for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Central Processing Unit"
+        },
+        {
+          "id": "b",
+          "text": "Computer Personal Utility"
+        },
+        {
+          "id": "c",
+          "text": "Central Program Upload"
+        },
+        {
+          "id": "d",
+          "text": "Core Power Unit"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The CPU is the main processor of a computer.",
+      "source": "https://www.britannica.com/technology/central-processing-unit"
+    },
+    {
+      "id": "en-COM-200",
+      "category": "Computer Science",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "HTML is mainly used to structure web pages.",
+      "answer": "true",
+      "explanation": "HTML marks up the structure of documents on the web.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+    },
+    {
+      "id": "en-COM-300",
+      "category": "Computer Science",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Which company created the Windows operating system?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Microsoft"
+        },
+        {
+          "id": "b",
+          "text": "Apple"
+        },
+        {
+          "id": "c",
+          "text": "Google"
+        },
+        {
+          "id": "d",
+          "text": "IBM"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Windows is developed by Microsoft.",
+      "source": "https://www.britannica.com/technology/Microsoft-Windows"
+    },
+    {
+      "id": "en-COM-400",
+      "category": "Computer Science",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "What does the HTTP status code 404 mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not Found"
+        },
+        {
+          "id": "b",
+          "text": "OK"
+        },
+        {
+          "id": "c",
+          "text": "Forbidden"
+        },
+        {
+          "id": "d",
+          "text": "Server Error"
+        }
+      ],
+      "answer": "a",
+      "explanation": "404 means the requested resource was not found.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+    },
+    {
+      "id": "en-COM-500",
+      "category": "Computer Science",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Who proposed the World Wide Web while working at CERN?",
+      "answer": "Tim Berners-Lee",
+      "explanation": "Tim Berners-Lee invented the Web in 1989.",
+      "source": "https://home.cern/science/computing/birth-web"
+    },
+    {
+      "id": "en-HIS-100",
+      "category": "History",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In which year did the Berlin Wall fall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1989"
+        },
+        {
+          "id": "b",
+          "text": "1991"
+        },
+        {
+          "id": "c",
+          "text": "1961"
+        },
+        {
+          "id": "d",
+          "text": "1945"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The Wall fell on 9 November 1989.",
+      "source": "https://www.britannica.com/topic/Berlin-Wall"
+    },
+    {
+      "id": "en-HIS-200",
+      "category": "History",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Who was the first emperor of Rome?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Augustus"
+        },
+        {
+          "id": "b",
+          "text": "Julius Caesar"
+        },
+        {
+          "id": "c",
+          "text": "Nero"
+        },
+        {
+          "id": "d",
+          "text": "Trajan"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Augustus became the first emperor in 27 BCE.",
+      "source": "https://www.britannica.com/biography/Augustus-Roman-emperor"
+    },
+    {
+      "id": "en-HIS-300",
+      "category": "History",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "The French Revolution began in 1789.",
+      "answer": "true",
+      "explanation": "The storming of the Bastille is dated 1789.",
+      "source": "https://www.britannica.com/event/French-Revolution"
+    },
+    {
+      "id": "en-HIS-400",
+      "category": "History",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Which treaty formally ended World War I with Germany in 1919?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treaty of Versailles"
+        },
+        {
+          "id": "b",
+          "text": "Treaty of Vienna"
+        },
+        {
+          "id": "c",
+          "text": "Treaty of Utrecht"
+        },
+        {
+          "id": "d",
+          "text": "Treaty of Trianon"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The Treaty of Versailles was signed in 1919.",
+      "source": "https://www.britannica.com/event/Treaty-of-Versailles-1919"
+    },
+    {
+      "id": "en-HIS-500",
+      "category": "History",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "In which year was the Peace of Westphalia signed?",
+      "answer": "1648",
+      "explanation": "The Peace of Westphalia ended the Thirty Years War.",
+      "source": "https://www.britannica.com/event/Peace-of-Westphalia"
+    },
+    {
+      "id": "en-SCI-100",
+      "category": "Science",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "What is the chemical symbol for gold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Au"
+        },
+        {
+          "id": "b",
+          "text": "Ag"
+        },
+        {
+          "id": "c",
+          "text": "Fe"
+        },
+        {
+          "id": "d",
+          "text": "Go"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Au comes from the Latin aurum.",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/element/Gold"
+    },
+    {
+      "id": "en-SCI-200",
+      "category": "Science",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "How many chromosomes are in a typical human body cell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "46"
+        },
+        {
+          "id": "b",
+          "text": "23"
+        },
+        {
+          "id": "c",
+          "text": "44"
+        },
+        {
+          "id": "d",
+          "text": "48"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Somatic cells have 46 chromosomes.",
+      "source": "https://www.genome.gov/genetics-glossary/Chromosome"
+    },
+    {
+      "id": "en-SCI-300",
+      "category": "Science",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Sound travels faster in water than in air.",
+      "answer": "true",
+      "explanation": "Water is denser, so sound moves faster.",
+      "source": "https://dosits.org/science/sound-in-water/how-does-sound-move/"
+    },
+    {
+      "id": "en-SCI-400",
+      "category": "Science",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Absolute zero is approximately which Celsius temperature?",
+      "options": [
+        {
+          "id": "a",
+          "text": "-273.15 C"
+        },
+        {
+          "id": "b",
+          "text": "0 C"
+        },
+        {
+          "id": "c",
+          "text": "-100 C"
+        },
+        {
+          "id": "d",
+          "text": "-459 C only in Fahrenheit terms"
+        }
+      ],
+      "answer": "a",
+      "explanation": "0 K equals about -273.15 C.",
+      "source": "https://www.britannica.com/science/absolute-zero"
+    },
+    {
+      "id": "en-SCI-500",
+      "category": "Science",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "What is the name of the effect explained by Einstein in 1905 involving electrons ejected by light?",
+      "answer": "Photoelectric effect",
+      "explanation": "The photoelectric effect helped establish quantum theory.",
+      "source": "https://www.nobelprize.org/prizes/physics/1921/summary/"
+    },
+    {
+      "id": "en-GEO-100",
+      "category": "Geography",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "What is the capital of France?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paris"
+        },
+        {
+          "id": "b",
+          "text": "Lyon"
+        },
+        {
+          "id": "c",
+          "text": "Marseille"
+        },
+        {
+          "id": "d",
+          "text": "Nice"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Paris is the capital of France.",
+      "source": "https://www.britannica.com/place/Paris"
+    },
+    {
+      "id": "en-GEO-200",
+      "category": "Geography",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Which river is the longest in Italy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Po"
+        },
+        {
+          "id": "b",
+          "text": "Tiber"
+        },
+        {
+          "id": "c",
+          "text": "Adige"
+        },
+        {
+          "id": "d",
+          "text": "Arno"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The Po is about 652 km long.",
+      "source": "https://www.britannica.com/place/Po-River"
+    },
+    {
+      "id": "en-GEO-300",
+      "category": "Geography",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Lake Garda is the largest lake in Italy by area.",
+      "answer": "true",
+      "explanation": "Lake Garda is Italy largest lake.",
+      "source": "https://www.britannica.com/place/Lake-Garda"
+    },
+    {
+      "id": "en-GEO-400",
+      "category": "Geography",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Which is the smallest country in the world by area?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vatican City"
+        },
+        {
+          "id": "b",
+          "text": "Monaco"
+        },
+        {
+          "id": "c",
+          "text": "San Marino"
+        },
+        {
+          "id": "d",
+          "text": "Nauru"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Vatican City is about 0.44 km2.",
+      "source": "https://www.britannica.com/place/Vatican-City"
+    },
+    {
+      "id": "en-GEO-500",
+      "category": "Geography",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Which strait separates Spain from Morocco?",
+      "answer": "Strait of Gibraltar",
+      "explanation": "Gibraltar links the Mediterranean to the Atlantic.",
+      "source": "https://www.britannica.com/place/Strait-of-Gibraltar"
+    },
+    {
+      "id": "en-SPO-100",
+      "category": "Sports",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "How many players does a soccer team field at once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "11"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Each side has 11 players including the goalkeeper.",
+      "source": "https://www.britannica.com/sports/football-soccer"
+    },
+    {
+      "id": "en-SPO-200",
+      "category": "Sports",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Wimbledon is a major tournament in which sport?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tennis"
+        },
+        {
+          "id": "b",
+          "text": "Golf"
+        },
+        {
+          "id": "c",
+          "text": "Cricket"
+        },
+        {
+          "id": "d",
+          "text": "Rugby"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Wimbledon is the oldest tennis major.",
+      "source": "https://www.britannica.com/sports/Wimbledon-Championships"
+    },
+    {
+      "id": "en-SPO-300",
+      "category": "Sports",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "The Olympic Games are normally held every four years.",
+      "answer": "true",
+      "explanation": "The Summer Olympics follow a four-year cycle.",
+      "source": "https://www.britannica.com/sports/Olympic-Games"
+    },
+    {
+      "id": "en-SPO-400",
+      "category": "Sports",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In which year did Italy last win the FIFA World Cup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2006"
+        },
+        {
+          "id": "b",
+          "text": "1982"
+        },
+        {
+          "id": "c",
+          "text": "1994"
+        },
+        {
+          "id": "d",
+          "text": "2010"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Italy won in Germany in 2006.",
+      "source": "https://www.fifa.com/en/tournaments/mens/worldcup/germany2006"
+    },
+    {
+      "id": "en-SPO-500",
+      "category": "Sports",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Which Spanish cyclist won five consecutive Tours de France from 1991 to 1995?",
+      "answer": "Miguel Indurain",
+      "explanation": "Indurain was the first to win five Tours in a row.",
+      "source": "https://www.letour.fr/en/history"
+    },
+    {
+      "id": "en-MOV-100",
+      "category": "Movies and TV",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Who directed Titanic (1997)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "James Cameron"
+        },
+        {
+          "id": "b",
+          "text": "Steven Spielberg"
+        },
+        {
+          "id": "c",
+          "text": "Ridley Scott"
+        },
+        {
+          "id": "d",
+          "text": "Christopher Nolan"
+        }
+      ],
+      "answer": "a",
+      "explanation": "James Cameron directed Titanic.",
+      "source": "https://www.britannica.com/topic/Titanic-film-by-Cameron"
+    },
+    {
+      "id": "en-MOV-200",
+      "category": "Movies and TV",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Hogwarts is the school in which film franchise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Harry Potter"
+        },
+        {
+          "id": "b",
+          "text": "The Lord of the Rings"
+        },
+        {
+          "id": "c",
+          "text": "Narnia"
+        },
+        {
+          "id": "d",
+          "text": "Percy Jackson"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Harry Potter studies at Hogwarts.",
+      "source": "https://www.britannica.com/topic/Harry-Potter"
+    },
+    {
+      "id": "en-MOV-300",
+      "category": "Movies and TV",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Star Wars Episode IV was released in 1977.",
+      "answer": "true",
+      "explanation": "A New Hope opened in 1977.",
+      "source": "https://www.britannica.com/topic/Star-Wars-film-series"
+    },
+    {
+      "id": "en-MOV-400",
+      "category": "Movies and TV",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Who directed Once Upon a Time in the West?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sergio Leone"
+        },
+        {
+          "id": "b",
+          "text": "Federico Fellini"
+        },
+        {
+          "id": "c",
+          "text": "Martin Scorsese"
+        },
+        {
+          "id": "d",
+          "text": "Quentin Tarantino"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Leone directed the 1968 western.",
+      "source": "https://www.britannica.com/biography/Sergio-Leone"
+    },
+    {
+      "id": "en-MOV-500",
+      "category": "Movies and TV",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Which Paolo Sorrentino film won the Oscar for Best Foreign Language Film in 2014?",
+      "answer": "The Great Beauty",
+      "explanation": "The Great Beauty (La grande bellezza) won in 2014.",
+      "source": "https://www.oscars.org/oscars/ceremonies/2014"
+    },
+    {
+      "id": "en-MUS-100",
+      "category": "Music",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "How many strings does a standard classical guitar have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A classical guitar has six strings.",
+      "source": "https://www.britannica.com/art/guitar"
+    },
+    {
+      "id": "en-MUS-200",
+      "category": "Music",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Who composed The Four Seasons?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Antonio Vivaldi"
+        },
+        {
+          "id": "b",
+          "text": "Bach"
+        },
+        {
+          "id": "c",
+          "text": "Mozart"
+        },
+        {
+          "id": "d",
+          "text": "Beethoven"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Vivaldi wrote the famous violin concertos.",
+      "source": "https://www.britannica.com/topic/The-Four-Seasons-by-Vivaldi"
+    },
+    {
+      "id": "en-MUS-300",
+      "category": "Music",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Beethoven wrote nine complete symphonies.",
+      "answer": "true",
+      "explanation": "Beethoven completed nine symphonies.",
+      "source": "https://www.britannica.com/biography/Ludwig-van-Beethoven"
+    },
+    {
+      "id": "en-MUS-400",
+      "category": "Music",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Who composed the opera La traviata?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giuseppe Verdi"
+        },
+        {
+          "id": "b",
+          "text": "Puccini"
+        },
+        {
+          "id": "c",
+          "text": "Rossini"
+        },
+        {
+          "id": "d",
+          "text": "Wagner"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La traviata is by Verdi.",
+      "source": "https://www.britannica.com/topic/La-traviata"
+    },
+    {
+      "id": "en-MUS-500",
+      "category": "Music",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "What is the scale that uses all twelve semitones of the octave called?",
+      "answer": "Chromatic scale",
+      "explanation": "The chromatic scale moves by semitones.",
+      "source": "https://www.britannica.com/art/chromatic-scale"
+    },
+    {
+      "id": "en-LIT-100",
+      "category": "Literature",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Who wrote the Divine Comedy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dante Alighieri"
+        },
+        {
+          "id": "b",
+          "text": "Petrarch"
+        },
+        {
+          "id": "c",
+          "text": "Boccaccio"
+        },
+        {
+          "id": "d",
+          "text": "Manzoni"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Dante wrote the Divine Comedy.",
+      "source": "https://www.britannica.com/topic/The-Divine-Comedy"
+    },
+    {
+      "id": "en-LIT-200",
+      "category": "Literature",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "The Odyssey is attributed to Homer.",
+      "answer": "true",
+      "explanation": "Homer is the traditional author of the Odyssey.",
+      "source": "https://www.britannica.com/topic/Odyssey-epic-by-Homer"
+    },
+    {
+      "id": "en-LIT-300",
+      "category": "Literature",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "How many cantiche does the Divine Comedy have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Inferno, Purgatorio and Paradiso.",
+      "source": "https://www.britannica.com/topic/The-Divine-Comedy"
+    },
+    {
+      "id": "en-LIT-400",
+      "category": "Literature",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Who wrote the Decameron?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giovanni Boccaccio"
+        },
+        {
+          "id": "b",
+          "text": "Petrarch"
+        },
+        {
+          "id": "c",
+          "text": "Ariosto"
+        },
+        {
+          "id": "d",
+          "text": "Tasso"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Boccaccio wrote the Decameron.",
+      "source": "https://www.britannica.com/topic/Decameron"
+    },
+    {
+      "id": "en-LIT-500",
+      "category": "Literature",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Which Italian writer won the Nobel Prize in Literature in 1926?",
+      "answer": "Grazia Deledda",
+      "explanation": "Deledda was the first Italian woman to win the literature Nobel.",
+      "source": "https://www.nobelprize.org/prizes/literature/1926/summary/"
+    }
+  ]
+}

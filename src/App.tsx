@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { GameProvider, useGameStore } from './hooks/useGameStore.ts'
 import { useKeyboard } from './hooks/useKeyboard.ts'
+import { I18nProvider } from './i18n/I18nContext.tsx'
 import { BUNDLED_SETS } from './data/sets/index.ts'
 import { HomeScreen } from './components/HomeScreen.tsx'
 import { SetupScreen } from './components/SetupScreen.tsx'
@@ -60,9 +61,11 @@ const ScreenRouter = () => {
 }
 
 const App = () => (
-  <GameProvider sets={BUNDLED_SETS}>
-    <ScreenRouter />
-  </GameProvider>
+  <I18nProvider>
+    <GameProvider sets={BUNDLED_SETS}>
+      <ScreenRouter />
+    </GameProvider>
+  </I18nProvider>
 )
 
 export default App

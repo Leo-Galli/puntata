@@ -1,0 +1,889 @@
+{
+  "id": "set-pop",
+  "name": "Pop",
+  "version": 1,
+  "categories": [
+    "Videogiochi",
+    "Anime e manga",
+    "Social e internet",
+    "Fumetti",
+    "Teatro",
+    "Invenzioni",
+    "Matematica divertente",
+    "Lingue del mondo"
+  ],
+  "questions": [
+    {
+      "id": "pop-VID-100",
+      "category": "Videogiochi",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale azienda ha creato Super Mario?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nintendo"
+        },
+        {
+          "id": "b",
+          "text": "Sega"
+        },
+        {
+          "id": "c",
+          "text": "Sony"
+        },
+        {
+          "id": "d",
+          "text": "Microsoft"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Mario e un personaggio Nintendo.",
+      "source": "https://www.nintendo.com"
+    },
+    {
+      "id": "pop-VID-200",
+      "category": "Videogiochi",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Cosa indica la sigla NPC nei giochi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non-Player Character"
+        },
+        {
+          "id": "b",
+          "text": "New Player Code"
+        },
+        {
+          "id": "c",
+          "text": "Network Play Center"
+        },
+        {
+          "id": "d",
+          "text": "Next Patch Content"
+        }
+      ],
+      "answer": "a",
+      "explanation": "NPC e un personaggio non controllato dal giocatore.",
+      "source": "https://www.britannica.com/topic/role-playing-video-game"
+    },
+    {
+      "id": "pop-VID-300",
+      "category": "Videogiochi",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Minecraft e un gioco sandbox.",
+      "answer": "true",
+      "explanation": "Minecraft lascia liberta di costruzione e esplorazione.",
+      "source": "https://www.minecraft.net"
+    },
+    {
+      "id": "pop-VID-400",
+      "category": "Videogiochi",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale console e stata lanciata da Sony nel 1994 in Giappone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PlayStation"
+        },
+        {
+          "id": "b",
+          "text": "Xbox"
+        },
+        {
+          "id": "c",
+          "text": "Dreamcast"
+        },
+        {
+          "id": "d",
+          "text": "Wii"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La PlayStation originale usci nel 1994.",
+      "source": "https://www.britannica.com/topic/PlayStation"
+    },
+    {
+      "id": "pop-VID-500",
+      "category": "Videogiochi",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il creatore finlandese di Angry Birds (azienda)?",
+      "answer": "Rovio",
+      "explanation": "Angry Birds e stato sviluppato da Rovio.",
+      "source": "https://www.rovio.com"
+    },
+    {
+      "id": "pop-ANI-100",
+      "category": "Anime e manga",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi e l autore di Dragon Ball?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Akira Toriyama"
+        },
+        {
+          "id": "b",
+          "text": "Eiichiro Oda"
+        },
+        {
+          "id": "c",
+          "text": "Masashi Kishimoto"
+        },
+        {
+          "id": "d",
+          "text": "Hayao Miyazaki"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Dragon Ball e di Akira Toriyama.",
+      "source": "https://www.britannica.com/biography/Toriyama-Akira"
+    },
+    {
+      "id": "pop-ANI-200",
+      "category": "Anime e manga",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale studio ha prodotto Spirited Away?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Studio Ghibli"
+        },
+        {
+          "id": "b",
+          "text": "Toei"
+        },
+        {
+          "id": "c",
+          "text": "Madhouse"
+        },
+        {
+          "id": "d",
+          "text": "Bones"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Spirited Away e uno Studio Ghibli.",
+      "source": "https://www.ghibli.jp"
+    },
+    {
+      "id": "pop-ANI-300",
+      "category": "Anime e manga",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "One Piece e un manga di Eiichiro Oda.",
+      "answer": "true",
+      "explanation": "One Piece e scritto e disegnato da Oda.",
+      "source": "https://www.britannica.com/topic/One-Piece"
+    },
+    {
+      "id": "pop-ANI-400",
+      "category": "Anime e manga",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa significa manga?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fumetto giapponese"
+        },
+        {
+          "id": "b",
+          "text": "Film d animazione"
+        },
+        {
+          "id": "c",
+          "text": "Videogioco"
+        },
+        {
+          "id": "d",
+          "text": "Teatro kabuki"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Manga indica i fumetti giapponesi.",
+      "source": "https://www.britannica.com/art/manga-Japanese-comics"
+    },
+    {
+      "id": "pop-ANI-500",
+      "category": "Anime e manga",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il regista di Il mio vicino Totoro?",
+      "answer": "Hayao Miyazaki",
+      "explanation": "Miyazaki ha diretto molti classici Ghibli.",
+      "source": "https://www.britannica.com/biography/Miyazaki-Hayao"
+    },
+    {
+      "id": "pop-SOC-100",
+      "category": "Social e internet",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Cosa significa URL?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uniform Resource Locator"
+        },
+        {
+          "id": "b",
+          "text": "User Remote Login"
+        },
+        {
+          "id": "c",
+          "text": "Universal Router Link"
+        },
+        {
+          "id": "d",
+          "text": "Uploaded Resource List"
+        }
+      ],
+      "answer": "a",
+      "explanation": "URL e l indirizzo di una risorsa web.",
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/URL"
+    },
+    {
+      "id": "pop-SOC-200",
+      "category": "Social e internet",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale azienda ha creato YouTube?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Google lo ha acquisito; fondato da Chad Hurley e altri"
+        },
+        {
+          "id": "b",
+          "text": "Microsoft"
+        },
+        {
+          "id": "c",
+          "text": "Amazon"
+        },
+        {
+          "id": "d",
+          "text": "IBM"
+        }
+      ],
+      "answer": "a",
+      "explanation": "YouTube fu fondato nel 2005 e poi acquisito da Google.",
+      "source": "https://www.britannica.com/topic/YouTube"
+    },
+    {
+      "id": "pop-SOC-300",
+      "category": "Social e internet",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "HTTPS aggiunge cifratura rispetto a HTTP.",
+      "answer": "true",
+      "explanation": "HTTPS usa TLS per proteggere la connessione.",
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS"
+    },
+    {
+      "id": "pop-SOC-400",
+      "category": "Social e internet",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa e un hashtag?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una parola chiave preceduta da #"
+        },
+        {
+          "id": "b",
+          "text": "Un virus"
+        },
+        {
+          "id": "c",
+          "text": "Un tipo di email"
+        },
+        {
+          "id": "d",
+          "text": "Un protocollo Wi-Fi"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Gli hashtag etichettano contenuti sui social.",
+      "source": "https://www.britannica.com/topic/hashtag"
+    },
+    {
+      "id": "pop-SOC-500",
+      "category": "Social e internet",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il protocollo usato per trasferire pagine web?",
+      "answer": "HTTP",
+      "explanation": "HTTP e Hypertext Transfer Protocol.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+    },
+    {
+      "id": "pop-FUM-100",
+      "category": "Fumetti",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale supereroe e noto come uomo pipistrello?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Batman"
+        },
+        {
+          "id": "b",
+          "text": "Superman"
+        },
+        {
+          "id": "c",
+          "text": "Spider-Man"
+        },
+        {
+          "id": "d",
+          "text": "Iron Man"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Batman e Bruce Wayne.",
+      "source": "https://www.britannica.com/topic/Batman-fictional-character"
+    },
+    {
+      "id": "pop-FUM-200",
+      "category": "Fumetti",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Chi ha creato Spider-Man insieme a Steve Ditko?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stan Lee"
+        },
+        {
+          "id": "b",
+          "text": "Bob Kane"
+        },
+        {
+          "id": "c",
+          "text": "Jack Kirby"
+        },
+        {
+          "id": "d",
+          "text": "Frank Miller"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Stan Lee e Steve Ditko crearono Spider-Man.",
+      "source": "https://www.britannica.com/biography/Stan-Lee"
+    },
+    {
+      "id": "pop-FUM-300",
+      "category": "Fumetti",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Tintin e un personaggio belga creato da Herge.",
+      "answer": "true",
+      "explanation": "Le avventure di Tintin sono di Herge.",
+      "source": "https://www.britannica.com/topic/Tintin"
+    },
+    {
+      "id": "pop-FUM-400",
+      "category": "Fumetti",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale casa editrice pubblica molti supereroi Marvel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Marvel Comics"
+        },
+        {
+          "id": "b",
+          "text": "DC Comics"
+        },
+        {
+          "id": "c",
+          "text": "Image"
+        },
+        {
+          "id": "d",
+          "text": "Dark Horse"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Marvel pubblica Spider-Man, X-Men e altri.",
+      "source": "https://www.britannica.com/topic/Marvel-Comics"
+    },
+    {
+      "id": "pop-FUM-500",
+      "category": "Fumetti",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il pianeta natale di Superman?",
+      "answer": "Krypton",
+      "explanation": "Superman proviene da Krypton.",
+      "source": "https://www.britannica.com/topic/Superman-fictional-character"
+    },
+    {
+      "id": "pop-TEA-100",
+      "category": "Teatro",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi ha scritto Romeo e Giulietta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "William Shakespeare"
+        },
+        {
+          "id": "b",
+          "text": "Moliere"
+        },
+        {
+          "id": "c",
+          "text": "Goldoni"
+        },
+        {
+          "id": "d",
+          "text": "Sofocle"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Shakespeare e l autore di Romeo and Juliet.",
+      "source": "https://www.britannica.com/topic/Romeo-and-Juliet-by-Shakespeare"
+    },
+    {
+      "id": "pop-TEA-200",
+      "category": "Teatro",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Cosa e un monologo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un discorso di un solo personaggio"
+        },
+        {
+          "id": "b",
+          "text": "Un duetto musicale"
+        },
+        {
+          "id": "c",
+          "text": "Una scena di massa"
+        },
+        {
+          "id": "d",
+          "text": "Un intervallo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Nel monologo parla un solo attore.",
+      "source": "https://www.britannica.com/art/monologue"
+    },
+    {
+      "id": "pop-TEA-300",
+      "category": "Teatro",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "La Commedia dell arte e una tradizione teatrale italiana.",
+      "answer": "true",
+      "explanation": "Nacque in Italia nel XVI secolo.",
+      "source": "https://www.britannica.com/art/commedia-dellarte"
+    },
+    {
+      "id": "pop-TEA-400",
+      "category": "Teatro",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale tragedia greca racconta Edipo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Edipo re"
+        },
+        {
+          "id": "b",
+          "text": "Antigone"
+        },
+        {
+          "id": "c",
+          "text": "Medea"
+        },
+        {
+          "id": "d",
+          "text": "Orestea"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Edipo re e di Sofocle.",
+      "source": "https://www.britannica.com/topic/Oedipus-Rex-play-by-Sophocles"
+    },
+    {
+      "id": "pop-TEA-500",
+      "category": "Teatro",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama lo spazio davanti al sipario dove agiscono gli attori?",
+      "answer": "Palcoscenico",
+      "explanation": "Il palcoscenico e l area di recitazione.",
+      "source": "https://www.britannica.com/art/stage-theatre"
+    },
+    {
+      "id": "pop-INV-100",
+      "category": "Invenzioni",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi e considerato inventore della stampa a caratteri mobili in Europa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Johannes Gutenberg"
+        },
+        {
+          "id": "b",
+          "text": "Leonardo"
+        },
+        {
+          "id": "c",
+          "text": "Galileo"
+        },
+        {
+          "id": "d",
+          "text": "Watt"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Gutenberg diffuse la stampa in Europa.",
+      "source": "https://www.britannica.com/biography/Johannes-Gutenberg"
+    },
+    {
+      "id": "pop-INV-200",
+      "category": "Invenzioni",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "A cosa serve il telefono?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A comunicare a distanza con la voce"
+        },
+        {
+          "id": "b",
+          "text": "A cuocere cibi"
+        },
+        {
+          "id": "c",
+          "text": "A misurare il vento"
+        },
+        {
+          "id": "d",
+          "text": "A stampare libri"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il telefono trasmette la voce a distanza.",
+      "source": "https://www.britannica.com/technology/telephone"
+    },
+    {
+      "id": "pop-INV-300",
+      "category": "Invenzioni",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "I fratelli Wright realizzarono un volo a motore controllato nel 1903.",
+      "answer": "true",
+      "explanation": "Il volo di Kitty Hawk e del 1903.",
+      "source": "https://www.britannica.com/biography/Wright-brothers"
+    },
+    {
+      "id": "pop-INV-400",
+      "category": "Invenzioni",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Chi brevettò una lampadina a incandescenza molto diffusa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thomas Edison"
+        },
+        {
+          "id": "b",
+          "text": "Nikola Tesla"
+        },
+        {
+          "id": "c",
+          "text": "Marconi"
+        },
+        {
+          "id": "d",
+          "text": "Bell"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Edison perfezionò e diffuse la lampadina.",
+      "source": "https://www.britannica.com/biography/Thomas-Edison"
+    },
+    {
+      "id": "pop-INV-500",
+      "category": "Invenzioni",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama lo strumento di Galileo per osservare i cieli?",
+      "answer": "Cannocchiale",
+      "explanation": "Galileo uso un cannocchiale astronomico.",
+      "source": "https://www.britannica.com/biography/Galileo-Galilei"
+    },
+    {
+      "id": "pop-MAT-100",
+      "category": "Matematica divertente",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quanto fa 7 x 8?",
+      "options": [
+        {
+          "id": "a",
+          "text": "56"
+        },
+        {
+          "id": "b",
+          "text": "54"
+        },
+        {
+          "id": "c",
+          "text": "63"
+        },
+        {
+          "id": "d",
+          "text": "48"
+        }
+      ],
+      "answer": "a",
+      "explanation": "7 per 8 e 56.",
+      "source": "https://www.britannica.com/science/multiplication"
+    },
+    {
+      "id": "pop-MAT-200",
+      "category": "Matematica divertente",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Qual e il prossimo numero primo dopo 7?",
+      "options": [
+        {
+          "id": "a",
+          "text": "11"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "15"
+        }
+      ],
+      "answer": "a",
+      "explanation": "9 e 10 non sono primi; 11 lo e.",
+      "source": "https://www.britannica.com/science/prime"
+    },
+    {
+      "id": "pop-MAT-300",
+      "category": "Matematica divertente",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Un triangolo ha tre lati.",
+      "answer": "true",
+      "explanation": "Per definizione il triangolo ha tre lati.",
+      "source": "https://www.britannica.com/science/triangle-mathematics"
+    },
+    {
+      "id": "pop-MAT-400",
+      "category": "Matematica divertente",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa rappresenta pi greco circa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3,14"
+        },
+        {
+          "id": "b",
+          "text": "2,71"
+        },
+        {
+          "id": "c",
+          "text": "1,41"
+        },
+        {
+          "id": "d",
+          "text": "9,81"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Pi e circa 3,14159.",
+      "source": "https://www.britannica.com/science/pi-mathematics"
+    },
+    {
+      "id": "pop-MAT-500",
+      "category": "Matematica divertente",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il teorema a^2 + b^2 = c^2 nei triangoli rettangoli?",
+      "answer": "Pitagora",
+      "explanation": "Il teorema di Pitagora lega i cateti all ipotenusa.",
+      "source": "https://www.britannica.com/science/Pythagorean-theorem"
+    },
+    {
+      "id": "pop-LIN-100",
+      "category": "Lingue del mondo",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale lingua si parla principalmente in Brasile?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Portoghese"
+        },
+        {
+          "id": "b",
+          "text": "Spagnolo"
+        },
+        {
+          "id": "c",
+          "text": "Francese"
+        },
+        {
+          "id": "d",
+          "text": "Inglese"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Brasile parla portoghese.",
+      "source": "https://www.britannica.com/place/Brazil"
+    },
+    {
+      "id": "pop-LIN-200",
+      "category": "Lingue del mondo",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Ciao in spagnolo si dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola"
+        },
+        {
+          "id": "b",
+          "text": "Bonjour"
+        },
+        {
+          "id": "c",
+          "text": "Hallo"
+        },
+        {
+          "id": "d",
+          "text": "Salut"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Hola e il saluto comune in spagnolo.",
+      "source": "https://www.britannica.com/topic/Spanish-language"
+    },
+    {
+      "id": "pop-LIN-300",
+      "category": "Lingue del mondo",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il giapponese usa anche caratteri kanji.",
+      "answer": "true",
+      "explanation": "Il giapponese usa kanji, hiragana e katakana.",
+      "source": "https://www.britannica.com/topic/Japanese-language"
+    },
+    {
+      "id": "pop-LIN-400",
+      "category": "Lingue del mondo",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale famiglia linguistica include italiano, francese e spagnolo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Romanza"
+        },
+        {
+          "id": "b",
+          "text": "Germanica"
+        },
+        {
+          "id": "c",
+          "text": "Slava"
+        },
+        {
+          "id": "d",
+          "text": "Uralica"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Sono lingue romanze derivate dal latino.",
+      "source": "https://www.britannica.com/topic/Romance-languages"
+    },
+    {
+      "id": "pop-LIN-500",
+      "category": "Lingue del mondo",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama lo studio scientifico del linguaggio?",
+      "answer": "Linguistica",
+      "explanation": "La linguistica studia struttura e uso delle lingue.",
+      "source": "https://www.britannica.com/science/linguistics"
+    }
+  ]
+}

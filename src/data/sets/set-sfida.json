@@ -1,0 +1,625 @@
+{
+  "id": "set-sfida",
+  "name": "Sfida",
+  "version": 1,
+  "categories": [
+    "Informatica e tecnologia",
+    "Storia",
+    "Scienze",
+    "Geografia",
+    "Sport",
+    "Cinema e serie TV",
+    "Musica",
+    "Lingua italiana e letteratura"
+  ],
+  "questions": [
+    {
+      "id": "sf-INF-100",
+      "category": "Informatica e tecnologia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Cosa significa la sigla USB?",
+      "options": [
+        { "id": "a", "text": "Universal Serial Bus" },
+        { "id": "b", "text": "United System Backup" },
+        { "id": "c", "text": "Universal System Board" },
+        { "id": "d", "text": "User Serial Byte" }
+      ],
+      "answer": "a",
+      "explanation": "USB sta per Universal Serial Bus, lo standard di connessione introdotto a meta anni Novanta per collegare periferiche al computer.",
+      "source": "https://www.usb.org/about"
+    },
+    {
+      "id": "sf-INF-200",
+      "category": "Informatica e tecnologia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Il linguaggio di programmazione Python prende il nome dal rettile pitone.",
+      "answer": "false",
+      "explanation": "Guido van Rossum scelse il nome ispirandosi al gruppo comico britannico Monty Python, non al serpente.",
+      "source": "https://docs.python.org/3/faq/general.html#why-is-it-called-python"
+    },
+    {
+      "id": "sf-INF-300",
+      "category": "Informatica e tecnologia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi propose il World Wide Web nel 1989 mentre lavorava al CERN?",
+      "options": [
+        { "id": "a", "text": "Vint Cerf" },
+        { "id": "b", "text": "Tim Berners-Lee" },
+        { "id": "c", "text": "Bill Gates" },
+        { "id": "d", "text": "Steve Jobs" }
+      ],
+      "answer": "b",
+      "explanation": "Tim Berners-Lee presento al CERN la proposta che diede origine al Web, con i primi concetti di URL, HTTP e HTML.",
+      "source": "https://home.cern/science/computing/birth-web"
+    },
+    {
+      "id": "sf-INF-400",
+      "category": "Informatica e tecnologia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In quale anno Apple presento al pubblico il primo iPhone?",
+      "options": [
+        { "id": "a", "text": "2005" },
+        { "id": "b", "text": "2007" },
+        { "id": "c", "text": "2009" },
+        { "id": "d", "text": "2010" }
+      ],
+      "answer": "b",
+      "explanation": "Steve Jobs annuncio il primo iPhone il 9 gennaio 2007; il dispositivo arrivo poi in vendita a giugno dello stesso anno.",
+      "source": "https://www.britannica.com/technology/iPhone"
+    },
+    {
+      "id": "sf-INF-500",
+      "category": "Informatica e tecnologia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama l'algoritmo di ordinamento con complessita media O(n log n) ideato da Tony Hoare intorno al 1960?",
+      "answer": "Quicksort",
+      "explanation": "Il Quicksort usa la strategia divide et impera scegliendo un elemento pivot per partizionare l'array.",
+      "source": "https://www.britannica.com/technology/quicksort"
+    },
+    {
+      "id": "sf-STO-100",
+      "category": "Storia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In che anno cadde il Muro di Berlino?",
+      "options": [
+        { "id": "a", "text": "1985" },
+        { "id": "b", "text": "1987" },
+        { "id": "c", "text": "1989" },
+        { "id": "d", "text": "1991" }
+      ],
+      "answer": "c",
+      "explanation": "La caduta del Muro di Berlino avvenne il 9 novembre 1989, aprendo la strada alla riunificazione tedesca.",
+      "source": "https://www.britannica.com/topic/Berlin-Wall"
+    },
+    {
+      "id": "sf-STO-200",
+      "category": "Storia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Chi fu il primo imperatore romano?",
+      "options": [
+        { "id": "a", "text": "Giulio Cesare" },
+        { "id": "b", "text": "Augusto" },
+        { "id": "c", "text": "Nerone" },
+        { "id": "d", "text": "Traiano" }
+      ],
+      "answer": "b",
+      "explanation": "Ottaviano, con il titolo di Augusto, divenne nel 27 a.C. il primo imperatore, pur mantenendo le forme della Repubblica.",
+      "source": "https://www.britannica.com/biography/Augustus-Roman-emperor"
+    },
+    {
+      "id": "sf-STO-300",
+      "category": "Storia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "La presa della Bastiglia del 14 luglio 1789 e considerata l'inizio della Rivoluzione francese.",
+      "answer": "true",
+      "explanation": "L'assalto alla fortezza-prigione della Bastiglia divenne il simbolo dell'inizio della Rivoluzione francese.",
+      "source": "https://www.britannica.com/event/French-Revolution"
+    },
+    {
+      "id": "sf-STO-400",
+      "category": "Storia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale trattato pose formalmente fine alla Prima guerra mondiale tra Germania e Potenze alleate nel 1919?",
+      "options": [
+        { "id": "a", "text": "Trattato di Versailles" },
+        { "id": "b", "text": "Trattato di Vienna" },
+        { "id": "c", "text": "Trattato di Utrecht" },
+        { "id": "d", "text": "Trattato di Tordesillas" }
+      ],
+      "answer": "a",
+      "explanation": "Il Trattato di Versailles, firmato il 28 giugno 1919, impose dure condizioni alla Germania sconfitta.",
+      "source": "https://www.britannica.com/event/Treaty-of-Versailles-1919"
+    },
+    {
+      "id": "sf-STO-500",
+      "category": "Storia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "In che anno fu firmata la Pace di Westfalia, che pose fine alla Guerra dei Trent'anni?",
+      "answer": "1648",
+      "explanation": "La Pace di Westfalia del 1648 chiuse la Guerra dei Trent'anni e ridefini gli equilibri politici e religiosi europei.",
+      "source": "https://www.britannica.com/event/Peace-of-Westphalia"
+    },
+    {
+      "id": "sf-SCI-100",
+      "category": "Scienze",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual e il simbolo chimico dell'oro?",
+      "options": [
+        { "id": "a", "text": "Ag" },
+        { "id": "b", "text": "Au" },
+        { "id": "c", "text": "Or" },
+        { "id": "d", "text": "Go" }
+      ],
+      "answer": "b",
+      "explanation": "Il simbolo Au deriva dal latino aurum; Ag indica invece l'argento.",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/element/Gold"
+    },
+    {
+      "id": "sf-SCI-200",
+      "category": "Scienze",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quanti cromosomi contiene una cellula somatica umana?",
+      "options": [
+        { "id": "a", "text": "23" },
+        { "id": "b", "text": "44" },
+        { "id": "c", "text": "46" },
+        { "id": "d", "text": "48" }
+      ],
+      "answer": "c",
+      "explanation": "Le cellule somatiche umane hanno 46 cromosomi, organizzati in 23 coppie; i gameti ne contengono 23.",
+      "source": "https://www.genome.gov/genetics-glossary/Chromosome"
+    },
+    {
+      "id": "sf-SCI-300",
+      "category": "Scienze",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il suono si propaga piu velocemente nell'acqua che nell'aria.",
+      "answer": "true",
+      "explanation": "Nell'acqua il suono viaggia a circa 1480 m/s, contro i circa 343 m/s in aria, grazie alla maggiore densita del mezzo.",
+      "source": "https://dosits.org/science/sound-in-water/how-does-sound-move/"
+    },
+    {
+      "id": "sf-SCI-400",
+      "category": "Scienze",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "A quale temperatura in gradi Celsius corrisponde lo zero assoluto (0 kelvin)?",
+      "options": [
+        { "id": "a", "text": "-100 C" },
+        { "id": "b", "text": "-273,15 C" },
+        { "id": "c", "text": "-459 C" },
+        { "id": "d", "text": "0 C" }
+      ],
+      "answer": "b",
+      "explanation": "Lo zero assoluto, limite inferiore teorico della temperatura, corrisponde a -273,15 C.",
+      "source": "https://www.britannica.com/science/absolute-zero"
+    },
+    {
+      "id": "sf-SCI-500",
+      "category": "Scienze",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il fenomeno, spiegato da Einstein nel 1905, per cui un metallo emette elettroni quando colpito dalla luce?",
+      "answer": "Effetto fotoelettrico",
+      "explanation": "La spiegazione dell'effetto fotoelettrico, basata sui quanti di luce, valse a Einstein il Nobel per la fisica nel 1921.",
+      "source": "https://www.nobelprize.org/prizes/physics/1921/summary/"
+    },
+    {
+      "id": "sf-GEO-100",
+      "category": "Geografia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual e la capitale dell'Australia?",
+      "options": [
+        { "id": "a", "text": "Sydney" },
+        { "id": "b", "text": "Melbourne" },
+        { "id": "c", "text": "Canberra" },
+        { "id": "d", "text": "Perth" }
+      ],
+      "answer": "c",
+      "explanation": "La capitale e Canberra, scelta come compromesso tra le rivali Sydney e Melbourne; nessuna delle due e capitale.",
+      "source": "https://www.britannica.com/place/Canberra"
+    },
+    {
+      "id": "sf-GEO-200",
+      "category": "Geografia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Qual e il fiume piu lungo d'Italia?",
+      "options": [
+        { "id": "a", "text": "Adige" },
+        { "id": "b", "text": "Tevere" },
+        { "id": "c", "text": "Po" },
+        { "id": "d", "text": "Arno" }
+      ],
+      "answer": "c",
+      "explanation": "Il Po, lungo circa 652 km, nasce dal Monviso e sfocia nell'Adriatico; e il fiume piu lungo d'Italia.",
+      "source": "https://www.treccani.it/enciclopedia/po/"
+    },
+    {
+      "id": "sf-GEO-300",
+      "category": "Geografia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il Lago di Garda e il lago piu esteso d'Italia.",
+      "answer": "true",
+      "explanation": "Con circa 370 kmq di superficie, il Lago di Garda e il piu grande lago italiano, davanti al Lago Maggiore.",
+      "source": "https://www.treccani.it/enciclopedia/lago-di-garda/"
+    },
+    {
+      "id": "sf-GEO-400",
+      "category": "Geografia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Qual e lo Stato piu piccolo del mondo per superficie?",
+      "options": [
+        { "id": "a", "text": "Principato di Monaco" },
+        { "id": "b", "text": "Nauru" },
+        { "id": "c", "text": "San Marino" },
+        { "id": "d", "text": "Citta del Vaticano" }
+      ],
+      "answer": "d",
+      "explanation": "La Citta del Vaticano, con circa 0,44 kmq, e lo Stato indipendente piu piccolo del mondo.",
+      "source": "https://www.britannica.com/place/Vatican-City"
+    },
+    {
+      "id": "sf-GEO-500",
+      "category": "Geografia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "multiple",
+      "text": "Come si chiama l'ampia area dell'Atlantico settentrionale priva di coste e nota per le alghe sargasso?",
+      "options": [
+        { "id": "a", "text": "Mar dei Sargassi" },
+        { "id": "b", "text": "Mar di Barents" },
+        { "id": "c", "text": "Mar dei Caraibi" },
+        { "id": "d", "text": "Mar di Weddell" }
+      ],
+      "answer": "a",
+      "explanation": "Il Mar dei Sargassi e delimitato da correnti oceaniche anziche da coste ed e caratterizzato dalle alghe del genere Sargassum.",
+      "source": "https://www.britannica.com/place/Sargasso-Sea"
+    },
+    {
+      "id": "sf-SPO-100",
+      "category": "Sport",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In quale sport il termine \"ace\" indica un servizio vincente non toccato dall'avversario?",
+      "options": [
+        { "id": "a", "text": "Calcio" },
+        { "id": "b", "text": "Tennis" },
+        { "id": "c", "text": "Rugby" },
+        { "id": "d", "text": "Pallacanestro" }
+      ],
+      "answer": "b",
+      "explanation": "Nel tennis l'ace e un servizio che l'avversario non riesce nemmeno a toccare, assegnando direttamente il punto.",
+      "source": "https://www.treccani.it/vocabolario/ace/"
+    },
+    {
+      "id": "sf-SPO-200",
+      "category": "Sport",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quanti giocatori di una stessa squadra di pallavolo sono contemporaneamente in campo?",
+      "options": [
+        { "id": "a", "text": "5" },
+        { "id": "b", "text": "6" },
+        { "id": "c", "text": "7" },
+        { "id": "d", "text": "11" }
+      ],
+      "answer": "b",
+      "explanation": "Nella pallavolo ogni squadra schiera 6 giocatori in campo, disposti su due linee.",
+      "source": "https://www.treccani.it/enciclopedia/pallavolo/"
+    },
+    {
+      "id": "sf-SPO-300",
+      "category": "Sport",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "La distanza ufficiale della maratona e di 42,195 chilometri.",
+      "answer": "true",
+      "explanation": "La maratona misura ufficialmente 42,195 km, distanza fissata nel 1921 dalla federazione internazionale di atletica.",
+      "source": "https://worldathletics.org/disciplines/road-running/marathon"
+    },
+    {
+      "id": "sf-SPO-400",
+      "category": "Sport",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In che anno la Nazionale italiana di calcio ha vinto il suo quarto e piu recente Campionato del Mondo?",
+      "options": [
+        { "id": "a", "text": "1982" },
+        { "id": "b", "text": "1994" },
+        { "id": "c", "text": "2006" },
+        { "id": "d", "text": "2010" }
+      ],
+      "answer": "c",
+      "explanation": "L'Italia vinse il Mondiale 2006 in Germania, battendo la Francia ai rigori nella finale di Berlino.",
+      "source": "https://www.fifa.com/en/tournaments/mens/worldcup/germany2006"
+    },
+    {
+      "id": "sf-SPO-500",
+      "category": "Sport",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Quale ciclista spagnolo vinse cinque Tour de France consecutivi dal 1991 al 1995?",
+      "answer": "Miguel Indurain",
+      "explanation": "Miguel Indurain fu il primo corridore a vincere cinque edizioni consecutive del Tour de France.",
+      "source": "https://www.letour.fr/en/history"
+    },
+    {
+      "id": "sf-CIN-100",
+      "category": "Cinema e serie TV",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi ha diretto il film \"Titanic\" del 1997?",
+      "options": [
+        { "id": "a", "text": "Steven Spielberg" },
+        { "id": "b", "text": "James Cameron" },
+        { "id": "c", "text": "Ridley Scott" },
+        { "id": "d", "text": "Martin Scorsese" }
+      ],
+      "answer": "b",
+      "explanation": "James Cameron diresse Titanic, che vinse 11 premi Oscar, record eguagliato da pochi altri film.",
+      "source": "https://www.britannica.com/topic/Titanic-film-by-Cameron"
+    },
+    {
+      "id": "sf-CIN-200",
+      "category": "Cinema e serie TV",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "In quale Stato degli Stati Uniti e prevalentemente ambientata la serie \"I Soprano\"?",
+      "options": [
+        { "id": "a", "text": "New York" },
+        { "id": "b", "text": "California" },
+        { "id": "c", "text": "New Jersey" },
+        { "id": "d", "text": "Illinois" }
+      ],
+      "answer": "c",
+      "explanation": "La vicenda di Tony Soprano e della sua famiglia si svolge principalmente nel New Jersey.",
+      "source": "https://www.britannica.com/topic/The-Sopranos"
+    },
+    {
+      "id": "sf-CIN-300",
+      "category": "Cinema e serie TV",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il film \"La vita e bella\" di Roberto Benigni vinse l'Oscar come miglior film straniero.",
+      "answer": "true",
+      "explanation": "Il film vinse l'Oscar come miglior film straniero nel 1999 e Benigni quello come miglior attore protagonista.",
+      "source": "https://www.oscars.org/oscars/ceremonies/1999"
+    },
+    {
+      "id": "sf-CIN-400",
+      "category": "Cinema e serie TV",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In che anno usci nelle sale il primo film della saga di Guerre Stellari (Star Wars)?",
+      "options": [
+        { "id": "a", "text": "1975" },
+        { "id": "b", "text": "1977" },
+        { "id": "c", "text": "1980" },
+        { "id": "d", "text": "1983" }
+      ],
+      "answer": "b",
+      "explanation": "Il primo film, poi noto come Episodio IV - Una nuova speranza, usci nel 1977 per la regia di George Lucas.",
+      "source": "https://www.britannica.com/topic/Star-Wars-film-series"
+    },
+    {
+      "id": "sf-CIN-500",
+      "category": "Cinema e serie TV",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Quale film di Paolo Sorrentino vinse l'Oscar per il miglior film straniero nel 2014?",
+      "answer": "La grande bellezza",
+      "explanation": "La grande bellezza vinse l'Oscar per il miglior film straniero alla cerimonia del 2014.",
+      "source": "https://www.oscars.org/oscars/ceremonies/2014"
+    },
+    {
+      "id": "sf-MUS-100",
+      "category": "Musica",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quante corde ha una chitarra classica standard?",
+      "options": [
+        { "id": "a", "text": "4" },
+        { "id": "b", "text": "5" },
+        { "id": "c", "text": "6" },
+        { "id": "d", "text": "7" }
+      ],
+      "answer": "c",
+      "explanation": "La chitarra classica ha 6 corde; strumenti come il basso elettrico ne hanno di norma 4.",
+      "source": "https://www.treccani.it/enciclopedia/chitarra/"
+    },
+    {
+      "id": "sf-MUS-200",
+      "category": "Musica",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale compositore italiano scrisse l'opera \"La Traviata\"?",
+      "options": [
+        { "id": "a", "text": "Gioachino Rossini" },
+        { "id": "b", "text": "Giuseppe Verdi" },
+        { "id": "c", "text": "Giacomo Puccini" },
+        { "id": "d", "text": "Gaetano Donizetti" }
+      ],
+      "answer": "b",
+      "explanation": "La Traviata, su libretto di Francesco Maria Piave, fu composta da Giuseppe Verdi e debutto nel 1853.",
+      "source": "https://www.britannica.com/topic/La-traviata"
+    },
+    {
+      "id": "sf-MUS-300",
+      "category": "Musica",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale strumento ad arco produce i suoni piu gravi in un'orchestra sinfonica?",
+      "options": [
+        { "id": "a", "text": "Violino" },
+        { "id": "b", "text": "Viola" },
+        { "id": "c", "text": "Violoncello" },
+        { "id": "d", "text": "Contrabbasso" }
+      ],
+      "answer": "d",
+      "explanation": "Il contrabbasso e il piu grande e grave degli strumenti ad arco dell'orchestra.",
+      "source": "https://www.britannica.com/art/double-bass"
+    },
+    {
+      "id": "sf-MUS-400",
+      "category": "Musica",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quante sinfonie complete compose Ludwig van Beethoven?",
+      "options": [
+        { "id": "a", "text": "5" },
+        { "id": "b", "text": "7" },
+        { "id": "c", "text": "9" },
+        { "id": "d", "text": "12" }
+      ],
+      "answer": "c",
+      "explanation": "Beethoven compose 9 sinfonie; la Nona include il celebre Inno alla gioia nel finale corale.",
+      "source": "https://www.britannica.com/biography/Ludwig-van-Beethoven"
+    },
+    {
+      "id": "sf-MUS-500",
+      "category": "Musica",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la scala musicale formata da tutti e dodici i semitoni dell'ottava?",
+      "answer": "Scala cromatica",
+      "explanation": "La scala cromatica procede per semitoni e comprende tutte e dodici le note dell'ottava temperata.",
+      "source": "https://www.britannica.com/art/chromatic-scale"
+    },
+    {
+      "id": "sf-LET-100",
+      "category": "Lingua italiana e letteratura",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi e l'autore della \"Divina Commedia\"?",
+      "options": [
+        { "id": "a", "text": "Francesco Petrarca" },
+        { "id": "b", "text": "Dante Alighieri" },
+        { "id": "c", "text": "Giovanni Boccaccio" },
+        { "id": "d", "text": "Ludovico Ariosto" }
+      ],
+      "answer": "b",
+      "explanation": "La Divina Commedia fu scritta da Dante Alighieri ed e divisa in Inferno, Purgatorio e Paradiso.",
+      "source": "https://www.treccani.it/enciclopedia/dante-alighieri/"
+    },
+    {
+      "id": "sf-LET-200",
+      "category": "Lingua italiana e letteratura",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale figura retorica consiste nella ripetizione degli stessi suoni o consonanti in parole vicine?",
+      "options": [
+        { "id": "a", "text": "Metafora" },
+        { "id": "b", "text": "Allitterazione" },
+        { "id": "c", "text": "Anafora" },
+        { "id": "d", "text": "Ossimoro" }
+      ],
+      "answer": "b",
+      "explanation": "L'allitterazione e la ripetizione di suoni o lettere uguali in parole vicine, usata per effetti fonici.",
+      "source": "https://www.treccani.it/vocabolario/allitterazione/"
+    },
+    {
+      "id": "sf-LET-300",
+      "category": "Lingua italiana e letteratura",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "In quale secolo visse il poeta Francesco Petrarca, autore del \"Canzoniere\"?",
+      "options": [
+        { "id": "a", "text": "XIII secolo" },
+        { "id": "b", "text": "XIV secolo" },
+        { "id": "c", "text": "XV secolo" },
+        { "id": "d", "text": "XVI secolo" }
+      ],
+      "answer": "b",
+      "explanation": "Petrarca visse dal 1304 al 1374, dunque nel XIV secolo, ed e considerato padre dell'umanesimo.",
+      "source": "https://www.treccani.it/enciclopedia/francesco-petrarca/"
+    },
+    {
+      "id": "sf-LET-400",
+      "category": "Lingua italiana e letteratura",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale poeta italiano e autore della raccolta poetica \"Myricae\"?",
+      "options": [
+        { "id": "a", "text": "Giosue Carducci" },
+        { "id": "b", "text": "Giovanni Pascoli" },
+        { "id": "c", "text": "Gabriele D'Annunzio" },
+        { "id": "d", "text": "Giacomo Leopardi" }
+      ],
+      "answer": "b",
+      "explanation": "Myricae e una raccolta di Giovanni Pascoli, pubblicata la prima volta nel 1891.",
+      "source": "https://www.treccani.it/enciclopedia/giovanni-pascoli/"
+    },
+    {
+      "id": "sf-LET-500",
+      "category": "Lingua italiana e letteratura",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "multiple",
+      "text": "Quale scrittrice italiana vinse il Premio Nobel per la letteratura nel 1926?",
+      "options": [
+        { "id": "a", "text": "Grazia Deledda" },
+        { "id": "b", "text": "Elsa Morante" },
+        { "id": "c", "text": "Natalia Ginzburg" },
+        { "id": "d", "text": "Ada Negri" }
+      ],
+      "answer": "a",
+      "explanation": "La scrittrice sarda Grazia Deledda ricevette il Nobel per la letteratura del 1926, prima italiana a ottenerlo.",
+      "source": "https://www.nobelprize.org/prizes/literature/1926/summary/"
+    }
+  ]
+}

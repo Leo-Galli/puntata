@@ -1,0 +1,625 @@
+{
+  "id": "set-classico",
+  "name": "Classico",
+  "version": 1,
+  "categories": [
+    "Informatica e tecnologia",
+    "Storia",
+    "Scienze",
+    "Geografia",
+    "Sport",
+    "Cinema e serie TV",
+    "Musica",
+    "Lingua italiana e letteratura"
+  ],
+  "questions": [
+    {
+      "id": "sc-INF-100",
+      "category": "Informatica e tecnologia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Cosa significa la sigla RAM in informatica?",
+      "options": [
+        { "id": "a", "text": "Read Access Module" },
+        { "id": "b", "text": "Random Access Memory" },
+        { "id": "c", "text": "Rapid Archive Media" },
+        { "id": "d", "text": "Remote Application Manager" }
+      ],
+      "answer": "b",
+      "explanation": "RAM sta per Random Access Memory: è la memoria volatile in cui il computer conserva temporaneamente i dati in uso.",
+      "source": "https://www.britannica.com/technology/RAM-computing"
+    },
+    {
+      "id": "sc-INF-200",
+      "category": "Informatica e tecnologia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale di questi dispositivi è usato principalmente come memoria di massa?",
+      "options": [
+        { "id": "a", "text": "Processore" },
+        { "id": "b", "text": "Scheda grafica" },
+        { "id": "c", "text": "Disco rigido o SSD" },
+        { "id": "d", "text": "Memoria cache della CPU" }
+      ],
+      "answer": "c",
+      "explanation": "Hard disk e SSD conservano file e programmi in modo non volatile, a differenza della RAM.",
+      "source": "https://www.britannica.com/technology/computer-memory"
+    },
+    {
+      "id": "sc-INF-300",
+      "category": "Informatica e tecnologia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale società sviluppò il sistema operativo Windows?",
+      "options": [
+        { "id": "a", "text": "Apple" },
+        { "id": "b", "text": "Microsoft" },
+        { "id": "c", "text": "IBM" },
+        { "id": "d", "text": "Google" }
+      ],
+      "answer": "b",
+      "explanation": "Microsoft pubblicò la prima versione di Windows nel 1985, evolvendo poi l'intera famiglia di sistemi operativi desktop.",
+      "source": "https://www.britannica.com/topic/Windows-OS"
+    },
+    {
+      "id": "sc-INF-400",
+      "category": "Informatica e tecnologia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quanti bit compongono un byte?",
+      "options": [
+        { "id": "a", "text": "4" },
+        { "id": "b", "text": "8" },
+        { "id": "c", "text": "16" },
+        { "id": "d", "text": "32" }
+      ],
+      "answer": "b",
+      "explanation": "Per convenzione informatica un byte è formato da otto bit ed è l'unità fondamentale per misurare la memoria.",
+      "source": "https://www.britannica.com/technology/byte"
+    },
+    {
+      "id": "sc-INF-500",
+      "category": "Informatica e tecnologia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Di cosa è l'abbreviazione PDF, formato molto usato per i documenti digitali?",
+      "answer": "Portable Document Format",
+      "explanation": "PDF significa Portable Document Format ed è stato standardizzato da Adobe per conservare layout e tipografia in modo univoco.",
+      "source": "https://www.iso.org/standard/75839.html"
+    },
+    {
+      "id": "sc-STO-100",
+      "category": "Storia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In che anno ebbe inizio la Seconda guerra mondiale in Europa?",
+      "options": [
+        { "id": "a", "text": "1914" },
+        { "id": "b", "text": "1935" },
+        { "id": "c", "text": "1939" },
+        { "id": "d", "text": "1945" }
+      ],
+      "answer": "c",
+      "explanation": "La guerra scoppiò in Europa con l'invasione della Polonia da parte della Germania nazista il 1 settembre 1939.",
+      "source": "https://www.britannica.com/event/World-War-II"
+    },
+    {
+      "id": "sc-STO-200",
+      "category": "Storia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale navigatore genovese raggiunse le Americhe nel 1492 al servizio della Spagna?",
+      "options": [
+        { "id": "a", "text": "Cristoforo Colombo" },
+        { "id": "b", "text": "Marco Polo" },
+        { "id": "c", "text": "Amerigo Vespucci" },
+        { "id": "d", "text": "Ferdinando Magellano" }
+      ],
+      "answer": "a",
+      "explanation": "Cristoforo Colombo completò il suo primo viaggio atlantico nell'ottobre del 1492, approdando nelle Bahamas.",
+      "source": "https://www.britannica.com/biography/Christopher-Columbus"
+    },
+    {
+      "id": "sc-STO-300",
+      "category": "Storia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Galileo Galilei fu processato dall'Inquisizione per aver sostenuto il modello eliocentrico del Sistema Solare.",
+      "answer": "true",
+      "explanation": "Nel 1633 Galileo fu costretto all'abiura e agli arresti domiciliari per aver sostenuto il modello copernicano.",
+      "source": "https://www.britannica.com/biography/Galileo-Galilei"
+    },
+    {
+      "id": "sc-STO-400",
+      "category": "Storia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In quale anno fu proclamato il Regno d'Italia con capitale Torino?",
+      "options": [
+        { "id": "a", "text": "1848" },
+        { "id": "b", "text": "1861" },
+        { "id": "c", "text": "1870" },
+        { "id": "d", "text": "1915" }
+      ],
+      "answer": "b",
+      "explanation": "Il 17 marzo 1861 il Parlamento italiano proclamò Vittorio Emanuele II re d'Italia, concludendo gran parte del processo di unificazione.",
+      "source": "https://www.treccani.it/enciclopedia/regno-d-italia_%28Dizionario-di-Storia%29/"
+    },
+    {
+      "id": "sc-STO-500",
+      "category": "Storia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "In quale anno cadde tradizionalmente l'Impero romano d'Occidente dopo la deposizione di Romolo Augustolo?",
+      "answer": "476",
+      "explanation": "L'anno 476 è la data convenzionale della fine dell'Impero romano d'Occidente, segnando l'inizio dell'Alto Medioevo in Europa.",
+      "source": "https://www.britannica.com/place/Roman-Empire"
+    },
+    {
+      "id": "sc-SCI-100",
+      "category": "Scienze",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual è il pianeta più vicino al Sole?",
+      "options": [
+        { "id": "a", "text": "Venere" },
+        { "id": "b", "text": "Mercurio" },
+        { "id": "c", "text": "Terra" },
+        { "id": "d", "text": "Marte" }
+      ],
+      "answer": "b",
+      "explanation": "Mercurio orbita più vicino alla nostra stella ed è il pianeta con l'anno siderale più breve nel Sistema Solare.",
+      "source": "https://solarsystem.nasa.gov/planets/mercury/overview/"
+    },
+    {
+      "id": "sc-SCI-200",
+      "category": "Scienze",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale gas costituisce circa il 78% dell'atmosfera terrestre?",
+      "options": [
+        { "id": "a", "text": "Ossigeno" },
+        { "id": "b", "text": "Azoto" },
+        { "id": "c", "text": "Anidride carbonica" },
+        { "id": "d", "text": "Idrogeno" }
+      ],
+      "answer": "b",
+      "explanation": "L'azoto molecolare (N₂) è il componente più abbondante dell'aria che respiriamo, mentre l'ossigeno ne copre circa il 21%.",
+      "source": "https://www.nasa.gov/earth/nitrogen-the-bring-down-to-earth-element/"
+    },
+    {
+      "id": "sc-SCI-300",
+      "category": "Scienze",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "La Terra è il terzo pianeta contando dal Sole.",
+      "answer": "true",
+      "explanation": "L'ordine dei pianeti interni è Mercurio, Venere, Terra e Marte: la Terra occupa quindi la terza posizione.",
+      "source": "https://solarsystem.nasa.gov/solar-system/our-solar-system/overview/"
+    },
+    {
+      "id": "sc-SCI-400",
+      "category": "Scienze",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale organo pompa il sangue in tutto il corpo umano?",
+      "options": [
+        { "id": "a", "text": "Polmone" },
+        { "id": "b", "text": "Fegato" },
+        { "id": "c", "text": "Cuore" },
+        { "id": "d", "text": "Rene" }
+      ],
+      "answer": "c",
+      "explanation": "Il cuore è un muscolo cavo che genera la pressione necessaria a far circolare il sangue nell'apparato cardiovascolare.",
+      "source": "https://www.britannica.com/science/heart"
+    },
+    {
+      "id": "sc-SCI-500",
+      "category": "Scienze",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la forza che attrae gli oggetti verso il centro della Terra?",
+      "answer": "Gravità",
+      "explanation": "La gravità terrestre è un caso particolare dell'attrazione gravitazionale descritta dalla legge di gravitazione universale di Newton.",
+      "source": "https://www.britannica.com/science/gravity-physics"
+    },
+    {
+      "id": "sc-GEO-100",
+      "category": "Geografia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual è la capitale dell'Italia?",
+      "options": [
+        { "id": "a", "text": "Milano" },
+        { "id": "b", "text": "Napoli" },
+        { "id": "c", "text": "Roma" },
+        { "id": "d", "text": "Firenze" }
+      ],
+      "answer": "c",
+      "explanation": "Roma è la capitale della Repubblica Italiana e sede delle principali istituzioni dello Stato.",
+      "source": "https://www.istat.it/it/archivio/14562"
+    },
+    {
+      "id": "sc-GEO-200",
+      "category": "Geografia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale mare bagna le coste orientali dell'Italia peninsulare?",
+      "options": [
+        { "id": "a", "text": "Mar Tirreno" },
+        { "id": "b", "text": "Mar Adriatico" },
+        { "id": "c", "text": "Mar Ligure" },
+        { "id": "d", "text": "Mar Ionio" }
+      ],
+      "answer": "b",
+      "explanation": "L'Adriatico separa la penisola italiana dai Balcani e lambisce regioni come Veneto, Marche, Puglia e Friuli-Venezia Giulia.",
+      "source": "https://www.britannica.com/place/Adriatic-Sea"
+    },
+    {
+      "id": "sc-GEO-300",
+      "category": "Geografia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il deserto del Sahara si trova principalmente nel continente africano.",
+      "answer": "true",
+      "explanation": "Il Sahara è il deserto caldo più vasto del pianeta e si estende per milioni di chilometri quadrati nell'Africa settentrionale.",
+      "source": "https://www.britannica.com/place/Sahara-Desert"
+    },
+    {
+      "id": "sc-GEO-400",
+      "category": "Geografia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale fiume attraversa la città di Parigi?",
+      "options": [
+        { "id": "a", "text": "Tamigi" },
+        { "id": "b", "text": "Senna" },
+        { "id": "c", "text": "Danubio" },
+        { "id": "d", "text": "Tevere" }
+      ],
+      "answer": "b",
+      "explanation": "La Senna attraversa Parigi da est a sud-est ed è stata centrale nello sviluppo urbanistico della capitale francese.",
+      "source": "https://www.britannica.com/place/Seine-River"
+    },
+    {
+      "id": "sc-GEO-500",
+      "category": "Geografia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "multiple",
+      "text": "Qual è la montagna più alta d'Europa secondo i confini geografici generalmente accettati?",
+      "options": [
+        { "id": "a", "text": "Monte Bianco" },
+        { "id": "b", "text": "Monte Elbrus" },
+        { "id": "c", "text": "Corno Grande" },
+        { "id": "d", "text": "Matterhorn" }
+      ],
+      "answer": "b",
+      "explanation": "L'Elbrus, nel Caucaso russo, raggiunge i 5.642 metri ed è considerato la vetta più elevata del continente europeo.",
+      "source": "https://www.britannica.com/place/Mount-Elbrus"
+    },
+    {
+      "id": "sc-SPO-100",
+      "category": "Sport",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quanti giocatori di una squadra sono in campo contemporaneamente nel calcio?",
+      "options": [
+        { "id": "a", "text": "7" },
+        { "id": "b", "text": "9" },
+        { "id": "c", "text": "11" },
+        { "id": "d", "text": "15" }
+      ],
+      "answer": "c",
+      "explanation": "Il regolamento FIFA prevede undici giocatori per squadra in campo, compreso il portiere.",
+      "source": "https://www.fifa.com/technical/football-laws"
+    },
+    {
+      "id": "sc-SPO-200",
+      "category": "Sport",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "In quale sport si disputano gli incontri sulla superficie di un ring tra due pugili?",
+      "options": [
+        { "id": "a", "text": "Scherma" },
+        { "id": "b", "text": "Pugilato" },
+        { "id": "c", "text": "Judo" },
+        { "id": "d", "text": "Wrestling" }
+      ],
+      "answer": "b",
+      "explanation": "Il pugilato è uno sport da combattimento in cui i colpi sono portati solo con i guantaggi protetti sul ring.",
+      "source": "https://www.britannica.com/sports/boxing"
+    },
+    {
+      "id": "sc-SPO-300",
+      "category": "Sport",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Nel basket regolamentare l'altezza del canestro dal pavimento è di 3,05 metri.",
+      "answer": "true",
+      "explanation": "La misura fu fissata da James Naismith e resta standard in FIBA e NBA per il cerchio di diametro 45 centimetri.",
+      "source": "https://www.fiba.basketball/documents/official-basketball-rules"
+    },
+    {
+      "id": "sc-SPO-400",
+      "category": "Sport",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale paese ospitò i Giochi Olimpici estivi del 1960?",
+      "options": [
+        { "id": "a", "text": "Giappone" },
+        { "id": "b", "text": "Messico" },
+        { "id": "c", "text": "Italia" },
+        { "id": "d", "text": "Germania" }
+      ],
+      "answer": "c",
+      "explanation": "Roma organizzò i Giochi del 1960, primo Olimpiade trasmessa alla televisione su scala internazionale.",
+      "source": "https://www.olympics.com/en/olympic-games/rome-1960"
+    },
+    {
+      "id": "sc-SPO-500",
+      "category": "Sport",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "In quale città italiana si trova lo stadio San Siro, sede del derby tra Milan e Inter?",
+      "answer": "Milano",
+      "explanation": "Lo stadio Giuseppe Meazza, noto come San Siro, è nel quartiere milanese omonimo ed è condiviso dalle due squadre cittadine.",
+      "source": "https://www.milano.it/en/discover/areas-portals/san-siro-stadium"
+    },
+    {
+      "id": "sc-CIN-100",
+      "category": "Cinema e serie TV",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale regista italiano è famoso per il film \"La dolce vita\" del 1960?",
+      "options": [
+        { "id": "a", "text": "Federico Fellini" },
+        { "id": "b", "text": "Luchino Visconti" },
+        { "id": "c", "text": "Michelangelo Antonioni" },
+        { "id": "d", "text": "Pier Paolo Pasolini" }
+      ],
+      "answer": "a",
+      "explanation": "Federico Fellini firmò uno dei capolavori del cinema italiano con Marcello Mastroianni e Anita Ekberg nel ruolo di Sylvia.",
+      "source": "https://www.britannica.com/topic/La-Dolce-Vita"
+    },
+    {
+      "id": "sc-CIN-200",
+      "category": "Cinema e serie TV",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Come si chiama la casa produttrice statunitense famosa per i film d'animazione con una lampada e un pallone magico?",
+      "options": [
+        { "id": "a", "text": "DreamWorks" },
+        { "id": "b", "text": "Pixar" },
+        { "id": "c", "text": "Blue Sky" },
+        { "id": "d", "text": "Studio Ghibli" }
+      ],
+      "answer": "b",
+      "explanation": "Pixar, prima di entrare nel gruppo Disney, ha reso celebri la lampada di Luxo Jr. e il mondo di Toy Story.",
+      "source": "https://www.pixar.com/about"
+    },
+    {
+      "id": "sc-CIN-300",
+      "category": "Cinema e serie TV",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il film \"E.T. l'extra-terrestre\" fu diretto da Steven Spielberg.",
+      "answer": "true",
+      "explanation": "Spielberg completò nel 1982 questo sciocco-fantascienza diventato uno dei maggiori incassi della storia del cinema.",
+      "source": "https://www.britannica.com/topic/E-T-the-Extra-Terrestrial"
+    },
+    {
+      "id": "sc-CIN-400",
+      "category": "Cinema e serie TV",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In quale decennio uscì nelle sale il primo film della saga originale di Guerre stellari?",
+      "options": [
+        { "id": "a", "text": "Anni Sessanta" },
+        { "id": "b", "text": "Anni Settanta" },
+        { "id": "c", "text": "Anni Ottanta" },
+        { "id": "d", "text": "Anni Novanta" }
+      ],
+      "answer": "b",
+      "explanation": "Star Wars venne distribuito nel maggio 1977 e avviò uno dei franchise più longevi della fantascienza cinematografica.",
+      "source": "https://www.britannica.com/topic/Star-Wars-film-by-Lucas"
+    },
+    {
+      "id": "sc-CIN-500",
+      "category": "Cinema e serie TV",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la scuola di magia frequentata da Harry Potter nei romanzi di J. K. Rowling?",
+      "answer": "Hogwarts",
+      "explanation": "La Scuola di Magia e Stregoneria di Hogwarts è il collegio scozzese immaginario dove si svolge gran parte della saga.",
+      "source": "https://www.wizardingworld.com/"
+    },
+    {
+      "id": "sc-MUS-100",
+      "category": "Musica",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quante corde ha un violino standard?",
+      "options": [
+        { "id": "a", "text": "Quattro" },
+        { "id": "b", "text": "Cinque" },
+        { "id": "c", "text": "Sei" },
+        { "id": "d", "text": "Sette" }
+      ],
+      "answer": "a",
+      "explanation": "Le quattro corde accordate in quinte (sol, re, la, mi) sono la configurazione classica del violino da secoli.",
+      "source": "https://www.britannica.com/art/violin"
+    },
+    {
+      "id": "sc-MUS-200",
+      "category": "Musica",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale compositore italiano scrisse il ciclo concertistico \"Le quattro stagioni\"?",
+      "options": [
+        { "id": "a", "text": "Giuseppe Verdi" },
+        { "id": "b", "text": "Antonio Vivaldi" },
+        { "id": "c", "text": "Gioachino Rossini" },
+        { "id": "d", "text": "Claudio Monteverdi" }
+      ],
+      "answer": "b",
+      "explanation": "Antonio Vivaldi compose le quattro concerti intorno al 1720, ognuno ispirato a una stagione dell'anno.",
+      "source": "https://www.britannica.com/topic/The-Four-Seasons-by-Vivaldi"
+    },
+    {
+      "id": "sc-MUS-300",
+      "category": "Musica",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quante linee orizzontali formano un pentagramma nella notazione musicale occidentale?",
+      "options": [
+        { "id": "a", "text": "Tre" },
+        { "id": "b", "text": "Quattro" },
+        { "id": "c", "text": "Cinque" },
+        { "id": "d", "text": "Sei" }
+      ],
+      "answer": "c",
+      "explanation": "Il pentagramma è composto da cinque linee parallele ugualmente distanziate su cui si scrivono le note.",
+      "source": "https://www.britannica.com/art/staff-music"
+    },
+    {
+      "id": "sc-MUS-400",
+      "category": "Musica",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "truefalse",
+      "text": "Ludwig van Beethoven compose nove sinfonie complete.",
+      "answer": "true",
+      "explanation": "La Nona sinfonia con il finale corale sul testo dell'«Inno alla gioia» fu la sua ultima sinfonia terminata.",
+      "source": "https://www.britannica.com/biography/Ludwig-van-Beethoven"
+    },
+    {
+      "id": "sc-MUS-500",
+      "category": "Musica",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Quale compositore italiano scrisse l'opera \"Nabucco\", che include il coro \"Va, pensiero\"?",
+      "answer": "Giuseppe Verdi",
+      "explanation": "Il Nabucco del 1842 consacrò Giuseppe Verdi e il «Va, pensiero» divenne un inno popolare legato al Risorgimento.",
+      "source": "https://www.britannica.com/topic/Nabucco"
+    },
+    {
+      "id": "sc-LET-100",
+      "category": "Lingua italiana e letteratura",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi è l'autore del romanzo \"I promessi sposi\"?",
+      "options": [
+        { "id": "a", "text": "Alessandro Manzoni" },
+        { "id": "b", "text": "Ugo Foscolo" },
+        { "id": "c", "text": "Giacomo Leopardi" },
+        { "id": "d", "text": "Giovanni Verga" }
+      ],
+      "answer": "a",
+      "explanation": "Manzoni pubblicò l'opera tra il 1825 e il 1827, divenuta il romanzo storico italiano per eccellenza.",
+      "source": "https://www.treccani.it/enciclopedia/i-promessi-sposi_%28Dizionario-di-letteratura%29/"
+    },
+    {
+      "id": "sc-LET-200",
+      "category": "Lingua italiana e letteratura",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale accento grafico compare sulla parola italiana \"città\"?",
+      "options": [
+        { "id": "a", "text": "Accento acuto sulla a" },
+        { "id": "b", "text": "Accento grave sulla a" },
+        { "id": "c", "text": "Accento circonflesso sulla i" },
+        { "id": "d", "text": "Nessun accento" }
+      ],
+      "answer": "b",
+      "explanation": "La vocale finale è tonica e porta l'accento grave (à) per indicare la pronuncia chiusa della sillaba.",
+      "source": "https://dizionario-italiano.it/parola/citta"
+    },
+    {
+      "id": "sc-LET-300",
+      "category": "Lingua italiana e letteratura",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi scrisse la \"Divina Commedia\"?",
+      "options": [
+        { "id": "a", "text": "Francesco Petrarca" },
+        { "id": "b", "text": "Dante Alighieri" },
+        { "id": "c", "text": "Giovanni Boccaccio" },
+        { "id": "d", "text": "Lodovico Ariosto" }
+      ],
+      "answer": "b",
+      "explanation": "Dante Alighieri compose il poema tra circa il 1304 e il 1321, fondando la letteratura italiana in volgare.",
+      "source": "https://www.treccani.it/enciclopedia/divina-commedia_%28Dizionario-di-letteratura%29/"
+    },
+    {
+      "id": "sc-LET-400",
+      "category": "Lingua italiana e letteratura",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quante novelle compongono il \"Decameron\" di Giovanni Boccaccio?",
+      "options": [
+        { "id": "a", "text": "50" },
+        { "id": "b", "text": "100" },
+        { "id": "c", "text": "120" },
+        { "id": "d", "text": "150" }
+      ],
+      "answer": "b",
+      "explanation": "Dieci ragazzi raccontano ciascuno una novella al giorno per dieci giornate, per un totale di cento storie.",
+      "source": "https://www.treccani.it/enciclopedia/decameron_%28Dizionario-di-letteratura%29/"
+    },
+    {
+      "id": "sc-LET-500",
+      "category": "Lingua italiana e letteratura",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "multiple",
+      "text": "Quale poeta italiano è autore del sonetto \"A Silvia\"?",
+      "options": [
+        { "id": "a", "text": "Giacomo Leopardi" },
+        { "id": "b", "text": "Ugo Foscolo" },
+        { "id": "c", "text": "Giosuè Carducci" },
+        { "id": "d", "text": "Gabriele D'Annunzio" }
+      ],
+      "answer": "a",
+      "explanation": "\"A Silvia\" è uno dei canti leopardiani più celebri e racconta il ricordo dell'amata Teresa Luciani.",
+      "source": "https://www.treccani.it/enciclopedia/silvia_%28Dizionario-di-letteratura%29/"
+    }
+  ]
+}

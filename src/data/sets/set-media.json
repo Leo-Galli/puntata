@@ -1,0 +1,820 @@
+{
+  "id": "set-media",
+  "name": "Media",
+  "version": 1,
+  "categories": [
+    "Fotografia",
+    "Pubblicita",
+    "Podcast e radio",
+    "Giornalismo",
+    "Youtube e creator",
+    "Libri young adult",
+    "Podcast fiction",
+    "Design grafico"
+  ],
+  "questions": [
+    {
+      "id": "md-FOT-100",
+      "category": "Fotografia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Cosa regola la quantità di luce che entra nell'obiettivo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Diaframma"
+        },
+        {
+          "id": "b",
+          "text": "Cornice"
+        },
+        {
+          "id": "c",
+          "text": "Cartolina"
+        },
+        {
+          "id": "d",
+          "text": "Cornetta"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il diaframma controlla l'apertura.",
+      "source": "https://www.britannica.com/technology/aperture-photography"
+    },
+    {
+      "id": "md-FOT-200",
+      "category": "Fotografia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Il bianco e nero è uno stile fotografico senza colore.",
+      "answer": "true",
+      "explanation": "Molte foto artistiche sono in monocromo.",
+      "source": "https://www.britannica.com/technology/photography"
+    },
+    {
+      "id": "md-FOT-300",
+      "category": "Fotografia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale formato file comprime spesso le foto sul web?",
+      "options": [
+        {
+          "id": "a",
+          "text": "JPEG"
+        },
+        {
+          "id": "b",
+          "text": "CSV"
+        },
+        {
+          "id": "c",
+          "text": "MP3"
+        },
+        {
+          "id": "d",
+          "text": "TXT"
+        }
+      ],
+      "answer": "a",
+      "explanation": "JPEG è comune per immagini.",
+      "source": "https://www.britannica.com/technology/JPEG"
+    },
+    {
+      "id": "md-FOT-400",
+      "category": "Fotografia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "La regola dei terzi aiuta a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Comporre l'inquadratura"
+        },
+        {
+          "id": "b",
+          "text": "Sviluppare pellicola al buio solo"
+        },
+        {
+          "id": "c",
+          "text": "Stampare giornali"
+        },
+        {
+          "id": "d",
+          "text": "Regolare la radio AM"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Suddivide il frame in nove zone.",
+      "source": "https://www.britannica.com/technology/photography"
+    },
+    {
+      "id": "md-FOT-500",
+      "category": "Fotografia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama l'effetto sfocato dello sfondo in ritratto con obiettivo luminoso?",
+      "answer": "Bokeh",
+      "explanation": "Il bokeh dipende da aperture ampie.",
+      "source": "https://www.britannica.com/technology/photography"
+    },
+    {
+      "id": "md-PUB-100",
+      "category": "Pubblicita",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Cosa è uno slogan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Frase breve di un brand"
+        },
+        {
+          "id": "b",
+          "text": "Tipo di fotocamera"
+        },
+        {
+          "id": "c",
+          "text": "Canale radiofonico"
+        },
+        {
+          "id": "d",
+          "text": "Mappa geografica"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Lo slogan riassume un messaggio pubblicitario.",
+      "source": "https://www.britannica.com/topic/advertising"
+    },
+    {
+      "id": "md-PUB-200",
+      "category": "Pubblicita",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Un logo identifica visivamente un marchio.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Il logo rafforza il riconoscimento.",
+      "source": "https://www.britannica.com/topic/logo"
+    },
+    {
+      "id": "md-PUB-300",
+      "category": "Pubblicita",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale mezzo trasmette spot anche in streaming online?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Video digitale"
+        },
+        {
+          "id": "b",
+          "text": "Solo telegrafia"
+        },
+        {
+          "id": "c",
+          "text": "Incisioni rupestri"
+        },
+        {
+          "id": "d",
+          "text": "Carta assorbente"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il video online è un canale pubblicitario.",
+      "source": "https://www.britannica.com/topic/advertising"
+    },
+    {
+      "id": "md-PUB-400",
+      "category": "Pubblicita",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa misura spesso il CTR nella pubblicità online?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Percentuale di clic"
+        },
+        {
+          "id": "b",
+          "text": "Volume del mare"
+        },
+        {
+          "id": "c",
+          "text": "Umidità"
+        },
+        {
+          "id": "d",
+          "text": "Peso atomico"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Click-Through Rate = clic÷visualizzazioni.",
+      "source": "https://www.britannica.com/topic/advertising"
+    },
+    {
+      "id": "md-PUB-500",
+      "category": "Pubblicita",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il professionista che scrive testi per annunci?",
+      "answer": "Copywriter",
+      "explanation": "Il copywriter cura headline e body copy.",
+      "source": "https://www.britannica.com/topic/advertising"
+    },
+    {
+      "id": "md-RAD-100",
+      "category": "Podcast e radio",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "I podcast si ascoltano tipicamente in streaming o download audio.",
+      "answer": "true",
+      "explanation": "Sono episodi audio digitali.",
+      "source": "https://www.britannica.com/technology/podcast"
+    },
+    {
+      "id": "md-RAD-200",
+      "category": "Podcast e radio",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Cosa significa FM in radio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Frequency Modulation"
+        },
+        {
+          "id": "b",
+          "text": "Fast Music"
+        },
+        {
+          "id": "c",
+          "text": "Free Media"
+        },
+        {
+          "id": "d",
+          "text": "Fixed Mode"
+        }
+      ],
+      "answer": "a",
+      "explanation": "FM è modulazione di frequenza.",
+      "source": "https://www.britannica.com/technology/frequency-modulation"
+    },
+    {
+      "id": "md-RAD-300",
+      "category": "Podcast e radio",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi inventò la radio tradizionalmente associata alla patente del 1895?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Guglielmo Marconi"
+        },
+        {
+          "id": "b",
+          "text": "Edison"
+        },
+        {
+          "id": "c",
+          "text": "Bell"
+        },
+        {
+          "id": "d",
+          "text": "Tesla senza alcuna radio"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Marconi è pioniere della radiofonia.",
+      "source": "https://www.britannica.com/biography/Guglielmo-Marconi"
+    },
+    {
+      "id": "md-RAD-400",
+      "category": "Podcast e radio",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Un podcast pubblica episodi:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Periodicamente"
+        },
+        {
+          "id": "b",
+          "text": "Solo una volta al secolo obbligatorio"
+        },
+        {
+          "id": "c",
+          "text": "Mai"
+        },
+        {
+          "id": "d",
+          "text": "Solo in cartaceo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Serie episodiche a cadenza regolare.",
+      "source": "https://www.britannica.com/technology/podcast"
+    },
+    {
+      "id": "md-RAD-500",
+      "category": "Podcast e radio",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il file XML che elenca gli episodi di un podcast per le app?",
+      "answer": "Feed RSS",
+      "explanation": "L'RSS permette la sottoscrizione automatica.",
+      "source": "https://www.britannica.com/technology/podcast"
+    },
+    {
+      "id": "md-GIO-100",
+      "category": "Giornalismo",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi verifica e scrive notizie per un giornale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giornalista"
+        },
+        {
+          "id": "b",
+          "text": "Idraulico"
+        },
+        {
+          "id": "c",
+          "text": "Agronomo"
+        },
+        {
+          "id": "d",
+          "text": "Astronauta"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il giornalista informa il pubblico.",
+      "source": "https://www.britannica.com/topic/journalism"
+    },
+    {
+      "id": "md-GIO-200",
+      "category": "Giornalismo",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Il titolo in prima pagina si chiama titolo di testata o headline.",
+      "options": null,
+      "answer": "true",
+      "explanation": "L'headline attira l'attenzione.",
+      "source": "https://www.britannica.com/topic/headline"
+    },
+    {
+      "id": "md-GIO-300",
+      "category": "Giornalismo",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale principio chiede di controllare le informazioni con fonti?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verifica"
+        },
+        {
+          "id": "b",
+          "text": "Ignorare dati"
+        },
+        {
+          "id": "c",
+          "text": "Copiare senza citare"
+        },
+        {
+          "id": "d",
+          "text": "Inventare nomi"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La fact-checking è base deontologica.",
+      "source": "https://www.britannica.com/topic/journalism"
+    },
+    {
+      "id": "md-GIO-400",
+      "category": "Giornalismo",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "La carta stampata del giornale si chiama:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Piatto"
+        },
+        {
+          "id": "b",
+          "text": "Firmware"
+        },
+        {
+          "id": "c",
+          "text": "Bios"
+        },
+        {
+          "id": "d",
+          "text": "Driver USB"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il piatto è una pagina stampata.",
+      "source": "https://www.britannica.com/topic/journalism"
+    },
+    {
+      "id": "md-GIO-500",
+      "category": "Giornalismo",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama l'articolo che esprime l'opinion del giornale?",
+      "answer": "Editoriale",
+      "explanation": "Di solito nella sezione commento.",
+      "source": "https://www.britannica.com/topic/editorial"
+    },
+    {
+      "id": "md-YTC-100",
+      "category": "Youtube e creator",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "YouTube è una piattaforma principalmente per video online.",
+      "answer": "true",
+      "explanation": "Permette caricamento e visione di video.",
+      "source": "https://www.britannica.com/topic/YouTube"
+    },
+    {
+      "id": "md-YTC-200",
+      "category": "Youtube e creator",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Un content creator produce materiale per il pubblico online.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Blog, video, podcast: sono creator.",
+      "source": "https://www.britannica.com/topic/social-media"
+    },
+    {
+      "id": "md-YTC-300",
+      "category": "Youtube e creator",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale metrica conta quante persone guardano un video?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Visualizzazioni"
+        },
+        {
+          "id": "b",
+          "text": "Latitudine"
+        },
+        {
+          "id": "c",
+          "text": "pH"
+        },
+        {
+          "id": "d",
+          "text": "RPM del motore"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le view misurano il pubblico raggiunto.",
+      "source": "https://www.britannica.com/topic/YouTube"
+    },
+    {
+      "id": "md-YTC-400",
+      "category": "Youtube e creator",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa può attivare un creator YouTube sul canale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Monetizzazione con annunci"
+        },
+        {
+          "id": "b",
+          "text": "Solo fattura cartacea obbligatoria"
+        },
+        {
+          "id": "c",
+          "text": "Licenza di pesca"
+        },
+        {
+          "id": "d",
+          "text": "Visto diplomatico"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il programma partner gestisce gli annunci.",
+      "source": "https://www.britannica.com/topic/YouTube"
+    },
+    {
+      "id": "md-YTC-500",
+      "category": "Youtube e creator",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiamano le persone iscritte che seguono regolarmente un canale?",
+      "answer": "Iscritti",
+      "explanation": "Subscribers in inglese.",
+      "source": "https://www.britannica.com/topic/social-media"
+    },
+    {
+      "id": "md-LYA-100",
+      "category": "Libri young adult",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "Young adult indica lettori adolescenti e giovani adulti.",
+      "answer": "true",
+      "explanation": "Il segmento YA è tra 12 e 18 circa.",
+      "source": "https://www.britannica.com/art/young-adult-fiction"
+    },
+    {
+      "id": "md-LYA-200",
+      "category": "Libri young adult",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Harry Potter di J. K. Rowling è una saga molto letta dai giovani.",
+      "answer": "true",
+      "explanation": "È un fenomeno editoriale globale.",
+      "source": "https://www.britannica.com/topic/Harry-Potter"
+    },
+    {
+      "id": "md-LYA-300",
+      "category": "Libri young adult",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale serie italiana di fantasy è di Licia Troisi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cronache del mondo emerso"
+        },
+        {
+          "id": "b",
+          "text": "Il Signore degli Anelli"
+        },
+        {
+          "id": "c",
+          "text": "1984"
+        },
+        {
+          "id": "d",
+          "text": "I promessi sposi sola edizione YA"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Troisi scrive per ragazzi.",
+      "source": "https://www.britannica.com/art/young-adult-fiction"
+    },
+    {
+      "id": "md-LYA-400",
+      "category": "Libri young adult",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Il distopico Hunger Games è di:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Suzanne Collins"
+        },
+        {
+          "id": "b",
+          "text": "Dante"
+        },
+        {
+          "id": "c",
+          "text": "Manzoni"
+        },
+        {
+          "id": "d",
+          "text": "Hemingway"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Collins ha creato Katniss Everdeen.",
+      "source": "https://www.britannica.com/topic/The-Hunger-Games-by-Collins"
+    },
+    {
+      "id": "md-LYA-500",
+      "category": "Libri young adult",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il premio americano principale per letteratura per ragazzi?",
+      "answer": "Newbery Medal",
+      "explanation": "Assegnato dalla American Library Association.",
+      "source": "https://www.britannica.com/topic/Newbery-Medal"
+    },
+    {
+      "id": "md-PFC-100",
+      "category": "Podcast fiction",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "Un podcast fiction racconta storie fiction con audio e recitazione.",
+      "answer": "true",
+      "explanation": "È narrativa audio seriale.",
+      "source": "https://www.britannica.com/technology/podcast"
+    },
+    {
+      "id": "md-PFC-200",
+      "category": "Podcast fiction",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Effetti sonori e musica possono arricchire un podcast narrativo.",
+      "answer": "true",
+      "explanation": "Il sound design crea atmosfera.",
+      "source": "https://www.britannica.com/technology/podcast"
+    },
+    {
+      "id": "md-PFC-300",
+      "category": "Podcast fiction",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Una serie podcast a puntate si chiama spesso:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stagione"
+        },
+        {
+          "id": "b",
+          "text": "Piatto tipografico"
+        },
+        {
+          "id": "c",
+          "text": "Copertina solo cartacea"
+        },
+        {
+          "id": "d",
+          "text": "Indice cartaceo solo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le stagioni organizzano episodi.",
+      "source": "https://www.britannica.com/technology/podcast"
+    },
+    {
+      "id": "md-PFC-400",
+      "category": "Podcast fiction",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Welcome to Night Vale è un esempio di podcast narrativo in:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inglese"
+        },
+        {
+          "id": "b",
+          "text": "Latino antico obbligatorio"
+        },
+        {
+          "id": "c",
+          "text": "Sanscrito"
+        },
+        {
+          "id": "d",
+          "text": "Codice Morse solo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "È una serie fantasy surreale molto nota.",
+      "source": "https://www.britannica.com/technology/podcast"
+    },
+    {
+      "id": "md-PFC-500",
+      "category": "Podcast fiction",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il podcast narrativo americano ambientato in una cittadina surreale del deserto?",
+      "answer": "Welcome to Night Vale",
+      "explanation": "Serie fiction molto influente nel podcasting narrativo.",
+      "source": "https://www.britannica.com/technology/podcast"
+    },
+    {
+      "id": "md-DES-100",
+      "category": "Design grafico",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "RGB sta per rosso, verde e blu.",
+      "answer": "true",
+      "explanation": "È un modello colore per schermi.",
+      "source": "https://www.britannica.com/technology/RGB-color-model"
+    },
+    {
+      "id": "md-DES-200",
+      "category": "Design grafico",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Una griglia aiuta ad allineare elementi nel layout.",
+      "answer": "true",
+      "explanation": "La griglia organizza la composizione.",
+      "source": "https://www.britannica.com/art/graphic-design"
+    },
+    {
+      "id": "md-DES-300",
+      "category": "Design grafico",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale software è molto usato per il vettoriale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adobe Illustrator"
+        },
+        {
+          "id": "b",
+          "text": "Excel"
+        },
+        {
+          "id": "c",
+          "text": "Minecraft"
+        },
+        {
+          "id": "d",
+          "text": "Winrar"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Illustrator disegna grafiche vettoriali.",
+      "source": "https://www.britannica.com/technology/Adobe-Illustrator"
+    },
+    {
+      "id": "md-DES-400",
+      "category": "Design grafico",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Il carattere tipografico per il corpo del testo si chiama:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Font"
+        },
+        {
+          "id": "b",
+          "text": "Motore"
+        },
+        {
+          "id": "c",
+          "text": "Pistone"
+        },
+        {
+          "id": "d",
+          "text": "Termostato"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La scelta del font influenza leggibilità.",
+      "source": "https://www.britannica.com/technology/typeface"
+    },
+    {
+      "id": "md-DES-500",
+      "category": "Design grafico",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il colore opposto su circle per aumentare contrasto?",
+      "answer": "Complementare",
+      "explanation": "I complementari sono a 180° sulla ruota.",
+      "source": "https://www.britannica.com/art/color"
+    }
+  ]
+}

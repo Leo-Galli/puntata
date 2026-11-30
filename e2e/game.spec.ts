@@ -19,7 +19,7 @@ test.describe('Puntata E2E', () => {
     await page.locator('#setup-catcount').fill('3')
     await page.locator('#setup-set').selectOption('set-classico')
     await page.getByText('Rubata', { exact: true }).click()
-    await page.locator('#setup-timer').fill('0')
+    // Timer is off by default
     await page.getByRole('button', { name: 'Inizia partita' }).click()
     await expect(page.getByRole('grid', { name: 'Tabellone domande' })).toBeVisible()
 
@@ -66,7 +66,6 @@ test.describe('Puntata E2E', () => {
       await page.getByLabel('Numero di squadre').fill(String(count))
       await page.locator('#setup-catcount').fill('3')
       await page.locator('#setup-set').selectOption('set-classico')
-      await page.locator('#setup-timer').fill('0')
       await page.getByRole('button', { name: 'Inizia partita' }).click()
       await expect(page.getByRole('region', { name: 'Punteggi' })).toBeVisible()
       const overflowX = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 4)

@@ -1,0 +1,896 @@
+{
+  "id": "set-stem",
+  "name": "STEM",
+  "version": 1,
+  "categories": [
+    "Fisica",
+    "Chimica",
+    "Biologia",
+    "Matematica",
+    "Ingegneria",
+    "Medicina",
+    "Ambiente e clima",
+    "Spazio"
+  ],
+  "questions": [
+    {
+      "id": "sm-FIS-100",
+      "category": "Fisica",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale unità misura la forza nel Sistema Internazionale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Newton"
+        },
+        {
+          "id": "b",
+          "text": "Joule"
+        },
+        {
+          "id": "c",
+          "text": "Watt"
+        },
+        {
+          "id": "d",
+          "text": "Pascal"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il newton (N) è l'unità di forza.",
+      "source": "https://www.britannica.com/science/newton-unit-of-measurement"
+    },
+    {
+      "id": "sm-FIS-200",
+      "category": "Fisica",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "La velocità della luce nel vuoto è circa 300 000 km/s.",
+      "answer": "true",
+      "explanation": "Nel vuoto la luce viaggia a circa 299 792 km/s.",
+      "source": "https://www.britannica.com/science/speed-of-light"
+    },
+    {
+      "id": "sm-FIS-300",
+      "category": "Fisica",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi formulò le tre leggi del moto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Isaac Newton"
+        },
+        {
+          "id": "b",
+          "text": "Galileo Galilei"
+        },
+        {
+          "id": "c",
+          "text": "Albert Einstein"
+        },
+        {
+          "id": "d",
+          "text": "James Maxwell"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Newton pubblicò le leggi del moto nel 1687.",
+      "source": "https://www.britannica.com/science/Newtons-laws-of-motion"
+    },
+    {
+      "id": "sm-FIS-400",
+      "category": "Fisica",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa misura il joule?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Energia o lavoro"
+        },
+        {
+          "id": "b",
+          "text": "Intensità elettrica"
+        },
+        {
+          "id": "c",
+          "text": "Pressione"
+        },
+        {
+          "id": "d",
+          "text": "Frequenza"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il joule è l'unità di energia e lavoro.",
+      "source": "https://www.britannica.com/science/joule-unit-of-measurement"
+    },
+    {
+      "id": "sm-FIS-500",
+      "category": "Fisica",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la forza che oppone il movimento tra due superfici a contatto?",
+      "answer": "Attrito",
+      "explanation": "L'attrito contrasta lo scorrimento relativo.",
+      "source": "https://www.britannica.com/science/friction"
+    },
+    {
+      "id": "sm-CHI-100",
+      "category": "Chimica",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual è il simbolo chimico dell'ossigeno?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O"
+        },
+        {
+          "id": "b",
+          "text": "Ox"
+        },
+        {
+          "id": "c",
+          "text": "Og"
+        },
+        {
+          "id": "d",
+          "text": "Os"
+        }
+      ],
+      "answer": "a",
+      "explanation": "O è il simbolo dell'ossigeno.",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/element/Oxygen"
+    },
+    {
+      "id": "sm-CHI-200",
+      "category": "Chimica",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "L'acqua ha formula H₂O.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Due atomi di idrogeno e uno di ossigeno.",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/Water"
+    },
+    {
+      "id": "sm-CHI-300",
+      "category": "Chimica",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale gas rende le bevande gassate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anidride carbonica"
+        },
+        {
+          "id": "b",
+          "text": "Azoto"
+        },
+        {
+          "id": "c",
+          "text": "Elio"
+        },
+        {
+          "id": "d",
+          "text": "Idrogeno"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La CO₂ dissolta crea le bollicine.",
+      "source": "https://www.britannica.com/science/carbon-dioxide"
+    },
+    {
+      "id": "sm-CHI-400",
+      "category": "Chimica",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Il pH 7 indica una soluzione:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neutra"
+        },
+        {
+          "id": "b",
+          "text": "Molto acida"
+        },
+        {
+          "id": "c",
+          "text": "Molto basica"
+        },
+        {
+          "id": "d",
+          "text": "Tossica per definizione"
+        }
+      ],
+      "answer": "a",
+      "explanation": "pH 7 è neutro in scala a 25 °C.",
+      "source": "https://www.britannica.com/science/pH"
+    },
+    {
+      "id": "sm-CHI-500",
+      "category": "Chimica",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il numero che indica protoni nel nucleo di un atomo?",
+      "answer": "Numero atomico",
+      "explanation": "Il numero atomico definisce l'elemento.",
+      "source": "https://www.britannica.com/science/atomic-number"
+    },
+    {
+      "id": "sm-BIO-100",
+      "category": "Biologia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale organello delle cellule vegetali effettua la fotosintesi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cloroplasto"
+        },
+        {
+          "id": "b",
+          "text": "Mitocondrio"
+        },
+        {
+          "id": "c",
+          "text": "Nucleo"
+        },
+        {
+          "id": "d",
+          "text": "Ribosoma"
+        }
+      ],
+      "answer": "a",
+      "explanation": "I cloroplasti contengono la clorofilla.",
+      "source": "https://www.britannica.com/science/chloroplast"
+    },
+    {
+      "id": "sm-BIO-200",
+      "category": "Biologia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "L'uomo ha 46 cromosomi nelle cellule somatiche.",
+      "options": null,
+      "answer": "true",
+      "explanation": "23 coppie di cromosomi.",
+      "source": "https://www.genome.gov/genetics-glossary/Chromosome"
+    },
+    {
+      "id": "sm-BIO-300",
+      "category": "Biologia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale molecola conserva l'informazione genetica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNA"
+        },
+        {
+          "id": "b",
+          "text": "ATP"
+        },
+        {
+          "id": "c",
+          "text": "Glucosio"
+        },
+        {
+          "id": "d",
+          "text": "Urea"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il DNA codifica le istruzioni ereditarie.",
+      "source": "https://www.britannica.com/science/DNA"
+    },
+    {
+      "id": "sm-BIO-400",
+      "category": "Biologia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Come si chiama il processo di divisione cellulare che forma gameti?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Meiosi"
+        },
+        {
+          "id": "b",
+          "text": "Mitosi"
+        },
+        {
+          "id": "c",
+          "text": "Osmosi"
+        },
+        {
+          "id": "d",
+          "text": "Diffusione"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La meiosi riduce il numero cromosomico.",
+      "source": "https://www.britannica.com/science/meiosis"
+    },
+    {
+      "id": "sm-BIO-500",
+      "category": "Biologia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiamano le unità funzionali del polmone dove avvenge gli scambi gassosi?",
+      "answer": "Alveoli",
+      "explanation": "Negli alveoli passa ossigeno e anidride carbonica.",
+      "source": "https://www.britannica.com/science/alveolus-anatomy"
+    },
+    {
+      "id": "sm-MAT-100",
+      "category": "Matematica",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quanto è l'area di un quadrato di lato 4 cm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "16 cm²"
+        },
+        {
+          "id": "b",
+          "text": "8 cm²"
+        },
+        {
+          "id": "c",
+          "text": "12 cm²"
+        },
+        {
+          "id": "d",
+          "text": "4 cm²"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Area = lato × lato = 16 cm².",
+      "source": "https://www.britannica.com/science/area-mathematics"
+    },
+    {
+      "id": "sm-MAT-200",
+      "category": "Matematica",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Zero è un numero pari.",
+      "options": null,
+      "answer": "true",
+      "explanation": "0 è divisible per 2.",
+      "source": "https://www.britannica.com/science/even-number"
+    },
+    {
+      "id": "sm-MAT-300",
+      "category": "Matematica",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale figura ha tutti i lati uguali e angoli di 90°?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quadrato"
+        },
+        {
+          "id": "b",
+          "text": "Rombo"
+        },
+        {
+          "id": "c",
+          "text": "Trapezio"
+        },
+        {
+          "id": "d",
+          "text": "Parallelogramma"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il quadrato è un rombo con angoli retti.",
+      "source": "https://www.britannica.com/science/square-mathematics"
+    },
+    {
+      "id": "sm-MAT-400",
+      "category": "Matematica",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "La radice quadrata di 144 vale:",
+      "options": [
+        {
+          "id": "a",
+          "text": "12"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "11"
+        },
+        {
+          "id": "d",
+          "text": "72"
+        }
+      ],
+      "answer": "a",
+      "explanation": "12 × 12 = 144.",
+      "source": "https://www.britannica.com/science/square-root"
+    },
+    {
+      "id": "sm-MAT-500",
+      "category": "Matematica",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama una sequenza in cui ogni termine è la somma dei due precedenti (1, 1, 2, 3, 5…)?",
+      "answer": "Fibonacci",
+      "explanation": "La successione di Fibonacci è un classico della matematica.",
+      "source": "https://www.britannica.com/science/Fibonacci-number"
+    },
+    {
+      "id": "sm-ING-100",
+      "category": "Ingegneria",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Un ponte ad arco trasmette carichi principalmente come:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compressione"
+        },
+        {
+          "id": "b",
+          "text": "Solo trazione"
+        },
+        {
+          "id": "c",
+          "text": "Magnetismo"
+        },
+        {
+          "id": "d",
+          "text": "Evaporazione"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L'arco spinge verso le spalle.",
+      "source": "https://www.britannica.com/technology/arch-bridge"
+    },
+    {
+      "id": "sm-ING-200",
+      "category": "Ingegneria",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Un circuito elettrico chiuso permette il passaggio di corrente.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Serve un percorso chiuso continuo.",
+      "source": "https://www.britannica.com/science/electric-circuit"
+    },
+    {
+      "id": "sm-ING-300",
+      "category": "Ingegneria",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Cosa misura tipicamente un ingegnere strutturale sul ponte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carichi e resistenza"
+        },
+        {
+          "id": "b",
+          "text": "Solo il colore"
+        },
+        {
+          "id": "c",
+          "text": "La profondità degli oceani"
+        },
+        {
+          "id": "d",
+          "text": "La densità del sangue"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Si verificano sollecitazioni e sicurezza.",
+      "source": "https://www.britannica.com/technology/bridge-engineering"
+    },
+    {
+      "id": "sm-ING-400",
+      "category": "Ingegneria",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale macchina semplice è una rampa inclinata?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Piano inclinato"
+        },
+        {
+          "id": "b",
+          "text": "Cuneo"
+        },
+        {
+          "id": "c",
+          "text": "Puleggia"
+        },
+        {
+          "id": "d",
+          "text": "Leva"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il piano inclinato riduce la forza necessaria.",
+      "source": "https://www.britannica.com/science/inclined-plane"
+    },
+    {
+      "id": "sm-ING-500",
+      "category": "Ingegneria",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama lo studio del movimento e delle forze in progettazione?",
+      "answer": "Meccanica",
+      "explanation": "La meccanica guida molti calcoli ingegneristici.",
+      "source": "https://www.britannica.com/science/mechanics"
+    },
+    {
+      "id": "sm-MED-100",
+      "category": "Medicina",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale organo pompa il sangue nel corpo umano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cuore"
+        },
+        {
+          "id": "b",
+          "text": "Fegato"
+        },
+        {
+          "id": "c",
+          "text": "Rene"
+        },
+        {
+          "id": "d",
+          "text": "Stomaco"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il cuore è il muscolo pompa del circolo.",
+      "source": "https://www.britannica.com/science/heart"
+    },
+    {
+      "id": "sm-MED-200",
+      "category": "Medicina",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "I globuli rossi trasportano l'ossigeno.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Contengono emoglobina.",
+      "source": "https://www.britannica.com/science/red-blood-cell"
+    },
+    {
+      "id": "sm-MED-300",
+      "category": "Medicina",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale professionista prescrive farmaci e diagnostica malattie comuni?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Medico"
+        },
+        {
+          "id": "b",
+          "text": "Geologo"
+        },
+        {
+          "id": "c",
+          "text": "Architetto"
+        },
+        {
+          "id": "d",
+          "text": "Agronomo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il medico è il punto di riferimento sanitario.",
+      "source": "https://www.britannica.com/topic/physician"
+    },
+    {
+      "id": "sm-MED-400",
+      "category": "Medicina",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Cosa significa vaccino?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preparato che stimola immunità"
+        },
+        {
+          "id": "b",
+          "text": "Farmaco solo antidolorifico"
+        },
+        {
+          "id": "c",
+          "text": "Tipo di intervento chirurgico"
+        },
+        {
+          "id": "d",
+          "text": "Esame radiologico"
+        }
+      ],
+      "answer": "a",
+      "explanation": "I vaccini allenano il sistema immunitario.",
+      "source": "https://www.britannica.com/science/vaccine"
+    },
+    {
+      "id": "sm-MED-500",
+      "category": "Medicina",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la misura della pressione del sangue sulle pareti arteriose?",
+      "answer": "Pressione arteriosa",
+      "explanation": "Si misura in mmHg con sfigmomanometro.",
+      "source": "https://www.britannica.com/science/blood-pressure"
+    },
+    {
+      "id": "sm-CLI-100",
+      "category": "Ambiente e clima",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale gas le piante assorbono durante la fotosintesi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anidride carbonica"
+        },
+        {
+          "id": "b",
+          "text": "Ossigeno"
+        },
+        {
+          "id": "c",
+          "text": "Azoto"
+        },
+        {
+          "id": "d",
+          "text": "Ozono"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La CO₂ entra nelle foglie.",
+      "source": "https://www.britannica.com/science/photosynthesis"
+    },
+    {
+      "id": "sm-CLI-200",
+      "category": "Ambiente e clima",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Il riciclo della carta riduce il consumo di legname.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Recuperare la carta limita l'abbattimento di alberi.",
+      "source": "https://www.epa.gov/recycle"
+    },
+    {
+      "id": "sm-CLI-300",
+      "category": "Ambiente e clima",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Cosa indica principalmente la temperatura media globale in aumento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Riscaldamento climatico"
+        },
+        {
+          "id": "b",
+          "text": "Luna più vicina"
+        },
+        {
+          "id": "c",
+          "text": "Più terremoti"
+        },
+        {
+          "id": "d",
+          "text": "Maree più basse sempre"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il clima globale si sta modificando.",
+      "source": "https://www.britannica.com/science/climate-change"
+    },
+    {
+      "id": "sm-CLI-400",
+      "category": "Ambiente e clima",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale fonte è considerata rinnovabile?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Energia solare"
+        },
+        {
+          "id": "b",
+          "text": "Carbone"
+        },
+        {
+          "id": "c",
+          "text": "Petrolio"
+        },
+        {
+          "id": "d",
+          "text": "Gas naturale fossile"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Sole si rinnova ogni giorno.",
+      "source": "https://www.britannica.com/science/solar-energy"
+    },
+    {
+      "id": "sm-CLI-500",
+      "category": "Ambiente e clima",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama l'insieme di tutti gli organismi e l'ambiente in un'area?",
+      "answer": "Ecosistema",
+      "explanation": "Prossimità di specie, clima e suolo.",
+      "source": "https://www.britannica.com/science/ecosystem"
+    },
+    {
+      "id": "sm-SPA-100",
+      "category": "Spazio",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale pianeta è noto come \"stella del mattino\" o \"stella della sera\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Venere"
+        },
+        {
+          "id": "b",
+          "text": "Giove"
+        },
+        {
+          "id": "c",
+          "text": "Nettuno"
+        },
+        {
+          "id": "d",
+          "text": "Urano"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Venere è molto luminosa nel cielo.",
+      "source": "https://www.britannica.com/place/Venus-planet"
+    },
+    {
+      "id": "sm-SPA-200",
+      "category": "Spazio",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "La Luna orbita intorno alla Terra.",
+      "options": null,
+      "answer": "true",
+      "explanation": "La Luna è il nostro satellite naturale.",
+      "source": "https://science.nasa.gov/moon/"
+    },
+    {
+      "id": "sm-SPA-300",
+      "category": "Spazio",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale missione portò l'uomo sulla Luna nel 1969?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apollo 11"
+        },
+        {
+          "id": "b",
+          "text": "Voyager 1"
+        },
+        {
+          "id": "c",
+          "text": "Sputnik 1"
+        },
+        {
+          "id": "d",
+          "text": "Hubble"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Apollo 11 con Armstrong e Aldrin.",
+      "source": "https://www.nasa.gov/mission/apollo-11/"
+    },
+    {
+      "id": "sm-SPA-400",
+      "category": "Spazio",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Il Sole è una:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stella"
+        },
+        {
+          "id": "b",
+          "text": "Pianeta ghiacciato"
+        },
+        {
+          "id": "c",
+          "text": "Galassia"
+        },
+        {
+          "id": "d",
+          "text": "Cometa"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Sole è la stella del Sistema Solare.",
+      "source": "https://science.nasa.gov/sun/"
+    },
+    {
+      "id": "sm-SPA-500",
+      "category": "Spazio",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la galassia che ospita il Sole?",
+      "answer": "Via Lattea",
+      "explanation": "Siamo in un braccio della Via Lattea.",
+      "source": "https://science.nasa.gov/mission/hubble/"
+    }
+  ]
+}

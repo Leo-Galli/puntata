@@ -23,6 +23,8 @@ export const es: Messages = {
     questionSet: 'Conjunto de preguntas',
     randomBoard: 'Aleatorio (todos los conjuntos)',
     timer: 'Temporizador (segundos, 0 = off)',
+    timerOff: 'Desactivado',
+    timerHint: '0 = sin limite. Elige entre 10 y 120 segundos por pregunta.',
     optionalRules: 'Reglas opcionales',
     steal: 'Robo',
     doubleBet: 'Apuesta doble',

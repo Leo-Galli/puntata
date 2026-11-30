@@ -17,12 +17,17 @@ export const SetupScreen = () => {
   const { dispatch, questionSets } = useGameStore()
   const { m, locale } = useI18n()
 
-  const defaultTeamName = (i: number) =>
-    locale === 'en' ? `Team ${i + 1}`
-      : locale === 'es' ? `Equipo ${i + 1}`
-        : locale === 'fr' ? `Equipe ${i + 1}`
-          : locale === 'de' ? `Team ${i + 1}`
-            : `Squadra ${i + 1}`
+  const defaultTeamName = (i: number) => {
+    const n = i + 1
+    if (locale === 'es' || locale === 'ca') return `Equipo ${n}`
+    if (locale === 'pt') return `Equipa ${n}`
+    if (locale === 'fr') return `Equipe ${n}`
+    if (locale === 'nl') return `Team ${n}`
+    if (locale === 'pl') return `Druzyna ${n}`
+    if (locale === 'ro') return `Echipa ${n}`
+    if (locale === 'sv' || locale === 'de' || locale === 'en') return `Team ${n}`
+    return `Squadra ${n}`
+  }
 
   const [teamCount, setTeamCount] = useState(4)
   const [teams, setTeams] = useState<TeamSlot[]>(() =>
@@ -34,7 +39,7 @@ export const SetupScreen = () => {
   )
   const [categoryCount, setCategoryCount] = useState(6)
   const [selectedSetId, setSelectedSetId] = useState('random')
-  const [timerSeconds, setTimerSeconds] = useState(30)
+  const [timerSeconds, setTimerSeconds] = useState(0)
   const [steal, setSteal] = useState(false)
   const [doubleBet, setDoubleBet] = useState(false)
   const [freeChoice, setFreeChoice] = useState(false)
@@ -94,10 +99,13 @@ export const SetupScreen = () => {
       color: t.color,
     }))
 
+    const clampedTimer =
+      timerSeconds <= 0 ? 0 : Math.max(10, Math.min(120, timerSeconds))
+
     const settings: GameSettings = {
       ...DEFAULT_SETTINGS,
       categoryCount,
-      timerSeconds,
+      timerSeconds: clampedTimer,
       steal,
       doubleBet,
       freeChoice,
@@ -207,17 +215,46 @@ export const SetupScreen = () => {
           </select>
         </div>
 
-        <div className="setup-row">
-          <label htmlFor="setup-timer">{m.setup.timer}</label>
-          <input
-            id="setup-timer"
-            type="number"
-            min={0}
-            max={120}
-            value={timerSeconds}
-            onChange={(e) => setTimerSeconds(Number(e.target.value))}
-            className="setup-count-input"
-          />
+        <div className="setup-timer-block">
+          <div className="setup-row">
+            <label className="setup-toggle">
+              <input
+                type="checkbox"
+                checked={timerSeconds === 0}
+                onChange={(e) => setTimerSeconds(e.target.checked ? 0 : 30)}
+              />
+              <span>{m.setup.timer}: {m.setup.timerOff}</span>
+            </label>
+          </div>
+          {timerSeconds > 0 && (
+            <div className="setup-row">
+              <label htmlFor="setup-timer">{m.setup.timer}</label>
+              <input
+                id="setup-timer"
+                type="range"
+                min={10}
+                max={120}
+                step={5}
+                value={timerSeconds}
+                onChange={(e) => setTimerSeconds(Number(e.target.value))}
+              />
+              <input
+                type="number"
+                min={10}
+                max={120}
+                value={timerSeconds}
+                onChange={(e) => {
+                  const n = Number(e.target.value)
+                  if (Number.isNaN(n)) return
+                  setTimerSeconds(Math.max(10, Math.min(120, n)))
+                }}
+                className="setup-count-input"
+                aria-label={m.setup.timer}
+              />
+              <span>s</span>
+            </div>
+          )}
+          <small className="setup-hint">{m.setup.timerHint}</small>
         </div>
       </section>
 

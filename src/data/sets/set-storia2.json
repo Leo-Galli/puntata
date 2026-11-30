@@ -1,0 +1,878 @@
+{
+  "id": "set-storia2",
+  "name": "Epoche",
+  "version": 1,
+  "categories": [
+    "Antica Roma",
+    "Medioevo",
+    "Rinascimento",
+    "Eta moderna",
+    "Novecento",
+    "Esplorazioni",
+    "Rivoluzioni",
+    "Guerre mondiali"
+  ],
+  "questions": [
+    {
+      "id": "ep-ANT-100",
+      "category": "Antica Roma",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In quale fiume, secondo la tradizione, furono gettati Romolo e Remo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tevere"
+        },
+        {
+          "id": "b",
+          "text": "Po"
+        },
+        {
+          "id": "c",
+          "text": "Arno"
+        },
+        {
+          "id": "d",
+          "text": "Adige"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La leggenda colloca la fondazione sul Tevere.",
+      "source": "https://www.britannica.com/place/Rome"
+    },
+    {
+      "id": "ep-ANT-200",
+      "category": "Antica Roma",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "I Romani costruirono acquedotti per portare l'acqua nelle città.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Gli acquedotti sono un simbolo dell'ingegneria romana.",
+      "source": "https://www.britannica.com/technology/Roman-aqueduct"
+    },
+    {
+      "id": "ep-ANT-300",
+      "category": "Antica Roma",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi fu il primo imperatore romano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Augusto"
+        },
+        {
+          "id": "b",
+          "text": "Cesare"
+        },
+        {
+          "id": "c",
+          "text": "Nerone"
+        },
+        {
+          "id": "d",
+          "text": "Traiano"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Augusto regnò dal 27 a.C.",
+      "source": "https://www.britannica.com/biography/Augustus-Roman-emperor"
+    },
+    {
+      "id": "ep-ANT-400",
+      "category": "Antica Roma",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale lingua antica si parlava a Roma?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Latino"
+        },
+        {
+          "id": "b",
+          "text": "Greco moderno"
+        },
+        {
+          "id": "c",
+          "text": "Arabo"
+        },
+        {
+          "id": "d",
+          "text": "Francese"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il latino fu la lingua dell'Impero.",
+      "source": "https://www.britannica.com/topic/Latin-language"
+    },
+    {
+      "id": "ep-ANT-500",
+      "category": "Antica Roma",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiamava l'edificio romano per spettacoli di gladiatori più famoso oggi a Roma?",
+      "answer": "Colosseo",
+      "explanation": "Il Colosseo o Anfiteatro Flavio.",
+      "source": "https://www.britannica.com/topic/Colosseum"
+    },
+    {
+      "id": "ep-MED-100",
+      "category": "Medioevo",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quale sistema sociale europeo legava contadini alla terra del signore?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Feudalesimo"
+        },
+        {
+          "id": "b",
+          "text": "Comunismo"
+        },
+        {
+          "id": "c",
+          "text": "Capitalismo industriale"
+        },
+        {
+          "id": "d",
+          "text": "Democrazia ateniese"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il feudalesimo strutturò il Medioevo.",
+      "source": "https://www.britannica.com/topic/feudalism"
+    },
+    {
+      "id": "ep-MED-200",
+      "category": "Medioevo",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Le Crociate furono spedizioni militari verso la Terra Santa.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Durarono nel corso di secoli.",
+      "source": "https://www.britannica.com/event/Crusades"
+    },
+    {
+      "id": "ep-MED-300",
+      "category": "Medioevo",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi realizzò la cupola del Duomo di Firenze?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Filippo Brunelleschi"
+        },
+        {
+          "id": "b",
+          "text": "Giotto"
+        },
+        {
+          "id": "c",
+          "text": "Donatello"
+        },
+        {
+          "id": "d",
+          "text": "Raffaello"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Brunelleschi completò la cupola nel 1436.",
+      "source": "https://www.britannica.com/biography/Filippo-Brunelleschi"
+    },
+    {
+      "id": "ep-MED-400",
+      "category": "Medioevo",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In quale ordine religioso insegnava Tommaso d'Aquino?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Domenicani"
+        },
+        {
+          "id": "b",
+          "text": "Francescani"
+        },
+        {
+          "id": "c",
+          "text": "Benedettini"
+        },
+        {
+          "id": "d",
+          "text": "Cistercensi"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Tommaso fu teologo domenicano.",
+      "source": "https://www.britannica.com/biography/Saint-Thomas-Aquinas"
+    },
+    {
+      "id": "ep-MED-500",
+      "category": "Medioevo",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiamava la pestilenza che colpì l'Europa nel 1347-1351?",
+      "answer": "Peste nera",
+      "explanation": "La peste bubbonica uccise milioni di persone.",
+      "source": "https://www.britannica.com/event/Black-Death"
+    },
+    {
+      "id": "ep-RIN-100",
+      "category": "Rinascimento",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi dipinse la Gioconda?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leonardo da Vinci"
+        },
+        {
+          "id": "b",
+          "text": "Michelangelo"
+        },
+        {
+          "id": "c",
+          "text": "Tiziano"
+        },
+        {
+          "id": "d",
+          "text": "Caravaggio"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Leonardo realizzò il ritratto nel Cinquecento.",
+      "source": "https://www.louvre.fr"
+    },
+    {
+      "id": "ep-RIN-200",
+      "category": "Rinascimento",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Il Rinascimento nacque in Italia intorno al XV secolo.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Firenze fu uno dei centri principali.",
+      "source": "https://www.britannica.com/event/Renaissance"
+    },
+    {
+      "id": "ep-RIN-300",
+      "category": "Rinascimento",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale famiglia finanziò molte opere a Firenze?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Medici"
+        },
+        {
+          "id": "b",
+          "text": "Borghese"
+        },
+        {
+          "id": "c",
+          "text": "Savoia"
+        },
+        {
+          "id": "d",
+          "text": "Habsburg"
+        }
+      ],
+      "answer": "a",
+      "explanation": "I Medici furono mecenati decisivi.",
+      "source": "https://www.britannica.com/topic/Medici-family"
+    },
+    {
+      "id": "ep-RIN-400",
+      "category": "Rinascimento",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Chi scolpì il David di marmo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Michelangelo Buonarroti"
+        },
+        {
+          "id": "b",
+          "text": "Donatello"
+        },
+        {
+          "id": "c",
+          "text": "Bernini"
+        },
+        {
+          "id": "d",
+          "text": "Canova"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Michelangelo scolpì il David tra 1501 e 1504.",
+      "source": "https://www.britannica.com/topic/David-sculpture-by-Michelangelo"
+    },
+    {
+      "id": "ep-RIN-500",
+      "category": "Rinascimento",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la tecnica che crea profondità disegnando linee convergenti?",
+      "answer": "Prospettiva",
+      "explanation": "La prospettiva lineare fu sviluppata nel Rinascimento.",
+      "source": "https://www.britannica.com/art/linear-perspective"
+    },
+    {
+      "id": "ep-MOD-100",
+      "category": "Eta moderna",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi descrisse la rotazione della Terra intorno al Sole?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Galileo Galilei"
+        },
+        {
+          "id": "b",
+          "text": "Tolomeo"
+        },
+        {
+          "id": "c",
+          "text": "Einstein"
+        },
+        {
+          "id": "d",
+          "text": "Faraday"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Galileo sostenne il sistema eliocentrico.",
+      "source": "https://www.britannica.com/biography/Galileo-Galilei"
+    },
+    {
+      "id": "ep-MOD-200",
+      "category": "Eta moderna",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "La stampa a caratteri mobili si diffuse in Europa grazie a Gutenberg.",
+      "options": null,
+      "answer": "true",
+      "explanation": "La stampa accelerò la diffusione del sapere.",
+      "source": "https://www.britannica.com/biography/Johannes-Gutenberg"
+    },
+    {
+      "id": "ep-MOD-300",
+      "category": "Eta moderna",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale illuminista scrisse Candide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Voltaire"
+        },
+        {
+          "id": "b",
+          "text": "Rousseau"
+        },
+        {
+          "id": "c",
+          "text": "Montesquieu"
+        },
+        {
+          "id": "d",
+          "text": "Diderot"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Voltaire pubblicò Candide nel 1759.",
+      "source": "https://www.britannica.com/topic/Candide-by-Voltaire"
+    },
+    {
+      "id": "ep-MOD-400",
+      "category": "Eta moderna",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In quale secolo ebbe luogo la Rivoluzione industriale in Gran Bretagna?",
+      "options": [
+        {
+          "id": "a",
+          "text": "XVIII"
+        },
+        {
+          "id": "b",
+          "text": "X"
+        },
+        {
+          "id": "c",
+          "text": "XXI"
+        },
+        {
+          "id": "d",
+          "text": "VI"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La industrializzazione partì dal XVIII secolo.",
+      "source": "https://www.britannica.com/event/Industrial-Revolution"
+    },
+    {
+      "id": "ep-MOD-500",
+      "category": "Eta moderna",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiamò il Congresso che ridisegnò l'Europa nel 1814-1815 dopo le guerre napoleoniche?",
+      "answer": "Congresso di Vienna",
+      "explanation": "Il Congresso di Vienna stabilì un nuovo ordine europeo.",
+      "source": "https://www.britannica.com/event/Congress-of-Vienna"
+    },
+    {
+      "id": "ep-NOV-100",
+      "category": "Novecento",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In quale anno l'uomo è atterrato sulla Luna?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1969"
+        },
+        {
+          "id": "b",
+          "text": "1945"
+        },
+        {
+          "id": "c",
+          "text": "1914"
+        },
+        {
+          "id": "d",
+          "text": "1991"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il 20 luglio 1969 Apollo 11.",
+      "source": "https://www.nasa.gov/mission/apollo-11/"
+    },
+    {
+      "id": "ep-NOV-200",
+      "category": "Novecento",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "L'Organizzazione delle Nazioni Unite fu fondata dopo la Seconda guerra mondiale.",
+      "options": null,
+      "answer": "true",
+      "explanation": "La Carta delle Nazioni Unite è del 1945.",
+      "source": "https://www.britannica.com/topic/United-Nations"
+    },
+    {
+      "id": "ep-NOV-300",
+      "category": "Novecento",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi teorizzò la relatività?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Albert Einstein"
+        },
+        {
+          "id": "b",
+          "text": "Marconi"
+        },
+        {
+          "id": "c",
+          "text": "Newton"
+        },
+        {
+          "id": "d",
+          "text": "Edison"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Einstein pubblicò la teoria speciale nel 1905.",
+      "source": "https://www.britannica.com/biography/Albert-Einstein"
+    },
+    {
+      "id": "ep-NOV-400",
+      "category": "Novecento",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Quale velivolo dei fratelli Wright volò a Kitty Hawk nel 1903?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il primo velivolo a motore controllato"
+        },
+        {
+          "id": "b",
+          "text": "Un dirigibile"
+        },
+        {
+          "id": "c",
+          "text": "Un elicottero moderno"
+        },
+        {
+          "id": "d",
+          "text": "Un aereo a reazione del 1960"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il volo motorizzato del 1903 fu pionieristico.",
+      "source": "https://www.britannica.com/biography/Wright-brothers"
+    },
+    {
+      "id": "ep-NOV-500",
+      "category": "Novecento",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiamò il muro che separò Berlino Est e Ovest dal 1961 al 1989?",
+      "answer": "Muro di Berlino",
+      "explanation": "Cadde nel 1989.",
+      "source": "https://www.britannica.com/topic/Berlin-Wall"
+    },
+    {
+      "id": "ep-ESP-100",
+      "category": "Esplorazioni",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi raggiunse le Americhe nel 1492 al servizio della Spagna?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cristoforo Colombo"
+        },
+        {
+          "id": "b",
+          "text": "Magellano"
+        },
+        {
+          "id": "c",
+          "text": "Cook"
+        },
+        {
+          "id": "d",
+          "text": "Vespucci"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Colombo attraversò l'Atlantico nel 1492.",
+      "source": "https://www.britannica.com/biography/Christopher-Columbus"
+    },
+    {
+      "id": "ep-ESP-200",
+      "category": "Esplorazioni",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Fernando Magellano organizzò la prima circumnavigazione del globo.",
+      "options": null,
+      "answer": "true",
+      "explanation": "La spedizione partì nel 1519.",
+      "source": "https://www.britannica.com/biography/Ferdinand-Magellan"
+    },
+    {
+      "id": "ep-ESP-300",
+      "category": "Esplorazioni",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale esploratore italiano diede nome al continente americano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amerigo Vespucci"
+        },
+        {
+          "id": "b",
+          "text": "Marco Polo"
+        },
+        {
+          "id": "c",
+          "text": "Cortés"
+        },
+        {
+          "id": "d",
+          "text": "Pizarro"
+        }
+      ],
+      "answer": "a",
+      "explanation": "America deriva dal nome Amerigo.",
+      "source": "https://www.britannica.com/biography/Amerigo-Vespucci"
+    },
+    {
+      "id": "ep-ESP-400",
+      "category": "Esplorazioni",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Marco Polo visitò principalmente quale impero asiatico?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cina dei Yuan"
+        },
+        {
+          "id": "b",
+          "text": "Impero Inca"
+        },
+        {
+          "id": "c",
+          "text": "Atlantide"
+        },
+        {
+          "id": "d",
+          "text": "Regno Vikingo dell'Islanda sola"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Marco Polo descrisse la Cina di Kublai Khan.",
+      "source": "https://www.britannica.com/biography/Marco-Polo-European-explorer"
+    },
+    {
+      "id": "ep-ESP-500",
+      "category": "Esplorazioni",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiamava la rotta marittima verso le Indie orientali gestita da compagnie europee?",
+      "answer": "Via delle spezie",
+      "explanation": "Le spezie motivarono molte spedizioni.",
+      "source": "https://www.britannica.com/event/Voyages-of-Christopher-Columbus"
+    },
+    {
+      "id": "ep-RIV-100",
+      "category": "Rivoluzioni",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "La Rivoluzione francese iniziò nel 1789.",
+      "answer": "true",
+      "explanation": "L'assalto alla Bastiglia è nel 1789.",
+      "source": "https://www.britannica.com/event/French-Revolution"
+    },
+    {
+      "id": "ep-RIV-200",
+      "category": "Rivoluzioni",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quale rivoluzione portò macchine a vapore e fabbriche?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rivoluzione industriale"
+        },
+        {
+          "id": "b",
+          "text": "Rivoluzione agricola neolitica"
+        },
+        {
+          "id": "c",
+          "text": "Rivoluzione francese del 1789"
+        },
+        {
+          "id": "d",
+          "text": "Rivoluzione copernicana"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Cambiò produzione e società.",
+      "source": "https://www.britannica.com/event/Industrial-Revolution"
+    },
+    {
+      "id": "ep-RIV-300",
+      "category": "Rivoluzioni",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "La Rivoluzione scientifica favorì metodo sperimentale e matematica.",
+      "answer": "true",
+      "explanation": "Galileo e Newton ne sono figure chiave.",
+      "source": "https://www.britannica.com/event/Scientific-Revolution"
+    },
+    {
+      "id": "ep-RIV-400",
+      "category": "Rivoluzioni",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Chi scrisse Il contratto sociale nel XVIII secolo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jean-Jacques Rousseau"
+        },
+        {
+          "id": "b",
+          "text": "Shakespeare"
+        },
+        {
+          "id": "c",
+          "text": "Cervantes"
+        },
+        {
+          "id": "d",
+          "text": "Goethe"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Rousseau influenzò il pensiero politico moderno.",
+      "source": "https://www.britannica.com/topic/The-Social-Contract-by-Rousseau"
+    },
+    {
+      "id": "ep-RIV-500",
+      "category": "Rivoluzioni",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la rivoluzione che trasformò l'agricoltura con nuove colture e rotazioni in Europa?",
+      "answer": "Rivoluzione agricola",
+      "explanation": "Precedette e accompagnò l'industrializzazione.",
+      "source": "https://www.britannica.com/event/Agricultural-Revolution"
+    },
+    {
+      "id": "ep-GMW-100",
+      "category": "Guerre mondiali",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "In quale anno iniziò la Prima guerra mondiale in Europa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1914"
+        },
+        {
+          "id": "b",
+          "text": "1939"
+        },
+        {
+          "id": "c",
+          "text": "1945"
+        },
+        {
+          "id": "d",
+          "text": "1870"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La guerra iniziò nell'estate del 1914.",
+      "source": "https://www.britannica.com/event/World-War-I"
+    },
+    {
+      "id": "ep-GMW-200",
+      "category": "Guerre mondiali",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "La Seconda guerra mondiale in Europa iniziò nel 1939.",
+      "options": null,
+      "answer": "true",
+      "explanation": "Dopo l'invasione della Polonia.",
+      "source": "https://www.britannica.com/event/World-War-II"
+    },
+    {
+      "id": "ep-GMW-300",
+      "category": "Guerre mondiali",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale trattato pose fine alla Prima guerra mondiale con la Germania nel 1919?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trattato di Versailles"
+        },
+        {
+          "id": "b",
+          "text": "Trattato di Roma"
+        },
+        {
+          "id": "c",
+          "text": "Patto di Locarno del futuro"
+        },
+        {
+          "id": "d",
+          "text": "Trattato di Parigi 1957 UE"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Trattato di Versailles fu firmato a Parigi.",
+      "source": "https://www.britannica.com/event/Treaty-of-Versailles-1919"
+    },
+    {
+      "id": "ep-GMW-400",
+      "category": "Guerre mondiali",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "In quale anno fu firmata la Carta delle Nazioni Unite?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1945"
+        },
+        {
+          "id": "b",
+          "text": "1918"
+        },
+        {
+          "id": "c",
+          "text": "1935"
+        },
+        {
+          "id": "d",
+          "text": "1957"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La Carta ONU è stata firmata il 26 giugno 1945.",
+      "source": "https://www.britannica.com/topic/United-Nations"
+    },
+    {
+      "id": "ep-GMW-500",
+      "category": "Guerre mondiali",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiamò la giornata del 1944 con lo sbarco alleato in Normandia?",
+      "answer": "D-Day",
+      "explanation": "Lo sbarco in Normandia è il 6 giugno 1944.",
+      "source": "https://www.britannica.com/event/Normandy-Invasion"
+    }
+  ]
+}

@@ -6,19 +6,47 @@ Quiz a squadre con categorie e puntate da 100 a 500, pensato per essere proietta
 
 ![Domanda](docs/screenshots/question-1080.png)
 
+## Lingue
+
+Interfaccia curata (non traduzione automatica) in **11 lingue**:
+
+Italiano, English, Espanol, Francais, Deutsch, Portugues, Nederlands, Polski, Romana, Svenska, Catala.
+
+Selettore in home e in Impostazioni. Le domande restano nella lingua del set scelto.
+
+## Domande e temi
+
+**10 set** inclusi (**400 domande**), ciascuno con 8 categorie x 5 valori:
+
+| Set | Temi |
+| --- | --- |
+| **Classico** / **Sfida** | Informatica, Storia, Scienze, Geografia, Sport, Cinema, Musica, Letteratura |
+| **Cultura** | Arte, Mitologia, Cucina, Moda, Filosofia, Economia, Astronomia, Natura |
+| **Pop** | Videogiochi, Anime, Social, Fumetti, Teatro, Invenzioni, Matematica, Lingue |
+| **Mondo** | Capitali, Monumenti, Oceani, Animali, Clima, Trasporti, Architettura, Festival |
+| **STEM** | Fisica, Chimica, Biologia, Matematica, Ingegneria, Medicina, Ambiente, Spazio |
+| **Epoche** | Roma, Medioevo, Rinascimento, Eta moderna, Novecento, Esplorazioni, Rivoluzioni, Guerre mondiali |
+| **Media** | Fotografia, Pubblicita, Podcast, Giornalismo, Creator, YA, Fiction audio, Design grafico |
+| **Italia** | Regioni, Citta, Cucina regionale, Dialetti, Sport, Cinema, Musica, Simboli |
+| **Classic EN** | Same 8 school themes, written in English |
+
+- Editor in-app: crea, modifica, importa ed esporta set JSON (`localStorage`).
+- Formato: [docs/questions-format.md](docs/questions-format.md).
+
 ## Regole del gioco
 
 - Da 1 a 20 squadre, ciascuna con nome e colore.
 - Tabellone a colonne (categorie) e righe (100, 200, 300, 400, 500).
 - La squadra di turno sceglie una casella, risponde e guadagna o perde il valore della puntata.
+- **Timer disattivato di default.** In setup puoi attivarlo e impostare un massimo da 10 a 120 secondi per domanda.
 - Tipi di risposta: scelta multipla, vero/falso, risposta aperta (giudicata dall'host).
 - A fine partita: classifica, podio, statistiche, export CSV/PNG e rivincita.
 
 ### Regole opzionali (disattivate di default)
 
-1. **Rubata**: dopo un errore, le altre squadre possono rispondere in ordine; una rubata corretta vale i punti, una sbagliata non costa nulla.
-2. **Punti doppi**: ogni squadra ha una carta che raddoppia guadagno e perdita su una domanda, dichiarata prima di aprirla.
-3. **Scelta libera**: chi risponde bene sceglie ancora la casella successiva.
+1. **Rubata**: dopo un errore, le altre squadre possono rispondere; una rubata corretta vale i punti, una sbagliata non costa nulla.
+2. **Punti doppi**: una carta per squadra che raddoppia guadagno e perdita.
+3. **Scelta libera**: chi risponde bene sceglie ancora.
 
 ## Avvio in locale
 
@@ -27,32 +55,12 @@ npm install
 npm run dev
 ```
 
-Build di produzione:
+Build:
 
 ```bash
 npm run build
 npm run preview
 ```
-
-## Lingue
-
-Interfaccia curata (non traduzione automatica) in **Italiano, English, Espanol, Francais, Deutsch**.
-Selettore in home e in Impostazioni. Le domande restano nella lingua del set scelto.
-
-## Domande e temi
-
-Sei set inclusi (240 domande):
-
-| Set | Temi |
-| --- | --- |
-| **Classico** / **Sfida** | Informatica, Storia, Scienze, Geografia, Sport, Cinema, Musica, Letteratura |
-| **Cultura** | Arte, Mitologia, Cucina, Moda, Filosofia, Economia, Astronomia, Natura |
-| **Pop** | Videogiochi, Anime, Social, Fumetti, Teatro, Invenzioni, Matematica, Lingue |
-| **Mondo** | Capitali, Monumenti, Oceani, Animali, Clima, Trasporti, Architettura, Festival |
-| **Classic EN** | Same 8 school themes, written in English |
-
-- Editor in-app: crea, modifica, importa ed esporta set JSON (`localStorage`).
-- Formato: [docs/questions-format.md](docs/questions-format.md).
 
 ## Scorciatoie da tastiera
 
@@ -67,18 +75,18 @@ Sei set inclusi (240 domande):
 | Spazio | Timer play/pausa |
 | U | Annulla |
 | P | Pausa |
-| F | Schermo intero (fuori da V/F) |
+| F | Schermo intero |
 | M | Mute |
-| Esc | Indietro / chiudi |
-| ? | Elenco scorciatoie |
+| Esc | Indietro |
+| ? | Scorciatoie |
 
 ## Pubblicare su Vercel
 
-Il file `vercel.json` e gia configurato (build Vite, output `dist`, rewrite SPA, header di sicurezza e cache asset).
+`vercel.json` e gia configurato (build Vite, output `dist`, rewrite SPA, header di sicurezza).
 
-1. Vai su [vercel.com](https://vercel.com) e importa il repository GitHub.
-2. Lascia i default rilevati da Vite (o verifica build `npm run build`, output `dist`).
-3. Deploy. Non e incluso alcun deploy automatico da questo progetto.
+1. Importa il repository su [vercel.com](https://vercel.com).
+2. Lascia i default Vite (`npm run build`, `dist`).
+3. Deploy. Nessun deploy automatico e incluso da questo progetto.
 
 ## Licenza e crediti
 

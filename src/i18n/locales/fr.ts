@@ -23,6 +23,8 @@ export const fr: Messages = {
     questionSet: 'Jeu de questions',
     randomBoard: 'Aleatoire (tous les jeux)',
     timer: 'Minuteur (secondes, 0 = desactive)',
+    timerOff: 'Desactive',
+    timerHint: '0 = pas de limite. Regle entre 10 et 120 secondes par question.',
     optionalRules: 'Regles optionnelles',
     steal: 'Vol',
     doubleBet: 'Mise double',

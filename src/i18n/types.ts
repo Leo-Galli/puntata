@@ -1,4 +1,4 @@
-export type Locale = 'it' | 'en' | 'es' | 'fr' | 'de'
+export type Locale = 'it' | 'en' | 'es' | 'fr' | 'de' | 'pt' | 'nl' | 'pl' | 'ro' | 'sv' | 'ca'
 
 export interface ShortcutRow {
   keys: string
@@ -28,6 +28,8 @@ export interface Messages {
     questionSet: string
     randomBoard: string
     timer: string
+    timerOff: string
+    timerHint: string
     optionalRules: string
     steal: string
     doubleBet: string

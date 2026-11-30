@@ -244,25 +244,80 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .home-lang {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
   flex-wrap: wrap;
+  max-width: 720px;
+  margin-inline: auto;
 }
 
 .home-lang button {
-  padding: 6px 12px;
+  padding: 7px 12px;
   border-radius: 999px;
   border: 1px solid var(--color-border);
-  background: transparent;
+  background: rgba(10, 31, 69, 0.65);
   color: var(--color-text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  transition: border-color var(--duration-fast), color var(--duration-fast), background var(--duration-fast);
+}
+
+.home-lang button:hover {
+  border-color: var(--color-border-bright);
+  color: var(--color-text);
 }
 
 .home-lang button[aria-pressed='true'] {
   border-color: var(--color-gold);
+  color: var(--color-bg-deep);
+  background: linear-gradient(180deg, var(--color-gold-hot), var(--color-gold));
+  box-shadow: 0 0 18px var(--color-gold-glow);
+}
+
+.setup-timer-block {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(180deg, rgba(20, 56, 114, 0.35), rgba(10, 31, 69, 0.5));
+}
+
+.setup-hint {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.final-stats-details {
+  max-width: 900px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.final-stats-details summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--color-gold);
-  background: rgba(255, 213, 74, 0.08);
+  margin-bottom: 12px;
+}
+
+.final-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.final-stats-table th,
+.final-stats-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.final-early {
+  text-align: center;
+  color: var(--color-text-muted);
 }
 
 /* ===== BOARD ===== */
@@ -330,10 +385,11 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   min-height: var(--cell-min-h);
   height: 100%;
   border-radius: var(--radius-md);
-  border: 1px solid #1e5aa8;
+  border: 1px solid #2a6ec4;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 35%),
-    linear-gradient(180deg, #1a4f9c, #0c2d6a 55%, #081f4a);
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(80, 150, 255, 0.22), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 32%),
+    linear-gradient(180deg, #1c58ad, #0d3274 58%, #071f4e);
   box-shadow: var(--shadow-cell);
   display: flex;
   align-items: center;
@@ -341,7 +397,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   transition:
     transform var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast),
-    filter var(--duration-fast);
+    filter var(--duration-fast),
+    border-color var(--duration-fast);
 }
 
 .board-cell--active:hover,

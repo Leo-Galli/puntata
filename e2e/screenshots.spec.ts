@@ -20,7 +20,6 @@ test('capture board and question screenshots', async ({ page }) => {
   await page.getByLabel('Numero di squadre').fill('4')
   await page.locator('#setup-catcount').fill('6')
   await page.locator('#setup-set').selectOption('set-classico')
-  await page.locator('#setup-timer').fill('0')
   await page.getByRole('button', { name: 'Inizia partita' }).click()
   await expect(page.getByRole('grid')).toBeVisible()
   await page.screenshot({ path: path.join(outDir, 'board-1080.png'), fullPage: true })

@@ -23,6 +23,8 @@ export const it: Messages = {
     questionSet: 'Set di domande',
     randomBoard: 'Casuale (tutti i set)',
     timer: 'Timer (secondi, 0 = disattivato)',
+    timerOff: 'Disattivato',
+    timerHint: '0 = nessun limite. Imposta da 10 a 120 secondi per domanda.',
     optionalRules: 'Regole opzionali',
     steal: 'Rubata',
     doubleBet: 'Punti doppi',

@@ -15,8 +15,8 @@ import type {
 export const HISTORY_LIMIT = 50
 
 export const DEFAULT_SETTINGS: GameSettings = {
-  categoryCount: 5,
-  timerSeconds: 30,
+  categoryCount: 6,
+  timerSeconds: 0,
   steal: false,
   doubleBet: false,
   freeChoice: false,

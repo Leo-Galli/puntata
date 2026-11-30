@@ -4,6 +4,7 @@ import { computeRanking, computeTeamStats } from '../game/ranking.ts'
 import { rankingToCsv, teamStatsToCsv } from '../game/persistence.ts'
 import { pickRandomBoard } from '../game/board.ts'
 import { sfx } from '../audio/sfx.ts'
+import { useI18n } from '../i18n/I18nContext.tsx'
 import type { RankingEntry } from '../game/types.ts'
 
 const downloadBlob = (content: string, filename: string, mime: string) => {
@@ -16,7 +17,7 @@ const downloadBlob = (content: string, filename: string, mime: string) => {
   URL.revokeObjectURL(url)
 }
 
-const drawRankingPng = (ranking: RankingEntry[], canvas: HTMLCanvasElement) => {
+const drawRankingPng = (ranking: RankingEntry[], canvas: HTMLCanvasElement, title: string) => {
   const dpr = window.devicePixelRatio || 1
   const w = 800
   const h = 100 + ranking.length * 60 + 40
@@ -27,29 +28,23 @@ const drawRankingPng = (ranking: RankingEntry[], canvas: HTMLCanvasElement) => {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   ctx.scale(dpr, dpr)
-
-  // Background
-  ctx.fillStyle = '#0b1a3a'
+  ctx.fillStyle = '#050d1f'
   ctx.fillRect(0, 0, w, h)
-
-  // Title
-  ctx.fillStyle = '#f5c542'
+  ctx.fillStyle = '#ffd54a'
   ctx.font = 'bold 32px Outfit, sans-serif'
   ctx.textAlign = 'center'
-  ctx.fillText('Puntata - Classifica finale', w / 2, 50)
-
-  // Entries
+  ctx.fillText(`Puntata - ${title}`, w / 2, 50)
   ctx.textAlign = 'left'
   ranking.forEach((entry, i) => {
     const y = 100 + i * 60
     ctx.fillStyle = entry.color
     ctx.fillRect(40, y, 12, 40)
-    ctx.fillStyle = '#e8ecf4'
+    ctx.fillStyle = '#f0f4fc'
     ctx.font = 'bold 24px Outfit, sans-serif'
     ctx.fillText(`${entry.position}.`, 70, y + 28)
     ctx.font = '22px Source Sans 3, sans-serif'
     ctx.fillText(entry.name, 120, y + 28)
-    ctx.fillStyle = '#f5c542'
+    ctx.fillStyle = '#ffd54a'
     ctx.font = 'bold 24px Outfit, sans-serif'
     ctx.textAlign = 'right'
     ctx.fillText(`${entry.score}`, w - 40, y + 28)
@@ -59,6 +54,7 @@ const drawRankingPng = (ranking: RankingEntry[], canvas: HTMLCanvasElement) => {
 
 export const FinalScreen = () => {
   const { state, dispatch, questionSets } = useGameStore()
+  const { m } = useI18n()
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   const ranking = useMemo(() => computeRanking(state.teams), [state.teams])
@@ -78,7 +74,7 @@ export const FinalScreen = () => {
 
   const handleExportPng = useCallback(() => {
     if (!canvasRef.current) return
-    drawRankingPng(ranking, canvasRef.current)
+    drawRankingPng(ranking, canvasRef.current, m.final.title)
     canvasRef.current.toBlob((blob) => {
       if (!blob) return
       const url = URL.createObjectURL(blob)
@@ -88,7 +84,7 @@ export const FinalScreen = () => {
       a.click()
       URL.revokeObjectURL(url)
     })
-  }, [ranking])
+  }, [ranking, m.final.title])
 
   const handleRivincita = useCallback(() => {
     const result = pickRandomBoard(questionSets, state.settings.categoryCount, Math.random)
@@ -97,21 +93,20 @@ export const FinalScreen = () => {
 
   return (
     <div className="final-screen animate-slide-up">
-      <h1 className="final-title">Classifica finale</h1>
+      <h1 className="final-title">{m.final.title}</h1>
 
       {state.endedEarly && (
-        <div className="final-early" role="status">Partita terminata anticipatamente</div>
+        <div className="final-early" role="status">{m.final.early}</div>
       )}
 
-      {/* Podium */}
-      <div className="final-podium" role="list" aria-label="Podio">
+      <div className="final-podium" role="list" aria-label={m.final.podium}>
         {podium.map((entry) => (
           <div
             key={entry.teamId}
             className={`final-podium-entry final-podium-${entry.position}`}
             style={{ '--team-color': entry.color } as React.CSSProperties}
             role="listitem"
-            aria-label={`${entry.position}. ${entry.name}: ${entry.score} punti`}
+            aria-label={`${entry.position}. ${entry.name}: ${entry.score} ${m.common.points}`}
           >
             <div className="final-podium-position">{entry.position}</div>
             <div className="final-podium-name">{entry.name}</div>
@@ -121,7 +116,7 @@ export const FinalScreen = () => {
       </div>
 
       {rest.length > 0 && (
-        <div className="final-rest" role="list" aria-label="Classifica completa">
+        <div className="final-rest" role="list" aria-label={m.final.ranking}>
           {rest.map((entry) => (
             <div
               key={entry.teamId}
@@ -137,18 +132,17 @@ export const FinalScreen = () => {
         </div>
       )}
 
-      {/* Stats summary */}
       <details className="final-stats-details">
-        <summary>Statistiche dettagliate</summary>
-        <table className="final-stats-table" aria-label="Statistiche squadre">
+        <summary>{m.final.stats}</summary>
+        <table className="final-stats-table" aria-label={m.final.stats}>
           <thead>
             <tr>
-              <th>Squadra</th>
-              <th>Corrette</th>
-              <th>Errate</th>
-              <th>Precisione</th>
-              <th>Serie migliore</th>
-              <th>Miglior categoria</th>
+              <th>{m.board.team}</th>
+              <th>{m.final.correctCol}</th>
+              <th>{m.final.wrongCol}</th>
+              <th>{m.final.accuracy}</th>
+              <th>{m.final.bestStreak}</th>
+              <th>{m.final.bestCategory}</th>
             </tr>
           </thead>
           <tbody>
@@ -167,21 +161,21 @@ export const FinalScreen = () => {
       </details>
 
       <div className="final-actions">
-        <button className="btn btn-secondary" onClick={handleExportCsv} aria-label="Esporta CSV">
-          Esporta CSV
+        <button className="btn btn-secondary" onClick={handleExportCsv} aria-label={m.final.exportCsv}>
+          {m.final.exportCsv}
         </button>
-        <button className="btn btn-secondary" onClick={handleExportPng} aria-label="Esporta PNG">
-          Esporta PNG
+        <button className="btn btn-secondary" onClick={handleExportPng} aria-label={m.final.exportPng}>
+          {m.final.exportPng}
         </button>
-        <button className="btn btn-primary" onClick={handleRivincita} aria-label="Rivincita">
-          Rivincita
+        <button className="btn btn-primary" onClick={handleRivincita} aria-label={m.final.rematch}>
+          {m.final.rematch}
         </button>
         <button
           className="btn btn-secondary"
           onClick={() => dispatch({ type: 'SET_PHASE', phase: 'home' })}
-          aria-label="Torna al menu"
+          aria-label={m.final.menu}
         >
-          Menu principale
+          {m.final.menu}
         </button>
       </div>
 

@@ -1,0 +1,799 @@
+{
+  "id": "set-italia",
+  "name": "Italia",
+  "version": 1,
+  "categories": [
+    "Regioni italiane",
+    "Citta d Italia",
+    "Cucina regionale",
+    "Dialetti e parole",
+    "Sport italiano",
+    "Cinema italiano",
+    "Musica italiana",
+    "Simboli d Italia"
+  ],
+  "questions": [
+    {
+      "id": "it-REG-100",
+      "category": "Regioni italiane",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Quante regioni ha l'Italia oggi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20"
+        },
+        {
+          "id": "b",
+          "text": "15"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Le regioni sono 20.",
+      "source": "https://www.britannica.com/place/Italy"
+    },
+    {
+      "id": "it-REG-200",
+      "category": "Regioni italiane",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "La Sardegna è una regione insulare italiana.",
+      "answer": "true",
+      "explanation": "Con la Sicilia forma le due isole maggiori.",
+      "source": "https://www.britannica.com/place/Sardinia-island-Italy"
+    },
+    {
+      "id": "it-REG-300",
+      "category": "Regioni italiane",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale regione ospita il Vesuvio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Campania"
+        },
+        {
+          "id": "b",
+          "text": "Piemonte"
+        },
+        {
+          "id": "c",
+          "text": "Liguria"
+        },
+        {
+          "id": "d",
+          "text": "Marche"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il Vesuvio domina la baia di Napoli.",
+      "source": "https://www.britannica.com/place/Mount-Vesuvius"
+    },
+    {
+      "id": "it-REG-400",
+      "category": "Regioni italiane",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Il Trentino-Alto Adige confina con:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Austria"
+        },
+        {
+          "id": "b",
+          "text": "Marocco"
+        },
+        {
+          "id": "c",
+          "text": "Giappone"
+        },
+        {
+          "id": "d",
+          "text": "Brasile"
+        }
+      ],
+      "answer": "a",
+      "explanation": "È una regione di confine alpino.",
+      "source": "https://www.britannica.com/place/Trentino-Alto-Adige"
+    },
+    {
+      "id": "it-REG-500",
+      "category": "Regioni italiane",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la regione con capitale Firenze?",
+      "answer": "Toscana",
+      "explanation": "La Toscana è al centro Italia.",
+      "source": "https://www.britannica.com/place/Tuscany"
+    },
+    {
+      "id": "it-CTI-100",
+      "category": "Citta d Italia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Qual è la capitale d'Italia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roma"
+        },
+        {
+          "id": "b",
+          "text": "Milano"
+        },
+        {
+          "id": "c",
+          "text": "Napoli"
+        },
+        {
+          "id": "d",
+          "text": "Torino"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Roma è capitale dal 1871.",
+      "source": "https://www.britannica.com/place/Rome"
+    },
+    {
+      "id": "it-CTI-200",
+      "category": "Citta d Italia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Venezia è famosa per i canali.",
+      "answer": "true",
+      "explanation": "La città è costruita su isole lagunari.",
+      "source": "https://www.britannica.com/place/Venice"
+    },
+    {
+      "id": "it-CTI-300",
+      "category": "Citta d Italia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Il Duomo di Milano è dedicato a quale santo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Santa Maria Nascente"
+        },
+        {
+          "id": "b",
+          "text": "San Marco"
+        },
+        {
+          "id": "c",
+          "text": "San Petronio"
+        },
+        {
+          "id": "d",
+          "text": "San Gennaro"
+        }
+      ],
+      "answer": "a",
+      "explanation": "È la cattedrale gotica di Milano.",
+      "source": "https://www.britannica.com/topic/Milan-Cathedral"
+    },
+    {
+      "id": "it-CTI-400",
+      "category": "Citta d Italia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Palazzo dei Normanni si trova a:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Palermo"
+        },
+        {
+          "id": "b",
+          "text": "Aosta"
+        },
+        {
+          "id": "c",
+          "text": "Cagliari"
+        },
+        {
+          "id": "d",
+          "text": "Trieste"
+        }
+      ],
+      "answer": "a",
+      "explanation": "È un monumento siciliano.",
+      "source": "https://www.britannica.com/place/Palermo"
+    },
+    {
+      "id": "it-CTI-500",
+      "category": "Citta d Italia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la città con la Mole Antonelliana?",
+      "answer": "Torino",
+      "explanation": "Oggi ospita il Museo Nazionale del Cinema.",
+      "source": "https://www.britannica.com/place/Turin"
+    },
+    {
+      "id": "it-CUC-100",
+      "category": "Cucina regionale",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "Il pesto alla genovese contiene basilico.",
+      "answer": "true",
+      "explanation": "È tipico della Liguria.",
+      "source": "https://www.britannica.com/topic/pesto"
+    },
+    {
+      "id": "it-CUC-200",
+      "category": "Cucina regionale",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "La carbonara tradizionale usa uova, guanciale e pecorino.",
+      "answer": "true",
+      "explanation": "È un piatto romano iconico.",
+      "source": "https://www.britannica.com/topic/carbonara"
+    },
+    {
+      "id": "it-CUC-300",
+      "category": "Cucina regionale",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale regione è famosa per il Parmigiano Reggiano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Emilia-Romagna"
+        },
+        {
+          "id": "b",
+          "text": "Sicilia"
+        },
+        {
+          "id": "c",
+          "text": "Sardegna"
+        },
+        {
+          "id": "d",
+          "text": "Calabria sola"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il formaggio DOP nasce in Emilia.",
+      "source": "https://www.britannica.com/topic/Parmesan-cheese"
+    },
+    {
+      "id": "it-CUC-400",
+      "category": "Cucina regionale",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Le arancine (arancini) sono tipiche di:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sicilia"
+        },
+        {
+          "id": "b",
+          "text": "Valle d'Aosta"
+        },
+        {
+          "id": "c",
+          "text": "Friuli"
+        },
+        {
+          "id": "d",
+          "text": "Molise sola"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Polpette di riso fritto siciliane.",
+      "source": "https://www.britannica.com/topic/arancini"
+    },
+    {
+      "id": "it-CUC-500",
+      "category": "Cucina regionale",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il dolce natalizio milanese con uvetta e canditi?",
+      "answer": "Panettone",
+      "explanation": "Il panettone milanese è un simbolo delle feste.",
+      "source": "https://www.britannica.com/topic/panettone"
+    },
+    {
+      "id": "it-DIA-100",
+      "category": "Dialetti e parole",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "L'italiano standard si basa principalmente sul toscano letterario.",
+      "answer": "true",
+      "explanation": "Petrarca e Boccaccio contribuirono.",
+      "source": "https://www.britannica.com/topic/Italian-language"
+    },
+    {
+      "id": "it-DIA-200",
+      "category": "Dialetti e parole",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Ciao è un saluto italiano usato nel mondo.",
+      "answer": "true",
+      "explanation": "Deriva dal veneto \"s-ciào\" (schiavo).",
+      "source": "https://www.treccani.it/enciclopedia/ciao/"
+    },
+    {
+      "id": "it-DIA-300",
+      "category": "Dialetti e parole",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale accento si sente spesso a Napoli?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Napoletano"
+        },
+        {
+          "id": "b",
+          "text": "Finlandese"
+        },
+        {
+          "id": "c",
+          "text": "Giapponese"
+        },
+        {
+          "id": "d",
+          "text": "Russo"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Il napoletano è un dialetto meridionale.",
+      "source": "https://www.britannica.com/topic/Neapolitan-dialect"
+    },
+    {
+      "id": "it-DIA-400",
+      "category": "Dialetti e parole",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "\"Boh\" in italiano colloquiale esprime:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Incertezza"
+        },
+        {
+          "id": "b",
+          "text": "Certezza matematica"
+        },
+        {
+          "id": "c",
+          "text": "Inglese formale"
+        },
+        {
+          "id": "d",
+          "text": "Urlo di guerra"
+        }
+      ],
+      "answer": "a",
+      "explanation": "\"Boh\" indica dubbio o noncuranza.",
+      "source": "https://www.treccani.it/enciclopedia/boh/"
+    },
+    {
+      "id": "it-DIA-500",
+      "category": "Dialetti e parole",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il dialetto parlato a Firenze?",
+      "answer": "Fiorentino",
+      "explanation": "Base storica dell'italiano letterario.",
+      "source": "https://www.britannica.com/topic/Florentine-dialect"
+    },
+    {
+      "id": "it-SPO-100",
+      "category": "Sport italiano",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "La Nazionale italiana di calcio è soprannominate azzurri.",
+      "answer": "true",
+      "explanation": "Il blu Savoia è il colore storico.",
+      "source": "https://www.britannica.com/sports/football-soccer"
+    },
+    {
+      "id": "it-SPO-200",
+      "category": "Sport italiano",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "multiple",
+      "text": "Quanti Mondiali FIFA ha vinto l'Italia fino al 2024?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "answer": "a",
+      "explanation": "1934, 1938, 1982, 2006.",
+      "source": "https://www.fifa.com"
+    },
+    {
+      "id": "it-SPO-300",
+      "category": "Sport italiano",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Valentino Rossi è una leggenda di:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Motociclismo"
+        },
+        {
+          "id": "b",
+          "text": "Nuoto artistico"
+        },
+        {
+          "id": "c",
+          "text": "Curling"
+        },
+        {
+          "id": "d",
+          "text": "Squash"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Ha vinto nove titoli mondiali MotoGP.",
+      "source": "https://www.britannica.com/biography/Valentino-Rossi"
+    },
+    {
+      "id": "it-SPO-400",
+      "category": "Sport italiano",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Il Giro d'Italia è una corsa di:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ciclismo"
+        },
+        {
+          "id": "b",
+          "text": "Rugby"
+        },
+        {
+          "id": "c",
+          "text": "Pallanuoto"
+        },
+        {
+          "id": "d",
+          "text": "Scherma"
+        }
+      ],
+      "answer": "a",
+      "explanation": "È uno dei tre Grand Tour.",
+      "source": "https://www.britannica.com/sports/Giro-dItalia"
+    },
+    {
+      "id": "it-SPO-500",
+      "category": "Sport italiano",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama lo stadio olimpico di Roma spesso usato per calcio?",
+      "answer": "Stadio Olimpico",
+      "explanation": "È nel Foro Italico.",
+      "source": "https://www.britannica.com/place/Rome"
+    },
+    {
+      "id": "it-CIN-100",
+      "category": "Cinema italiano",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "multiple",
+      "text": "Chi ha diretto La Dolce Vita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Federico Fellini"
+        },
+        {
+          "id": "b",
+          "text": "Sergio Leone"
+        },
+        {
+          "id": "c",
+          "text": "Pasolini"
+        },
+        {
+          "id": "d",
+          "text": "Wilder"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Fellini è maestro del cinema italiano.",
+      "source": "https://www.britannica.com/topic/La-Dolce-Vita-film-by-Fellini"
+    },
+    {
+      "id": "it-CIN-200",
+      "category": "Cinema italiano",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Cinema Paradiso è un film di Giuseppe Tornatore.",
+      "answer": "true",
+      "explanation": "Vinse l'Oscar come film straniero nel 1990.",
+      "source": "https://www.britannica.com/topic/Cinema-Paradiso"
+    },
+    {
+      "id": "it-CIN-300",
+      "category": "Cinema italiano",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "truefalse",
+      "text": "Il neorealismo italiano flourì dopo la Seconda guerra mondiale.",
+      "answer": "true",
+      "explanation": "Filma la vita quotidiana con attori non professionisti.",
+      "source": "https://www.britannica.com/art/Neorealism-Italian-art"
+    },
+    {
+      "id": "it-CIN-400",
+      "category": "Cinema italiano",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Life Is Beautiful è di e con:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roberto Benigni"
+        },
+        {
+          "id": "b",
+          "text": "Woody Allen"
+        },
+        {
+          "id": "c",
+          "text": "Kubrick"
+        },
+        {
+          "id": "d",
+          "text": "Spielberg"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Benigni vinse l'Oscar come attore nel 1999.",
+      "source": "https://www.britannica.com/topic/Life-Is-Beautiful"
+    },
+    {
+      "id": "it-CIN-500",
+      "category": "Cinema italiano",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il Festival del cinema più famoso a Venezia?",
+      "answer": "Mostra del Cinema di Venezia",
+      "explanation": "È il festival cinematografico più antico al mondo (1932).",
+      "source": "https://www.britannica.com/topic/Venice-Film-Festival"
+    },
+    {
+      "id": "it-MUS-100",
+      "category": "Musica italiana",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "L'opera lirica è un genere musicale nato in Italia.",
+      "answer": "true",
+      "explanation": "Nacque a Firenze nel XVII secolo.",
+      "source": "https://www.britannica.com/art/opera-music"
+    },
+    {
+      "id": "it-MUS-200",
+      "category": "Musica italiana",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "Mina è una cantante italiana molto famosa.",
+      "answer": "true",
+      "explanation": "Icona della musica leggera italiana.",
+      "source": "https://www.britannica.com/biography/Mina-Italian-singer"
+    },
+    {
+      "id": "it-MUS-300",
+      "category": "Musica italiana",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Chi compose \"La traviata\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giuseppe Verdi"
+        },
+        {
+          "id": "b",
+          "text": "Puccini"
+        },
+        {
+          "id": "c",
+          "text": "Rossini"
+        },
+        {
+          "id": "d",
+          "text": "Vivaldi"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Verdi debuttò a Venezia nel 1853.",
+      "source": "https://www.britannica.com/topic/La-traviata"
+    },
+    {
+      "id": "it-MUS-400",
+      "category": "Musica italiana",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "Il Festival di Sanremo si tiene in:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Liguria"
+        },
+        {
+          "id": "b",
+          "text": "Sardegna"
+        },
+        {
+          "id": "c",
+          "text": "Trentino"
+        },
+        {
+          "id": "d",
+          "text": "Puglia"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Sanremo è in provincia di Imperia.",
+      "source": "https://www.britannica.com/topic/Sanremo-Music-Festival"
+    },
+    {
+      "id": "it-MUS-500",
+      "category": "Musica italiana",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama il compositore di \"Le quattro stagioni\"?",
+      "answer": "Antonio Vivaldi",
+      "explanation": "Vivaldi era un violinista veneziano barocco.",
+      "source": "https://www.britannica.com/topic/The-Four-Seasons-by-Vivaldi"
+    },
+    {
+      "id": "it-SYM-100",
+      "category": "Simboli d Italia",
+      "value": 100,
+      "difficulty": "easy",
+      "type": "truefalse",
+      "text": "Il tricolore italiano è verde, bianco e rosso.",
+      "answer": "true",
+      "explanation": "Adottato come bandiera nazionale.",
+      "source": "https://www.britannica.com/topic/flag-of-Italy"
+    },
+    {
+      "id": "it-SYM-200",
+      "category": "Simboli d Italia",
+      "value": 200,
+      "difficulty": "easy-medium",
+      "type": "truefalse",
+      "text": "La moneta dell'Italia nell'eurozona è l'euro.",
+      "answer": "true",
+      "explanation": "L'euro è in circolazione dal 2002.",
+      "source": "https://www.ecb.europa.eu"
+    },
+    {
+      "id": "it-SYM-300",
+      "category": "Simboli d Italia",
+      "value": 300,
+      "difficulty": "medium",
+      "type": "multiple",
+      "text": "Quale animale è spesso simbolo della penisola italiana nella cartografia storica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stivale"
+        },
+        {
+          "id": "b",
+          "text": "Penguin"
+        },
+        {
+          "id": "c",
+          "text": "Canguro"
+        },
+        {
+          "id": "d",
+          "text": "Orso polare"
+        }
+      ],
+      "answer": "a",
+      "explanation": "L'Italia ha forma di stivale.",
+      "source": "https://www.britannica.com/place/Italy"
+    },
+    {
+      "id": "it-SYM-400",
+      "category": "Simboli d Italia",
+      "value": 400,
+      "difficulty": "hard",
+      "type": "multiple",
+      "text": "L'inno di Mameli è:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fratelli d'Italia"
+        },
+        {
+          "id": "b",
+          "text": "God Save the King"
+        },
+        {
+          "id": "c",
+          "text": "La Marseillaise"
+        },
+        {
+          "id": "d",
+          "text": "O Canada"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Scritto da Goffredo Mameli.",
+      "source": "https://www.britannica.com/topic/Fratelli-dItalia"
+    },
+    {
+      "id": "it-SYM-500",
+      "category": "Simboli d Italia",
+      "value": 500,
+      "difficulty": "very-hard",
+      "type": "open",
+      "text": "Come si chiama la capitale dove si trovano il Colosseo e il Pantheon?",
+      "answer": "Roma",
+      "explanation": "Roma è il cuore simbolico dell'Italia.",
+      "source": "https://www.britannica.com/place/Rome"
+    }
+  ]
+}

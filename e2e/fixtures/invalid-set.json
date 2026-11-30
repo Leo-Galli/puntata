@@ -1,0 +1,19 @@
+{
+  "id": "",
+  "name": 123,
+  "version": "nope",
+  "categories": [],
+  "questions": [
+    {
+      "id": "bad-1",
+      "category": "X",
+      "value": 999,
+      "difficulty": "impossible",
+      "type": "multiple",
+      "text": "",
+      "answer": "a",
+      "explanation": "",
+      "source": ""
+    }
+  ]
+}

@@ -37,7 +37,7 @@ export const RevealScreen = () => {
         : question.answer
 
   return (
-    <div className="reveal-screen animate-slide-up">
+    <div className={`reveal-screen animate-slide-up ${wasCorrect ? 'reveal-screen--ok' : 'reveal-screen--ko'}`}>
       <div
         className={`reveal-result ${wasCorrect ? 'reveal-result--correct' : 'reveal-result--wrong'}`}
         role="status"
@@ -63,8 +63,12 @@ export const RevealScreen = () => {
       )}
 
       {scoringTeam && (
-        <div className="reveal-team" style={{ color: scoringTeam.color }}>
-          {scoringTeam.name}: {scoringTeam.score} {m.common.points}
+        <div className="reveal-team">
+          <span className="reveal-team-swatch" style={{ background: scoringTeam.color }} aria-hidden="true" />
+          <span className="reveal-team-name">{scoringTeam.name}</span>
+          <span className={`reveal-team-score ${scoringTeam.score >= 0 ? 'reveal-team-score--up' : 'reveal-team-score--down'}`}>
+            {scoringTeam.score} {m.common.points}
+          </span>
         </div>
       )}
 

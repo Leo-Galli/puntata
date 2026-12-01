@@ -1,4 +1,4 @@
-import { useMemo, useCallback, useRef, useEffect } from 'react'
+import { useMemo, useCallback, useRef, useEffect, type CSSProperties } from 'react'
 import { useGameStore } from '../hooks/useGameStore.ts'
 import { computeRanking, computeTeamStats } from '../game/ranking.ts'
 import { rankingToCsv, teamStatsToCsv } from '../game/persistence.ts'
@@ -6,6 +6,12 @@ import { pickRandomBoard } from '../game/board.ts'
 import { sfx } from '../audio/sfx.ts'
 import { useI18n } from '../i18n/I18nContext.tsx'
 import type { RankingEntry } from '../game/types.ts'
+
+const scoreTone = (score: number): string => {
+  if (score > 0) return 'scoreboard-score--up'
+  if (score < 0) return 'scoreboard-score--down'
+  return 'scoreboard-score--zero'
+}
 
 const downloadBlob = (content: string, filename: string, mime: string) => {
   const blob = new Blob([content], { type: mime })
@@ -104,13 +110,13 @@ export const FinalScreen = () => {
           <div
             key={entry.teamId}
             className={`final-podium-entry final-podium-${entry.position}`}
-            style={{ '--team-color': entry.color } as React.CSSProperties}
+            style={{ '--team-color': entry.color } as CSSProperties}
             role="listitem"
             aria-label={`${entry.position}. ${entry.name}: ${entry.score} ${m.common.points}`}
           >
             <div className="final-podium-position">{entry.position}</div>
             <div className="final-podium-name">{entry.name}</div>
-            <div className="final-podium-score">{entry.score}</div>
+            <div className={`final-podium-score ${scoreTone(entry.score)}`}>{entry.score}</div>
           </div>
         ))}
       </div>
@@ -121,12 +127,12 @@ export const FinalScreen = () => {
             <div
               key={entry.teamId}
               className="final-rest-entry"
-              style={{ '--team-color': entry.color } as React.CSSProperties}
+              style={{ '--team-color': entry.color } as CSSProperties}
               role="listitem"
             >
               <span className="final-rest-pos">{entry.position}.</span>
               <span className="final-rest-name">{entry.name}</span>
-              <span className="final-rest-score">{entry.score}</span>
+              <span className={`final-rest-score ${scoreTone(entry.score)}`}>{entry.score}</span>
             </div>
           ))}
         </div>

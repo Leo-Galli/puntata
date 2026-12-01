@@ -81,6 +81,9 @@ export const ca: Messages = {
     falseLabel: 'Fals',
     timeLeft: 'Temps restant',
     options: 'Opcions de resposta',
+    selectHint: 'Tria una resposta i confirma',
+    confirm: 'Confirma la resposta',
+    typeAnswer: 'Escriu la resposta',
   },
   reveal: {
     correct: 'Resposta correcta',

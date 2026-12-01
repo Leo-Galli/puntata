@@ -209,7 +209,25 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   text-align: center;
 }
 
+.home-logo {
+  position: relative;
+  padding: 28px 20px 18px;
+}
+
+.home-logo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(255, 213, 74, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(18, 48, 104, 0.35), transparent 70%);
+  border: 1px solid rgba(255, 213, 74, 0.18);
+  pointer-events: none;
+}
+
 .home-title {
+  position: relative;
   font-size: clamp(4.5rem, 14vw, 8rem);
   font-weight: 800;
   color: var(--color-gold);
@@ -220,6 +238,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 
 .home-subtitle {
+  position: relative;
   margin-top: 10px;
   color: var(--color-text-muted);
   font-size: clamp(1.1rem, 2.2vw, 1.45rem);
@@ -620,23 +639,45 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   text-align: left;
 }
 
+.question-hint {
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+  margin-top: -6px;
+}
+
 .question-option {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 18px 20px;
-  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 40%),
+    linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
   border: 2px solid var(--color-border);
   border-radius: var(--radius-lg);
   font-size: clamp(1rem, 1.6vw, 1.25rem);
-  min-height: 72px;
-  transition: border-color var(--duration-fast), transform var(--duration-fast);
+  min-height: 76px;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: border-color var(--duration-fast), transform var(--duration-fast), box-shadow var(--duration-fast), background var(--duration-fast);
 }
 
 .question-option:hover,
 .question-option:focus-visible {
   border-color: var(--color-gold);
   transform: translateY(-2px);
+  outline: none;
+}
+
+.question-option--selected {
+  border-color: var(--color-gold);
+  background:
+    linear-gradient(180deg, rgba(255, 213, 74, 0.22), rgba(20, 48, 96, 0.9)),
+    linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  box-shadow: 0 0 0 1px rgba(255, 213, 74, 0.35), 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 .question-option-key {
@@ -673,10 +714,61 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   flex-direction: column;
   gap: 8px;
   align-items: center;
+  cursor: pointer;
+  color: inherit;
+  transition: transform var(--duration-fast), box-shadow var(--duration-fast), border-color var(--duration-fast);
+}
+
+.question-tf-btn:hover,
+.question-tf-btn:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.question-tf-btn--selected {
+  box-shadow: 0 0 0 2px var(--color-gold), 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 .question-tf-vero { border-color: color-mix(in srgb, var(--color-correct) 50%, var(--color-border)); }
 .question-tf-falso { border-color: color-mix(in srgb, var(--color-wrong) 50%, var(--color-border)); }
+
+.question-open {
+  display: grid;
+  gap: 12px;
+  width: min(520px, 100%);
+  justify-items: center;
+}
+
+.question-open-label {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.question-open-input {
+  width: 100%;
+  text-align: center;
+  font-size: 1.25rem;
+  padding: 14px 16px;
+  border: 2px solid var(--color-border-bright);
+  background: rgba(8, 22, 48, 0.9);
+}
+
+.question-confirm {
+  min-width: 240px;
+  min-height: 58px;
+  font-size: 1.2rem;
+}
+
+.question-confirm:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+.question-confirm-stake {
+  font-weight: 800;
+  margin-left: 6px;
+}
 
 .question-judge {
   display: flex;

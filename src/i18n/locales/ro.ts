@@ -81,6 +81,9 @@ export const ro: Messages = {
     falseLabel: 'Fals',
     timeLeft: 'Timp ramas',
     options: 'Optiuni de raspuns',
+    selectHint: 'Alege un raspuns, apoi confirma',
+    confirm: 'Confirma raspunsul',
+    typeAnswer: 'Scrie raspunsul',
   },
   reveal: {
     correct: 'Raspuns corect',

@@ -81,6 +81,9 @@ export const sv: Messages = {
     falseLabel: 'Falskt',
     timeLeft: 'Tid kvar',
     options: 'Svarsalternativ',
+    selectHint: 'Valj ett svar och bekrafta',
+    confirm: 'Bekrafta svar',
+    typeAnswer: 'Skriv svaret',
   },
   reveal: {
     correct: 'Ratt svar',

@@ -91,37 +91,11 @@ export const useKeyboard = ({
       }
     }
 
-    // Question phase
-    if (phase === 'question') {
-      // MC: 1-4
-      if (['1', '2', '3', '4'].includes(key)) {
-        // just visual hint, host judges
-        return
-      }
-      // TF: v = vero, f = falso
-      if (isTFAnswering) {
-        if (key === 'v') { return }
-        if (key === 'f') { return }
-      }
-      // C = correct, S = wrong (host judge)
-      if (key === 'c') {
-        e.preventDefault()
-        dispatch({ type: 'JUDGE_ANSWER', correct: true })
-        return
-      }
-      if (key === 's') {
-        e.preventDefault()
-        dispatch({ type: 'JUDGE_ANSWER', correct: false })
-        return
-      }
-      // R = reveal (for open questions)
-      if (key === 'r') {
-        // reveal answer hint, handled by component
-        return
-      }
-      // Space = timer pause/resume (handled by QuestionScreen)
-      return
-    }
+    // Question phase: selection/confirm handled in QuestionScreen
+    if (phase === 'question') return
+
+    // Steal invite screen only (answering happens on question screen)
+    if (phase === 'steal') return
 
     // Reveal phase
     if (phase === 'reveal') {
@@ -132,19 +106,6 @@ export const useKeyboard = ({
       }
     }
 
-    // Steal phase
-    if (phase === 'steal') {
-      if (key === 'c') {
-        e.preventDefault()
-        dispatch({ type: 'STEAL_JUDGE', correct: true })
-        return
-      }
-      if (key === 's') {
-        e.preventDefault()
-        dispatch({ type: 'STEAL_JUDGE', correct: false })
-        return
-      }
-    }
   }, [dispatch, onToggleShortcuts, onToggleFullscreen, onToggleMute])
 
   useEffect(() => {

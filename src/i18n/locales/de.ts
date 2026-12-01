@@ -81,6 +81,9 @@ export const de: Messages = {
     falseLabel: 'Falsch',
     timeLeft: 'Verbleibende Zeit',
     options: 'Antwortoptionen',
+    selectHint: 'Antwort waehlen, dann bestaetigen',
+    confirm: 'Antwort bestaetigen',
+    typeAnswer: 'Antwort eingeben',
   },
   reveal: {
     correct: 'Richtige Antwort',

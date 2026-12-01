@@ -81,6 +81,9 @@ export const nl: Messages = {
     falseLabel: 'Onwaar',
     timeLeft: 'Resterende tijd',
     options: 'Antwoordopties',
+    selectHint: 'Kies een antwoord en bevestig',
+    confirm: 'Antwoord bevestigen',
+    typeAnswer: 'Typ het antwoord',
   },
   reveal: {
     correct: 'Goed antwoord',

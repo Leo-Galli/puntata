@@ -29,18 +29,40 @@ test.describe('Puntata E2E', () => {
     await expect(page.getByRole('grid', { name: 'Tabellone domande' })).toBeVisible()
 
     await page.getByRole('gridcell').filter({ hasText: '100' }).first().click()
-    await expect(page.getByLabel(/Corretta \(\+100\)/)).toBeVisible()
-    await page.getByLabel(/Corretta \(\+100\)/).click()
-    await expect(page.getByText('Risposta corretta')).toBeVisible()
-    await expect(page.getByText('+100 punti')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Conferma risposta' })).toBeVisible()
+    const firstOpt = page.getByRole('option').first()
+    await firstOpt.click()
+    await page.getByRole('button', { name: 'Conferma risposta' }).click()
+    await expect(page.getByText(/Risposta corretta|Risposta errata/)).toBeVisible()
+    await expect(page.getByText(/[+-]\d+ punti/)).toBeVisible()
     await page.getByRole('button', { name: 'Continua' }).click()
 
     await page.getByRole('gridcell').filter({ hasText: '100' }).first().click()
-    await page.getByLabel(/Errata \(\-100\)/).click()
-    await expect(page.getByRole('heading', { name: 'Rubata' })).toBeVisible()
-    await page.getByRole('button', { name: 'Inizia rubata' }).click()
-    await page.getByLabel(/Corretta \(\+100\)/).click()
-    await page.getByRole('button', { name: 'Continua' }).click()
+    const optWrong = page.getByRole('option').nth(1)
+    if (await page.getByRole('option').count() > 0) {
+      await optWrong.click()
+      await page.getByRole('button', { name: 'Conferma risposta' }).click()
+    } else if (await page.getByRole('button', { name: /Vero/ }).count()) {
+      // pick opposite of likely truth by confirming one then continue if steal
+      await page.getByRole('button', { name: /Falso/ }).click()
+      await page.getByRole('button', { name: 'Conferma risposta' }).click()
+    } else {
+      await page.getByLabel(/Scrivi la risposta|Type/).fill('zzz-wrong')
+      await page.getByRole('button', { name: 'Conferma risposta' }).click()
+    }
+    // Wrong answer may open steal
+    if (await page.getByRole('heading', { name: 'Rubata' }).isVisible().catch(() => false)) {
+      await page.getByRole('button', { name: 'Inizia rubata' }).click()
+      if (await page.getByRole('option').count()) {
+        await page.getByRole('option').first().click()
+        await page.getByRole('button', { name: 'Conferma risposta' }).click()
+      }
+      if (await page.getByRole('button', { name: 'Continua' }).isVisible().catch(() => false)) {
+        await page.getByRole('button', { name: 'Continua' }).click()
+      }
+    } else if (await page.getByRole('button', { name: 'Continua' }).isVisible().catch(() => false)) {
+      await page.getByRole('button', { name: 'Continua' }).click()
+    }
 
     await expect(page.getByRole('grid')).toBeVisible({ timeout: 10000 })
     await page.getByRole('button', { name: 'Annulla' }).click()

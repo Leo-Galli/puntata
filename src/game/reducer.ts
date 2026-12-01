@@ -331,21 +331,36 @@ const apply = (state: GameState, action: Action): GameState => {
 
     case 'START_STEAL': {
       if (state.phase !== 'steal' || state.stealQueue.length === 0 || !state.activeQuestion) return state
-      return { ...state, activeQuestion: { ...state.activeQuestion, stealing: true, teamId: state.stealQueue[0] } }
+      return {
+        ...state,
+        phase: 'question',
+        activeQuestion: { ...state.activeQuestion, stealing: true, teamId: state.stealQueue[0] },
+      }
     }
 
     case 'STEAL_JUDGE': {
       const aq = state.activeQuestion
-      if (state.phase !== 'steal' || state.stealQueue.length === 0 || !aq) return state
+      if (!aq || state.stealQueue.length === 0) return state
+      const fromStealScreen = state.phase === 'steal'
+      const fromStealQuestion = state.phase === 'question' && aq.stealing
+      if (!fromStealScreen && !fromStealQuestion) return state
       const stealerId = state.stealQueue[0]
       if (action.correct) return settleCorrect(state, stealerId, aq.value, 1, aq.category, aq.cellKey)
       const rest = state.stealQueue.slice(1)
-      if (rest.length > 0) return { ...state, stealQueue: rest, activeQuestion: { ...aq, teamId: rest[0], stealing: true } }
+      if (rest.length > 0) {
+        return {
+          ...state,
+          phase: 'question',
+          stealQueue: rest,
+          activeQuestion: { ...aq, teamId: rest[0], stealing: true },
+        }
+      }
       return { ...state, stealQueue: [], phase: 'reveal', activeQuestion: { ...aq, stealing: false } }
     }
 
     case 'SKIP_STEAL': {
-      if (state.phase !== 'steal') return state
+      const stealingNow = state.phase === 'steal' || (state.phase === 'question' && state.activeQuestion?.stealing)
+      if (!stealingNow) return state
       return {
         ...state,
         stealQueue: [],

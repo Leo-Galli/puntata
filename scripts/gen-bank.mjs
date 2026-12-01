@@ -10,8 +10,6 @@ const OUT = path.resolve('src/data/sets/bank.json')
 const LOCALES = ['it', 'en', 'es', 'fr', 'de', 'pt', 'nl', 'pl', 'ro', 'sv', 'ca']
 const DIFF = { 100: 'easy', 200: 'easy-medium', 300: 'medium', 400: 'hard', 500: 'very-hard' }
 const VALUES = [100, 200, 300, 400, 500]
-const THEME_COUNT = 320
-
 const L = (...xs) => {
   if (xs.length !== 11) throw new Error(`need 11 locales, got ${xs.length}: ${xs[0]}`)
   return xs
@@ -400,84 +398,96 @@ extras.forEach((ex, i) => {
 const packIds = Object.keys(packs)
 if (packIds.length < 8) throw new Error('need >= 8 packs')
 
-// Domain buckets so themes feel different
-const buckets = {
-  geo: packIds.filter((id) => id.startsWith('geo-') || id.startsWith('lm-')),
-  science: packIds.filter((id) => id.startsWith('el-') || id.startsWith('sci-') || id.startsWith('pl-') || id.startsWith('math-')),
-  culture: packIds.filter((id) => id.startsWith('art-') || id.startsWith('lit-') || id.startsWith('mu-') || id.startsWith('film-')),
-  life: packIds.filter((id) => id.startsWith('sp-') || id.startsWith('food-') || id.startsWith('bio-') || id.startsWith('inv-') || id.startsWith('hist-')),
-}
+const T = (it, en, es, fr, de, pt, nl, pl, ro, sv, ca) => L(it, en, es, fr, de, pt, nl, pl, ro, sv, ca)
 
-const titleParts = {
-  it: { a: ['Serata', 'Quiz', 'Sfida', 'Torneo', 'Maratona', 'Battaglia', 'Duello', 'Arena', 'Club', 'Academy'], b: ['STEM', 'geografica', 'storica', 'artistica', 'sportiva', 'culinaria', 'letteraria', 'spaziale', 'pop', 'classica', 'mondiale', 'scientifica', 'cinefila', 'musicale', 'animalista', 'tech', 'olimpica', 'europea', 'asiatica', 'naturale'] },
-  en: { a: ['Night of', 'Quiz', 'Challenge', 'Tournament', 'Marathon', 'Battle', 'Duel', 'Arena', 'Club', 'Academy'], b: ['STEM', 'Geography', 'History', 'Art', 'Sports', 'Food', 'Literature', 'Space', 'Pop', 'Classics', 'World', 'Science', 'Cinema', 'Music', 'Animals', 'Tech', 'Olympics', 'Europe', 'Asia', 'Nature'] },
-  es: { a: ['Noche', 'Quiz', 'Desafio', 'Torneo', 'Maraton', 'Batalla', 'Duelo', 'Arena', 'Club', 'Academia'], b: ['STEM', 'geografica', 'historica', 'artistica', 'deportiva', 'culinaria', 'literaria', 'espacial', 'pop', 'clasica', 'mundial', 'cientifica', 'cinefila', 'musical', 'animal', 'tech', 'olimpica', 'europea', 'asiatica', 'natural'] },
-  fr: { a: ['Soiree', 'Quiz', 'Defi', 'Tournoi', 'Marathon', 'Bataille', 'Duel', 'Arena', 'Club', 'Academie'], b: ['STEM', 'geo', 'histoire', 'art', 'sport', 'cuisine', 'litterature', 'espace', 'pop', 'classique', 'monde', 'science', 'cinema', 'musique', 'animaux', 'tech', 'olympique', 'europe', 'asie', 'nature'] },
-  de: { a: ['Abend', 'Quiz', 'Challenge', 'Turnier', 'Marathon', 'Battle', 'Duell', 'Arena', 'Club', 'Academy'], b: ['STEM', 'Geo', 'Geschichte', 'Kunst', 'Sport', 'Kulinarik', 'Literatur', 'Weltraum', 'Pop', 'Klassik', 'Welt', 'Wissenschaft', 'Kino', 'Musik', 'Tiere', 'Tech', 'Olympia', 'Europa', 'Asien', 'Natur'] },
-  pt: { a: ['Noite', 'Quiz', 'Desafio', 'Torneio', 'Maratona', 'Batalha', 'Duelo', 'Arena', 'Clube', 'Academia'], b: ['STEM', 'geografica', 'historica', 'artistica', 'desportiva', 'culinaria', 'literaria', 'espacial', 'pop', 'classica', 'mundial', 'cientifica', 'cinefila', 'musical', 'animal', 'tech', 'olimpica', 'europeia', 'asiatica', 'natural'] },
-  nl: { a: ['Avond', 'Quiz', 'Challenge', 'Toernooi', 'Marathon', 'Battle', 'Duel', 'Arena', 'Club', 'Academy'], b: ['STEM', 'geo', 'geschiedenis', 'kunst', 'sport', 'culinair', 'literatuur', 'ruimte', 'pop', 'klassiek', 'wereld', 'wetenschap', 'film', 'muziek', 'dieren', 'tech', 'olympisch', 'Europa', 'Azie', 'natuur'] },
-  pl: { a: ['Wieczor', 'Quiz', 'Wyzwanie', 'Turniej', 'Maraton', 'Bitwa', 'Pojedynek', 'Arena', 'Klub', 'Akademia'], b: ['STEM', 'geo', 'historii', 'sztuki', 'sportu', 'kuchni', 'literatury', 'kosmosu', 'pop', 'klasyki', 'swiata', 'nauki', 'kina', 'muzyki', 'zwierzat', 'tech', 'olimpijski', 'Europy', 'Azji', 'natury'] },
-  ro: { a: ['Seara', 'Quiz', 'Provocare', 'Turneu', 'Maraton', 'Batalie', 'Duel', 'Arena', 'Club', 'Academie'], b: ['STEM', 'geo', 'istorie', 'arta', 'sport', 'culinar', 'literatura', 'spatiu', 'pop', 'clasic', 'mondial', 'stiinta', 'cinema', 'muzica', 'animale', 'tech', 'olimpic', 'Europa', 'Asia', 'natura'] },
-  sv: { a: ['Kväll', 'Quiz', 'Utmaning', 'Turnering', 'Maraton', 'Battle', 'Duell', 'Arena', 'Klubb', 'Academy'], b: ['STEM', 'geo', 'historia', 'konst', 'sport', 'mat', 'litteratur', 'rymd', 'pop', 'klassiker', 'varld', 'vetenskap', 'film', 'musik', 'djur', 'tech', 'olympisk', 'Europa', 'Asien', 'natur'] },
-  ca: { a: ['Nit', 'Quiz', 'Repte', 'Torneig', 'Marato', 'Batalla', 'Duel', 'Arena', 'Club', 'Academia'], b: ['STEM', 'geo', 'historia', 'art', 'esport', 'culinaria', 'literatura', 'espai', 'pop', 'classic', 'mondial', 'ciencia', 'cinema', 'musica', 'animals', 'tech', 'olimpic', 'Europa', 'Asia', 'natura'] },
-}
+// Curated JeopardyLabs-style boards: coherent categories, not random mixes.
+const curated = [
+  { name: T('Trivia classica', 'Classic trivia', 'Trivia clasica', 'Trivia classique', 'Klassik-Trivia', 'Trivia classica', 'Klassieke trivia', 'Klasyczna trivia', 'Trivia clasica', 'Klassisk trivia', 'Trivia classica'), packs: ['sci-dna', 'bio-lion', 'hist-1789', 'food-pizza', 'geo-italia', 'math-times', 'film-titanic', 'mu-beatles'] },
+  { name: T('Scienza e natura', 'Science and nature', 'Ciencia y naturaleza', 'Science et nature', 'Wissenschaft und Natur', 'Ciencia e natureza', 'Wetenschap en natuur', 'Nauka i natura', 'Stiinta si natura', 'Vetenskap och natur', 'Ciencia i natura'), packs: ['el-o', 'el-h', 'sci-photo', 'sci-gravity', 'sci-atom', 'bio-eagle', 'bio-shark', 'bio-bee'] },
+  { name: T('Mondo e capitali', 'World and capitals', 'Mundo y capitales', 'Monde et capitales', 'Welt und Hauptstadte', 'Mundo e capitais', 'Wereld en hoofdsteden', 'Swiat i stolice', 'Lume si capitale', 'Varlden och huvudstader', 'Mon i capitals'), packs: ['geo-italia', 'geo-francia', 'geo-spagna', 'geo-germania', 'geo-giappone', 'geo-canada', 'geo-brasile', 'geo-australia'] },
+  { name: T('Europa in tour', 'Europe tour', 'Tour por Europa', 'Tour d\'Europe', 'Europa-Tour', 'Tour pela Europa', 'Europatour', 'Tour po Europie', 'Turul Europei', 'Europaturné', 'Tour per Europa'), packs: ['geo-italia', 'geo-francia', 'geo-spagna', 'geo-germania', 'geo-portogallo', 'geo-grecia', 'geo-svezia', 'lm-eiffel'] },
+  { name: T('Spazio profondo', 'Deep space', 'Espacio profundo', 'Espace lointain', 'Tiefer Weltraum', 'Espaco profundo', 'Diepe ruimte', 'Gleboki kosmos', 'Spatiu profund', 'Djup rymd', 'Espai profund'), packs: ['pl-mercury', 'pl-venus', 'pl-earth', 'pl-mars', 'pl-jupiter', 'pl-saturn', 'pl-uranus', 'pl-neptune'] },
+  { name: T('Laboratorio STEM', 'STEM lab', 'Laboratorio STEM', 'Labo STEM', 'STEM-Labor', 'Laboratorio STEM', 'STEM-lab', 'Laboratorium STEM', 'Laborator STEM', 'STEM-labb', 'Laboratori STEM'), packs: ['el-c', 'el-fe', 'el-au', 'math-right', 'math-sqrt', 'math-pi', 'sci-dna', 'sci-atom'] },
+  { name: T('Storia del mondo', 'World history', 'Historia mundial', 'Histoire mondiale', 'Weltgeschichte', 'Historia mundial', 'Wereldgeschiedenis', 'Historia swiata', 'Istoria lumii', 'Varldshistoria', 'Historia mundial'), packs: ['hist-476', 'hist-1492', 'hist-1789', 'hist-1914', 'hist-1969', 'hist-1989', 'lm-colosseo', 'lm-statue'] },
+  { name: T('Arte e musei', 'Art and museums', 'Arte y museos', 'Art et musees', 'Kunst und Museen', 'Arte e museus', 'Kunst en musea', 'Sztuka i muzea', 'Arta si muzee', 'Konst och museer', 'Art i museus'), packs: ['art-monalisa', 'art-guernica', 'art-starry', 'art-scream', 'art-dali', 'art-david', 'lm-eiffel', 'lm-colosseo'] },
+  { name: T('Libri e autori', 'Books and authors', 'Libros y autores', 'Livres et auteurs', 'Bucher und Autoren', 'Livros e autores', 'Boeken en auteurs', 'Ksiazki i autorzy', 'Carti si autori', 'Bocker och forfattare', 'Llibres i autors'), packs: ['lit-dante', 'lit-cervantes', 'lit-shakespeare', 'lit-hugo', 'lit-homer', 'lit-rowling', 'mu-mozart', 'art-monalisa'] },
+  { name: T('Cinema e serie', 'Movies and shows', 'Cine y series', 'Cinema et series', 'Film und Serien', 'Cinema e series', 'Film en series', 'Film i seriale', 'Film si seriale', 'Film och serier', 'Cinema i series'), packs: ['film-titanic', 'film-godfather', 'film-inception', 'film-spirited', 'film-casablanca', 'film-matrix', 'mu-queen', 'mu-beatles'] },
+  { name: T('Musica live', 'Live music', 'Musica en vivo', 'Musique live', 'Live-Musik', 'Musica ao vivo', 'Live muziek', 'Muzyka na zywo', 'Muzica live', 'Live musik', 'Musica en directe'), packs: ['mu-beatles', 'mu-mozart', 'mu-beethoven', 'mu-queen', 'mu-miles', 'mu-bach', 'film-casablanca', 'art-scream'] },
+  { name: T('Sport olimpico', 'Olympic sports', 'Deporte olimpico', 'Sport olympique', 'Olympischer Sport', 'Desporto olimpico', 'Olympische sport', 'Sport olimpijski', 'Sport olimpic', 'Olympisk sport', 'Esport olimpic'), packs: ['sp-calcio', 'sp-basket', 'sp-tennis', 'sp-nuoto', 'sp-atletica', 'sp-ciclismo', 'hist-1969', 'geo-grecia'] },
+  { name: T('Cucina del mondo', 'World cuisine', 'Cocina del mundo', 'Cuisine du monde', 'Weltkuche', 'Cozinha do mundo', 'Wereldkeuken', 'Kuchnia swiata', 'Bucataria lumii', 'Varldens kok', 'Cuina del mon'), packs: ['food-pizza', 'food-sushi', 'food-paella', 'food-croissant', 'food-tacos', 'food-curry', 'geo-italia', 'geo-giappone'] },
+  { name: T('Animali selvatici', 'Wild animals', 'Animales salvajes', 'Animaux sauvages', 'Wildtiere', 'Animais selvagens', 'Wilde dieren', 'Dzikie zwierzeta', 'Animale salbatice', 'Vilda djur', 'Animals salvatges'), packs: ['bio-lion', 'bio-eagle', 'bio-shark', 'bio-frog', 'bio-snake', 'bio-bee', 'sci-photo', 'geo-australia'] },
+  { name: T('Tech e web', 'Tech and web', 'Tech y web', 'Tech et web', 'Tech und Web', 'Tech e web', 'Tech en web', 'Tech i web', 'Tech si web', 'Tech och webb', 'Tech i web'), packs: ['tech-html', 'tech-cpu', 'tech-http', 'tech-ssd', 'tech-ram', 'tech-gpu', 'inv-marconi', 'inv-bell'] },
+  { name: T('Invenzioni famose', 'Famous inventions', 'Inventos famosos', 'Inventions celebres', 'Beruhmte Erfindungen', 'Inventos famosos', 'Beroemde uitvindingen', 'Slawne wynalazki', 'Inventii celebre', 'Beromda uppfinningar', 'Inventos famosos'), packs: ['inv-marconi', 'inv-bell', 'inv-edison', 'tech-cpu', 'tech-http', 'el-au', 'hist-1492', 'sci-atom'] },
+  { name: T('Monumenti iconici', 'Iconic landmarks', 'Monumentos iconicos', 'Monuments iconiques', 'Ikonische Wahrzeichen', 'Monumentos iconicos', 'Iconische landmarks', 'Ikoniczne zabytki', 'Monumente iconice', 'Ikoniska landmärken', 'Monuments iconics'), packs: ['lm-eiffel', 'lm-colosseo', 'lm-statue', 'geo-francia', 'geo-italia', 'geo-canada', 'hist-1789', 'art-david'] },
+  { name: T('Matematica veloce', 'Quick math', 'Mates rapidas', 'Maths rapides', 'Schnellmathe', 'Matematica rapida', 'Snelle wiskunde', 'Szybka matematyka', 'Matematica rapida', 'Snabb matte', 'Matematiques rapides'), packs: ['math-times', 'math-right', 'math-sqrt', 'math-pi', 'math-hex', 'math-prime', 'el-n', 'sci-gravity'] },
+  { name: T('Elementi chimici', 'Chemical elements', 'Elementos quimicos', 'Elements chimiques', 'Chemische Elemente', 'Elementos quimicos', 'Scheikundige elementen', 'Pierwiastki chemiczne', 'Elemente chimice', 'Kemiska grundamnen', 'Elements quimics'), packs: ['el-o', 'el-h', 'el-c', 'el-fe', 'el-au', 'el-n', 'el-he', 'el-na'] },
+  { name: T('Pop culture', 'Pop culture', 'Cultura pop', 'Culture pop', 'Popkultur', 'Cultura pop', 'Popcultuur', 'Popkultura', 'Cultura pop', 'Popkultur', 'Cultura pop'), packs: ['film-matrix', 'film-inception', 'mu-queen', 'mu-beatles', 'lit-rowling', 'food-tacos', 'sp-basket', 'tech-html'] },
+  { name: T('Italia e dintorni', 'Italy and around', 'Italia y alrededores', 'Italie et alentours', 'Italien und Umgebung', 'Italia e arredores', 'Italie en omgeving', 'Wlochy i okolice', 'Italia si imprejurimi', 'Italien och omkring', 'Italia i voltant'), packs: ['geo-italia', 'lm-colosseo', 'food-pizza', 'lit-dante', 'art-david', 'mu-mozart', 'hist-476', 'sp-calcio'] },
+  { name: T('Asia express', 'Asia express', 'Asia express', 'Asie express', 'Asien express', 'Asia express', 'Azie express', 'Azja express', 'Asia express', 'Asien express', 'Asia express'), packs: ['geo-giappone', 'food-sushi', 'food-curry', 'film-spirited', 'bio-eagle', 'pl-mars', 'tech-cpu', 'hist-1492'] },
+  { name: T('Americhe', 'The Americas', 'Las Americas', 'Les Ameriques', 'Amerika', 'As Americas', 'Amerika', 'Ameryki', 'Americile', 'Amerika', 'Les Ameriques'), packs: ['geo-canada', 'geo-brasile', 'lm-statue', 'food-tacos', 'hist-1492', 'sp-basket', 'film-godfather', 'mu-miles'] },
+  { name: T('Secolo XX', '20th century', 'Siglo XX', 'XXe siecle', '20. Jahrhundert', 'Seculo XX', '20e eeuw', 'XX wiek', 'Secolul XX', '1900-talet', 'Segle XX'), packs: ['hist-1914', 'hist-1969', 'hist-1989', 'inv-edison', 'film-casablanca', 'mu-beatles', 'tech-http', 'lm-statue'] },
+  { name: T('Classici eterni', 'Timeless classics', 'Clasicos eternos', 'Classiques eternels', 'Zeitlose Klassiker', 'Classicos eternos', 'Tijdloze klassiekers', 'Ponadczasowa klasyka', 'Clasice eterne', 'Tidloesa klassiker', 'Classics eterns'), packs: ['lit-homer', 'lit-dante', 'lit-shakespeare', 'art-monalisa', 'mu-beethoven', 'mu-bach', 'film-casablanca', 'lm-colosseo'] },
+  { name: T('Corpo e salute', 'Body and health', 'Cuerpo y salud', 'Corps et sante', 'Korper und Gesundheit', 'Corpo e saude', 'Lichaam en gezondheid', 'Cialo i zdrowie', 'Corp si sanatate', 'Kropp och halsa', 'Cos i salut'), packs: ['sci-dna', 'bio-lion', 'el-o', 'el-fe', 'math-prime', 'sp-nuoto', 'sp-atletica', 'food-curry'] },
+  { name: T('Sfida totale', 'Total challenge', 'Desafio total', 'Defi total', 'Totale Challenge', 'Desafio total', 'Totale challenge', 'Pelne wyzwanie', 'Provocare totala', 'Total utmaning', 'Repte total'), packs: ['pl-jupiter', 'hist-1969', 'art-guernica', 'sp-tennis', 'food-paella', 'tech-gpu', 'lit-hugo', 'geo-egitto'] },
+  { name: T('Notti al museo', 'Museum nights', 'Noches de museo', 'Nuits au musee', 'Museumsnachte', 'Noites no museu', 'Museum nachten', 'Noce w muzeum', 'Nopti la muzeu', 'Museumsnatter', 'Nits al museu'), packs: ['art-monalisa', 'art-starry', 'art-dali', 'art-scream', 'lm-eiffel', 'lm-colosseo', 'lit-cervantes', 'hist-1789'] },
+  { name: T('Quiz da stadio', 'Stadium quiz', 'Quiz de estadio', 'Quiz stade', 'Stadion-Quiz', 'Quiz de estadio', 'Stadionquiz', 'Quiz stadionowy', 'Quiz de stadion', 'Stadionquiz', 'Quiz d\'estadi'), packs: ['sp-calcio', 'sp-basket', 'sp-tennis', 'sp-ciclismo', 'geo-brasile', 'geo-spagna', 'food-pizza', 'mu-queen'] },
+  { name: T('Scienze medie', 'Middle-school science', 'Ciencias de media', 'Sciences college', 'Mittelstufen-Wissenschaft', 'Ciencias do medio', 'Middelbareschool-wetenschap', 'Nauki szkolne', 'Stiinte de gimnaziu', 'Mellanstadievetenskap', 'Ciencies de secundària'), packs: ['el-o', 'el-h', 'sci-photo', 'sci-gravity', 'math-times', 'math-right', 'bio-frog', 'pl-earth'] },
+]
 
-const themeTitle = (n) => {
-  const ai = n % 10
-  const bi = Math.floor(n / 10) % 20
-  return L(...LOCALES.map((loc) => {
-    const p = titleParts[loc]
-    return `${p.a[ai]} ${p.b[bi]} #${n}`
-  }))
-}
+// Expand curated set by rotating coherent variants (same theme family, shifted packs)
+const families = [
+  { key: 'geo', ids: packIds.filter((id) => id.startsWith('geo-') || id.startsWith('lm-')) },
+  { key: 'sci', ids: packIds.filter((id) => id.startsWith('el-') || id.startsWith('sci-') || id.startsWith('pl-') || id.startsWith('math-')) },
+  { key: 'cult', ids: packIds.filter((id) => id.startsWith('art-') || id.startsWith('lit-') || id.startsWith('mu-') || id.startsWith('film-')) },
+  { key: 'life', ids: packIds.filter((id) => id.startsWith('sp-') || id.startsWith('food-') || id.startsWith('bio-') || id.startsWith('inv-') || id.startsWith('hist-') || id.startsWith('tech-')) },
+]
 
-const pickFrom = (arr, start, count, step) => {
-  const out = []
-  for (let i = 0; i < count && arr.length; i++) {
-    out.push(arr[(start + i * step) % arr.length])
-  }
-  return [...new Set(out)]
-}
+const familyTitles = [
+  T('Board Geografia', 'Geography board', 'Tablero Geografia', 'Plateau Geo', 'Geo-Board', 'Quadro Geografia', 'Geo-bord', 'Plansza Geo', 'Tabla Geo', 'Geo-brade', 'Tauler Geo'),
+  T('Board Scienze', 'Science board', 'Tablero Ciencias', 'Plateau Sciences', 'Wissenschafts-Board', 'Quadro Ciencias', 'Wetenschapsbord', 'Plansza Nauka', 'Tabla Stiinte', 'Vetenskapsbrade', 'Tauler Ciencies'),
+  T('Board Cultura', 'Culture board', 'Tablero Cultura', 'Plateau Culture', 'Kultur-Board', 'Quadro Cultura', 'Cultuurbord', 'Plansza Kultura', 'Tabla Cultura', 'Kulturbrade', 'Tauler Cultura'),
+  T('Board Vita', 'Lifestyle board', 'Tablero Vida', 'Plateau Vie', 'Lifestyle-Board', 'Quadro Vida', 'Lifestylebord', 'Plansza Zycie', 'Tabla Viata', 'Livsstilsbrade', 'Tauler Vida'),
+]
 
 const themes = []
-const usedSig = new Set()
+let n = 0
+for (const board of curated) {
+  n++
+  const packs8 = board.packs.filter((id) => packs[id]).slice(0, 8)
+  while (packs8.length < 8) {
+    const fill = packIds.find((id) => !packs8.includes(id))
+    if (!fill) break
+    packs8.push(fill)
+  }
+  themes.push({ id: `theme-${String(n).padStart(3, '0')}`, name: board.name, packs: packs8.slice(0, 8) })
+}
 
-for (let n = 1; n <= THEME_COUNT; n++) {
-  // Rotate focus bucket so consecutive themes differ in domain mix
-  const order = ['geo', 'science', 'culture', 'life']
-  const focus = order[n % 4]
-  const secondary = order[(n + 1) % 4]
-  const tertiary = order[(n + 2) % 4]
-  let chosen = [
-    ...pickFrom(buckets[focus], n * 3, 3, 5),
-    ...pickFrom(buckets[secondary], n * 5, 3, 7),
-    ...pickFrom(buckets[tertiary], n * 7, 2, 11),
-  ]
-  chosen = [...new Set(chosen)]
-  let guard = 0
-  while (chosen.length < 8 && guard < 200) {
-    const id = packIds[(n * 13 + guard * 17) % packIds.length]
-    if (!chosen.includes(id)) chosen.push(id)
-    guard++
+// Family boards: each family is a themed column set (JeopardyLabs style), variants by offset
+for (let f = 0; f < families.length; f++) {
+  const ids = families[f].ids
+  if (ids.length < 8) continue
+  const variants = Math.min(40, Math.max(1, ids.length - 7))
+  for (let v = 0; v < variants; v++) {
+    n++
+    const chosen = []
+    for (let k = 0; k < 8; k++) chosen.push(ids[(v + k) % ids.length])
+    const name = L(...LOCALES.map((_, li) => `${familyTitles[f][li]} ${v + 1}`))
+    themes.push({ id: `theme-${String(n).padStart(3, '0')}`, name, packs: chosen })
   }
-  chosen = chosen.slice(0, 8)
-  const sig = chosen.slice().sort().join('|')
-  if (usedSig.has(sig)) {
-    // force uniqueness by swapping last pack
-    for (let k = 0; k < packIds.length; k++) {
-      const alt = [...chosen.slice(0, 7), packIds[(n + k) % packIds.length]]
-      const s2 = alt.slice().sort().join('|')
-      if (!usedSig.has(s2) && new Set(alt).size === 8) {
-        chosen = alt
-        break
-      }
-    }
-  }
-  usedSig.add(chosen.slice().sort().join('|'))
+}
+
+// Cap / pad to a stable count for the UI
+while (themes.length < 200 && families.every((f) => f.ids.length >= 8)) {
+  n++
+  const f = families[n % families.length]
+  const offset = Math.floor(n / families.length)
+  const chosen = Array.from({ length: 8 }, (_, k) => f.ids[(offset + k * 2) % f.ids.length])
+  const uniq = [...new Set(chosen)]
+  while (uniq.length < 8) uniq.push(f.ids[uniq.length % f.ids.length])
   themes.push({
     id: `theme-${String(n).padStart(3, '0')}`,
-    name: themeTitle(n),
-    packs: chosen,
+    name: L(...LOCALES.map((_, li) => `${familyTitles[n % 4][li]} Extra ${n}`)),
+    packs: uniq.slice(0, 8),
   })
 }
 
@@ -485,4 +495,4 @@ const bank = { locales: LOCALES, diff: DIFF, packs, themes }
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
 fs.writeFileSync(OUT, JSON.stringify(bank))
 console.log(`wrote ${OUT}`)
-console.log(`packs=${packIds.length} themes=${themes.length} uniqueSigs=${usedSig.size} bytes=${fs.statSync(OUT).size}`)
+console.log(`packs=${packIds.length} themes=${themes.length} bytes=${fs.statSync(OUT).size}`)

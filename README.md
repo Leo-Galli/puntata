@@ -16,10 +16,10 @@ Selettore in home e in Impostazioni. I temi di domande sono localizzati nelle st
 
 ## Domande e temi
 
-**320 temi** distinti (8 categorie x 5 valori = **40 domande** ciascuno), con titoli e combinazioni di categorie uniche. Ogni card mostra tutte le categorie. Aree: geografia, scienza, spazio, storia, sport, cucina, animali, tech, arte, letteratura, matematica, cinema, musica, invenzioni.
+Temi curati stile JeopardyLabs (board coerenti, non mix casuali). Ogni card mostra tutte le categorie (8 x 5 = 40 domande).
 
-- Flusso: Home -> Scegli tema -> Setup squadre/timer/regole -> Tabellone.
-- Giusta = +puntata, sbagliata = -puntata (mostrato sui pulsanti e a fine domanda).
+- Flusso: Home -> Scegli tema -> Setup -> Tabellone.
+- L'utente seleziona la risposta e conferma: giusta = +puntata, sbagliata = -puntata (anche sotto zero).
 - Editor in-app: crea, modifica, importa ed esporta set JSON (`localStorage`).
 - Formato: [docs/questions-format.md](docs/questions-format.md).
 - Rigenera il bank: `node scripts/gen-bank.mjs`.

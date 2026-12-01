@@ -86,6 +86,9 @@ export interface Messages {
     falseLabel: string
     timeLeft: string
     options: string
+    selectHint: string
+    confirm: string
+    typeAnswer: string
   }
   reveal: {
     correct: string

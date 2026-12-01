@@ -12,11 +12,11 @@ Interfaccia curata (non traduzione automatica) in **11 lingue**:
 
 Italiano, English, Espanol, Francais, Deutsch, Portugues, Nederlands, Polski, Romana, Svenska, Catala.
 
-Selettore in home e in Impostazioni. I **200 temi** di domande sono localizzati nelle stesse 11 lingue.
+Selettore in home e in Impostazioni. I temi di domande sono localizzati nelle stesse 11 lingue.
 
 ## Domande e temi
 
-**200 set** (8 categorie x 5 valori = **40 domande** ciascuno), scegliibili dalla pagina temi all'avvio di una nuova partita. Aree: geografia, scienza, spazio, storia, sport, cucina, animali, tech, arte, letteratura, matematica, cinema, musica, invenzioni.
+**320 temi** distinti (8 categorie x 5 valori = **40 domande** ciascuno), con titoli e combinazioni di categorie uniche. Ogni card mostra tutte le categorie. Aree: geografia, scienza, spazio, storia, sport, cucina, animali, tech, arte, letteratura, matematica, cinema, musica, invenzioni.
 
 - Flusso: Home -> Scegli tema -> Setup squadre/timer/regole -> Tabellone.
 - Giusta = +puntata, sbagliata = -puntata (mostrato sui pulsanti e a fine domanda).

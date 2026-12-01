@@ -47,10 +47,11 @@ export const SetupScreen = () => {
   const [error, setError] = useState<string | null>(null)
   const [shuffling, setShuffling] = useState(false)
 
-  const themeLabel = useMemo(() => {
-    if (selectedSetId === 'random') return m.setup.randomBoard
-    return questionSets.find((s) => s.id === selectedSetId)?.name ?? selectedSetId
-  }, [selectedSetId, questionSets, m.setup.randomBoard])
+  const selectedSet = useMemo(
+    () => (selectedSetId === 'random' ? undefined : questionSets.find((s) => s.id === selectedSetId)),
+    [selectedSetId, questionSets],
+  )
+  const themeLabel = selectedSetId === 'random' ? m.setup.randomBoard : (selectedSet?.name ?? selectedSetId)
 
   const handleTeamCountChange = useCallback((n: number) => {
     const count = Math.max(1, Math.min(20, n))
@@ -162,6 +163,13 @@ export const SetupScreen = () => {
             {m.setup.changeTheme}
           </button>
         </div>
+        {selectedSet && (
+          <ul className="theme-cats setup-theme-cats" aria-label={m.setup.categories}>
+            {selectedSet.categories.map((cat) => (
+              <li key={cat} className="theme-cat">{cat}</li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="setup-section">

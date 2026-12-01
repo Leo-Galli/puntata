@@ -1,7 +1,7 @@
 /**
- * Builds a compact multilingual question bank (200 themes x 8 cats x 5 values).
+ * Multilingual question bank: uniquely named packs + distinctly titled themes.
  * Output: src/data/sets/bank.json
- * shortcut: translations are curated templates, expand with native review when shipping commercially
+ * shortcut: template trivia, expand with native fact-check later
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -10,853 +10,474 @@ const OUT = path.resolve('src/data/sets/bank.json')
 const LOCALES = ['it', 'en', 'es', 'fr', 'de', 'pt', 'nl', 'pl', 'ro', 'sv', 'ca']
 const DIFF = { 100: 'easy', 200: 'easy-medium', 300: 'medium', 400: 'hard', 500: 'very-hard' }
 const VALUES = [100, 200, 300, 400, 500]
+const THEME_COUNT = 320
 
 const L = (...xs) => {
   if (xs.length !== 11) throw new Error(`need 11 locales, got ${xs.length}: ${xs[0]}`)
   return xs
 }
 
-const mul = (text, options, answerIdx, explanation, source) => ({
-  type: 'multiple',
-  t: text,
-  o: options,
-  a: String.fromCharCode(97 + answerIdx),
-  e: explanation,
-  s: source,
-})
-
-const tf = (text, answerTrue, explanation, source) => ({
-  type: 'truefalse',
-  t: text,
-  a: answerTrue ? 'true' : 'false',
-  e: explanation,
-  s: source,
-})
-
-const open = (text, answer, explanation, source) => ({
-  type: 'open',
-  t: text,
-  a: answer,
-  e: explanation,
-  s: source,
-})
-
 const src = 'https://www.britannica.com'
-
-// --- Domain data (names often shared; prompts translated) ---
-const countries = [
-  { name: L('Italia', 'Italy', 'Italia', 'Italie', 'Italien', 'Italia', 'Italie', 'Wlochy', 'Italia', 'Italien', 'Italia'), capital: L('Roma', 'Rome', 'Roma', 'Rome', 'Rom', 'Roma', 'Rome', 'Rzym', 'Roma', 'Rom', 'Roma') },
-  { name: L('Francia', 'France', 'Francia', 'France', 'Frankreich', 'Franca', 'Frankrijk', 'Francja', 'Franta', 'Frankrike', 'Franca'), capital: L('Parigi', 'Paris', 'Paris', 'Paris', 'Paris', 'Paris', 'Parijs', 'Paryz', 'Paris', 'Paris', 'Paris') },
-  { name: L('Spagna', 'Spain', 'Espana', 'Espagne', 'Spanien', 'Espanha', 'Spanje', 'Hiszpania', 'Spania', 'Spanien', 'Espanya'), capital: L('Madrid', 'Madrid', 'Madrid', 'Madrid', 'Madrid', 'Madrid', 'Madrid', 'Madryt', 'Madrid', 'Madrid', 'Madrid') },
-  { name: L('Germania', 'Germany', 'Alemania', 'Allemagne', 'Deutschland', 'Alemanha', 'Duitsland', 'Niemcy', 'Germania', 'Tyskland', 'Alemanya'), capital: L('Berlino', 'Berlin', 'Berlin', 'Berlin', 'Berlin', 'Berlim', 'Berlijn', 'Berlin', 'Berlin', 'Berlin', 'Berlin') },
-  { name: L('Portogallo', 'Portugal', 'Portugal', 'Portugal', 'Portugal', 'Portugal', 'Portugal', 'Portugalia', 'Portugalia', 'Portugal', 'Portugal'), capital: L('Lisbona', 'Lisbon', 'Lisboa', 'Lisbonne', 'Lissabon', 'Lisboa', 'Lissabon', 'Lizbona', 'Lisabona', 'Lissabon', 'Lisboa') },
-  { name: L('Giappone', 'Japan', 'Japon', 'Japon', 'Japan', 'Japao', 'Japan', 'Japonia', 'Japonia', 'Japan', 'Japo'), capital: L('Tokyo', 'Tokyo', 'Tokio', 'Tokyo', 'Tokio', 'Toquio', 'Tokio', 'Tokio', 'Tokyo', 'Tokyo', 'Toquio') },
-  { name: L('Canada', 'Canada', 'Canada', 'Canada', 'Kanada', 'Canada', 'Canada', 'Kanada', 'Canada', 'Kanada', 'Canada'), capital: L('Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa') },
-  { name: L('Egitto', 'Egypt', 'Egipto', 'Egypte', 'Agypten', 'Egito', 'Egypte', 'Egipt', 'Egipt', 'Egypten', 'Egipte'), capital: L('Il Cairo', 'Cairo', 'El Cairo', 'Le Caire', 'Kairo', 'Cairo', 'Caïro', 'Kair', 'Cairo', 'Kairo', 'El Caire') },
-  { name: L('Brasile', 'Brazil', 'Brasil', 'Bresil', 'Brasilien', 'Brasil', 'Brazilië', 'Brazylia', 'Brazilia', 'Brasilien', 'Brasil'), capital: L('Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia') },
-  { name: L('Australia', 'Australia', 'Australia', 'Australie', 'Australien', 'Australia', 'Australië', 'Australia', 'Australia', 'Australien', 'Australia'), capital: L('Canberra', 'Canberra', 'Canberra', 'Canberra', 'Canberra', 'Camberra', 'Canberra', 'Canberra', 'Canberra', 'Canberra', 'Canberra') },
-]
-
-const planets = [
-  L('Mercurio', 'Mercury', 'Mercurio', 'Mercure', 'Merkur', 'Mercurio', 'Mercurius', 'Merkury', 'Mercur', 'Merkurius', 'Mercuri'),
-  L('Venere', 'Venus', 'Venus', 'Venus', 'Venus', 'Venus', 'Venus', 'Wenus', 'Venus', 'Venus', 'Venus'),
-  L('Terra', 'Earth', 'Tierra', 'Terre', 'Erde', 'Terra', 'Aarde', 'Ziemia', 'Pamant', 'Jorden', 'Terra'),
-  L('Marte', 'Mars', 'Marte', 'Mars', 'Mars', 'Marte', 'Mars', 'Mars', 'Marte', 'Mars', 'Mart'),
-  L('Giove', 'Jupiter', 'Jupiter', 'Jupiter', 'Jupiter', 'Jupiter', 'Jupiter', 'Jowisz', 'Jupiter', 'Jupiter', 'Jupiter'),
-  L('Saturno', 'Saturn', 'Saturno', 'Saturne', 'Saturn', 'Saturno', 'Saturnus', 'Saturn', 'Saturn', 'Saturnus', 'Saturn'),
-]
-
-const elements = [
-  { sym: 'O', name: L('Ossigeno', 'Oxygen', 'Oxigeno', 'Oxygene', 'Sauerstoff', 'Oxigenio', 'Zuurstof', 'Tlen', 'Oxigen', 'Syre', 'Oxigen') },
-  { sym: 'H', name: L('Idrogeno', 'Hydrogen', 'Hidrogeno', 'Hydrogene', 'Wasserstoff', 'Hidrogenio', 'Waterstof', 'Wodor', 'Hidrogen', 'Vate', 'Hidrogen') },
-  { sym: 'C', name: L('Carbonio', 'Carbon', 'Carbono', 'Carbone', 'Kohlenstoff', 'Carbono', 'Koolstof', 'Wegiel', 'Carbon', 'Kol', 'Carboni') },
-  { sym: 'Fe', name: L('Ferro', 'Iron', 'Hierro', 'Fer', 'Eisen', 'Ferro', 'IJzer', 'Zelazo', 'Fier', 'Jarn', 'Ferro') },
-  { sym: 'Au', name: L('Oro', 'Gold', 'Oro', 'Or', 'Gold', 'Ouro', 'Goud', 'Zloto', 'Aur', 'Guld', 'Or') },
-  { sym: 'N', name: L('Azoto', 'Nitrogen', 'Nitrogeno', 'Azote', 'Stickstoff', 'Nitrogenio', 'Stikstof', 'Azot', 'Azot', 'Kvave', 'Nitrogen') },
-]
-
-const inventors = [
-  { who: L('Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi', 'Guglielmo Marconi'), what: L('radio', 'radio', 'radio', 'radio', 'Radio', 'radio', 'radio', 'radio', 'radio', 'radio', 'radio') },
-  { who: L('Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell', 'Alexander Graham Bell'), what: L('telefono', 'telephone', 'telefono', 'telephone', 'Telefon', 'telefone', 'telefoon', 'telefon', 'telefon', 'telefon', 'telefon') },
-  { who: L('Thomas Edison', 'Thomas Edison', 'Thomas Edison', 'Thomas Edison', 'Thomas Edison', 'Thomas Edison', 'Thomas Edison', 'Thomas Edison', 'Thomas Edison', 'Thomas Edison', 'Thomas Edison'), what: L('lampadina pratica', 'practical light bulb', 'bombilla practica', 'ampoule pratique', 'praktische Gluhbirne', 'lampada pratica', 'praktische gloeilamp', 'praktyczna zarowka', 'bec practică', 'praktisk glodlampa', 'bombeta practica') },
-  { who: L('Wright', 'Wright brothers', 'hermanos Wright', 'freres Wright', 'Gebruder Wright', 'irmaos Wright', 'gebroeders Wright', 'bracia Wright', 'fratii Wright', 'broderna Wright', 'germans Wright'), what: L('aereo a motore', 'powered airplane', 'avion a motor', 'avion a moteur', 'Motorflugzeug', 'aviao a motor', 'gemotoriseerd vliegtuig', 'samolot silnikowy', 'avion cu motor', 'motordrivet flygplan', 'avio amb motor') },
-]
-
-const sports = [
-  { name: L('Calcio', 'Football (soccer)', 'Futbol', 'Football', 'Fussball', 'Futebol', 'Voetbal', 'Pilka nozna', 'Fotbal', 'Fotboll', 'Futbol'), ball: true },
-  { name: L('Basket', 'Basketball', 'Baloncesto', 'Basket-ball', 'Basketball', 'Basquetebol', 'Basketbal', 'Koszykowka', 'Baschet', 'Basket', 'Basquet'), ball: true },
-  { name: L('Tennis', 'Tennis', 'Tenis', 'Tennis', 'Tennis', 'Tenis', 'Tennis', 'Tenis', 'Tenis', 'Tennis', 'Tennis'), ball: true },
-  { name: L('Nuoto', 'Swimming', 'Natacion', 'Natation', 'Schwimmen', 'Natacao', 'Zwemmen', 'Plywanie', 'Inot', 'Simning', 'Natacio'), ball: false },
-]
-
-const films = [
-  { title: 'Titanic', year: '1997', director: 'James Cameron' },
-  { title: 'The Godfather', year: '1972', director: 'Francis Ford Coppola' },
-  { title: 'Inception', year: '2010', director: 'Christopher Nolan' },
-  { title: 'Spirited Away', year: '2001', director: 'Hayao Miyazaki' },
-  { title: 'Casablanca', year: '1942', director: 'Michael Curtiz' },
-]
-
-const music = [
-  { artist: 'The Beatles', work: 'Abbey Road' },
-  { artist: 'Mozart', work: 'Requiem' },
-  { artist: 'Beethoven', work: 'Nona Sinfonia' },
-  { artist: 'Queen', work: 'Bohemian Rhapsody' },
-  { artist: 'Miles Davis', work: 'Kind of Blue' },
-]
-
-const history = [
-  { year: '1492', event: L('Colombo raggiunge l\'America', 'Columbus reaches the Americas', 'Colon llega a America', 'Colomb atteint l\'Amerique', 'Kolumbus erreicht Amerika', 'Colombo chega a America', 'Columbus bereikt Amerika', 'Kolumb dociera do Ameryki', 'Colomb ajunge in America', 'Columbus nar Amerika', 'Colom arriba a America') },
-  { year: '1789', event: L('Rivoluzione francese', 'French Revolution', 'Revolucion francesa', 'Revolution francaise', 'Franzosische Revolution', 'Revolucao francesa', 'Franse Revolutie', 'Rewolucja francuska', 'Revolutia franceza', 'Franska revolutionen', 'Revolucio francesa') },
-  { year: '1969', event: L('Primo sbarco sulla Luna', 'First Moon landing', 'Primer alunizaje', 'Premier alunissage', 'Erste Mondlandung', 'Primeiro pouso na Lua', 'Eerste maanlanding', 'Pierwsze ladowanie na Ksiezycu', 'Prima aselenizare', 'Forsta manlandningen', 'Primer allunatge') },
-  { year: '1989', event: L('Caduta del Muro di Berlino', 'Fall of the Berlin Wall', 'Caida del Muro de Berlin', 'Chute du mur de Berlin', 'Fall der Berliner Mauer', 'Queda do Muro de Berlim', 'Val van de Berlijnse Muur', 'Upadek Muru Berlinskiego', 'Caderea Zidului Berlinului', 'Berlinmurens fall', 'Caiguda del Mur de Berlin') },
-]
-
-const animals = [
-  { name: L('Leone', 'Lion', 'Leon', 'Lion', 'Lowe', 'Leao', 'Leeuw', 'Lew', 'Leu', 'Lejon', 'Lleo'), class: L('mammifero', 'mammal', 'mamifero', 'mammifere', 'Saugtier', 'mamifero', 'zoogdier', 'ssak', 'mamifer', 'daggdjur', 'mamifer') },
-  { name: L('Aquila', 'Eagle', 'Aguila', 'Aigle', 'Adler', 'Aguia', 'Adelaar', 'Orzel', 'Vultur', 'Orn', 'Aguila'), class: L('uccello', 'bird', 'ave', 'oiseau', 'Vogel', 'ave', 'vogel', 'ptak', 'pasare', 'fagel', 'ocell') },
-  { name: L('Squalo', 'Shark', 'Tiburon', 'Requin', 'Hai', 'Tubarao', 'Haai', 'Rekin', 'Rechin', 'Haj', 'Tauro'), class: L('pesce', 'fish', 'pez', 'poisson', 'Fisch', 'peixe', 'vis', 'ryba', 'peste', 'fisk', 'peix') },
-  { name: L('Rana', 'Frog', 'Rana', 'Grenouille', 'Frosch', 'Ra', 'Kikker', 'Zaba', 'Broasca', 'Groda', 'Granota'), class: L('anfibio', 'amphibian', 'anfibio', 'amphibien', 'Amphibie', 'anfibio', 'amfibie', 'plaz', 'amfibian', 'groddjur', 'amfibi') },
-]
-
-const food = [
-  { dish: L('Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza'), origin: L('Italia', 'Italy', 'Italia', 'Italie', 'Italien', 'Italia', 'Italie', 'Wlochy', 'Italia', 'Italien', 'Italia') },
-  { dish: L('Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi'), origin: L('Giappone', 'Japan', 'Japon', 'Japon', 'Japan', 'Japao', 'Japan', 'Japonia', 'Japonia', 'Japan', 'Japo') },
-  { dish: L('Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella'), origin: L('Spagna', 'Spain', 'Espana', 'Espagne', 'Spanien', 'Espanha', 'Spanje', 'Hiszpania', 'Spania', 'Spanien', 'Espanya') },
-  { dish: L('Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant'), origin: L('Francia', 'France', 'Francia', 'France', 'Frankreich', 'Franca', 'Frankrijk', 'Francja', 'Franta', 'Frankrike', 'Franca') },
-]
-
-const tech = [
-  { term: 'HTML', mean: L('linguaggio di markup per pagine web', 'markup language for web pages', 'lenguaje de marcado para web', 'langage de balisage web', 'Auszeichnungssprache fur Webseiten', 'linguagem de marcacao web', 'opmaaktaal voor webpagina\'s', 'jezyk znacznikow stron www', 'limbaj de marcare web', 'markupsprak for webbsidor', 'llenguatge de marques web') },
-  { term: 'CPU', mean: L('unita centrale di elaborazione', 'central processing unit', 'unidad central de procesamiento', 'unite centrale de traitement', 'zentrale Verarbeitungseinheit', 'unidade central de processamento', 'centrale verwerkingseenheid', 'jednostka centralna', 'unitate centrala de procesare', 'centralprocessor', 'unitat central de processament') },
-  { term: 'HTTP', mean: L('protocollo del web', 'web protocol', 'protocolo web', 'protocole du web', 'Webprotokoll', 'protocolo da web', 'webprotocol', 'protokol sieciowy', 'protocol web', 'webbprotokoll', 'protocol web') },
-  { term: 'SSD', mean: L('disco a stato solido', 'solid-state drive', 'disco de estado solido', 'disque SSD', 'Festkorperlaufwerk', 'disco de estado solido', 'solid-state drive', 'dysk SSD', 'disc SSD', 'SSD-enhet', 'disc d\'estat solid') },
-]
-
-const art = [
-  { work: 'Mona Lisa', artist: 'Leonardo da Vinci' },
-  { work: 'Guernica', artist: 'Picasso' },
-  { work: 'The Starry Night', artist: 'Van Gogh' },
-  { work: 'The Persistence of Memory', artist: 'Dali' },
-  { work: 'The Scream', artist: 'Munch' },
-]
-
-const literature = [
-  { work: L('Divina Commedia', 'Divine Comedy', 'Divina Comedia', 'Divine Comedie', 'Gottliche Komodie', 'Divina Comedia', 'Goddelijke Komedie', 'Boska Komedia', 'Divina Comedie', 'Den gudomliga komedin', 'Divina Comedia'), author: 'Dante' },
-  { work: L('Don Chisciotte', 'Don Quixote', 'Don Quijote', 'Don Quichotte', 'Don Quijote', 'Dom Quixote', 'Don Quichot', 'Don Kichot', 'Don Quijote', 'Don Quijote', 'Don Quixot'), author: 'Cervantes' },
-  { work: L('Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet'), author: 'Shakespeare' },
-  { work: L('I Miserabili', 'Les Miserables', 'Los Miserables', 'Les Miserables', 'Die Elenden', 'Os Miseraveis', 'Les Miserables', 'Nędznicy', 'Mizerabilii', 'Samhallets olycksbarn', 'Els Miserables'), author: 'Victor Hugo' },
-]
-
-const math = [
-  { q: L('Quanto fa 7 x 8?', 'What is 7 x 8?', 'Cuanto es 7 x 8?', 'Combien font 7 x 8?', 'Was ist 7 x 8?', 'Quanto e 7 x 8?', 'Wat is 7 x 8?', 'Ile to 7 x 8?', 'Cat face 7 x 8?', 'Vad ar 7 x 8?', 'Quant fan 7 x 8?'), a: '56', wrong: ['54', '63', '48'] },
-  { q: L('Quanti gradi ha un angolo retto?', 'How many degrees in a right angle?', 'Cuantos grados tiene un angulo recto?', 'Combien de degres dans un angle droit?', 'Wie viele Grad hat ein rechter Winkel?', 'Quantos graus tem um angulo reto?', 'Hoeveel graden heeft een rechte hoek?', 'Ile stopni ma kat prosty?', 'Cate grade are un unghi drept?', 'Hur manga grader har en rat vinkel?', 'Quants graus te un angle recte?'), a: '90', wrong: ['45', '180', '60'] },
-  { q: L('Qual e la radice quadrata di 81?', 'What is the square root of 81?', 'Cual es la raiz cuadrada de 81?', 'Quelle est la racine carree de 81?', 'Was ist die Quadratwurzel von 81?', 'Qual e a raiz quadrada de 81?', 'Wat is de vierkantswortel van 81?', 'Jaki jest pierwiastek kwadratowy z 81?', 'Care este radacina patrata a lui 81?', 'Vad ar kvadratroten ur 81?', 'Quina es l\'arrel quadrada de 81?'), a: '9', wrong: ['8', '7', '18'] },
-  { q: L('Pi greco vale circa?', 'Pi is approximately?', 'Pi vale aproximadamente?', 'Pi vaut environ?', 'Pi ist ungefaehr?', 'Pi vale aproximadamente?', 'Pi is ongeveer?', 'Pi wynosi okolo?', 'Pi este aproximativ?', 'Pi ar ungefar?', 'Pi val aproximadament?'), a: '3.14', wrong: ['2.72', '1.62', '4.20'] },
-]
-
-const pickWrong = (correct, pool, n = 3) => {
-  const others = pool.filter((x) => x !== correct)
-  const out = []
-  for (let i = 0; i < others.length && out.length < n; i++) out.push(others[i])
-  while (out.length < n) out.push(`${correct}?`)
-  return out
-}
 
 const rotateOpts = (correct, wrongs, seed) => {
   const opts = [correct, ...wrongs]
-  const order = [0, 1, 2, 3].map((i) => (i + seed) % 4)
-  // ensure length 4
-  while (opts.length < 4) opts.push(opts[0] + '*')
+  while (opts.length < 4) opts.push(`${correct}?`)
+  const order = [0, 1, 2, 3].map((i) => (i + (seed % 4)) % 4)
   const arranged = order.map((i) => opts[i])
-  const answerIdx = arranged.indexOf(correct)
-  return { arranged, answerIdx: answerIdx < 0 ? 0 : answerIdx }
+  return { arranged, answerIdx: Math.max(0, arranged.indexOf(correct)) }
 }
+
+const mul = (text, options, answerIdx, explanation) => ({
+  type: 'multiple', t: text, o: options, a: String.fromCharCode(97 + answerIdx), e: explanation, s: src,
+})
+const tf = (text, answerTrue, explanation) => ({
+  type: 'truefalse', t: text, a: answerTrue ? 'true' : 'false', e: explanation, s: src,
+})
+const open = (text, answer, explanation) => ({
+  type: 'open', t: text, a: answer, e: explanation, s: src,
+})
 
 const packs = {}
 
-const addPack = (id, name, factsByValue) => {
-  packs[id] = { name, facts: VALUES.map((v) => ({ v, ...factsByValue[v] })) }
+const addPack = (id, name, byValue) => {
+  packs[id] = { name, facts: VALUES.map((v) => ({ v, ...byValue[v] })) }
 }
 
-// Geography pack family
-countries.forEach((c, i) => {
-  const capitals = countries.map((x) => x.capital)
-  const names = countries.map((x) => x.name)
-  const wrongCaps = pickWrong(c.capital, capitals).map((w) => (Array.isArray(w) ? w : w))
-  // build option arrays per locale
-  const optCaps = LOCALES.map((_, li) => {
-    const correct = c.capital[li]
-    const wrongs = countries.filter((x) => x !== c).slice(0, 3).map((x) => x.capital[li])
-    const { arranged, answerIdx } = rotateOpts(correct, wrongs, i)
-    return { arranged, answerIdx }
-  })
-  // We need options as L10n[] of 4 - rebuild
-  const options = [0, 1, 2, 3].map((oi) =>
+const opt4 = (correctL, wrongLs, seed) =>
+  [0, 1, 2, 3].map((oi) =>
     L(...LOCALES.map((_, li) => {
-      const correct = c.capital[li]
-      const wrongs = countries.filter((x) => x !== c).slice(0, 3).map((x) => x.capital[li])
-      return rotateOpts(correct, wrongs, i).arranged[oi]
+      const correct = typeof correctL === 'string' ? correctL : correctL[li]
+      const wrongs = wrongLs.map((w) => (typeof w === 'string' ? w : w[li]))
+      return rotateOpts(correct, wrongs, seed).arranged[oi]
     })),
   )
-  const answerIdx = rotateOpts(c.capital[0], countries.filter((x) => x !== c).slice(0, 3).map((x) => x.capital[0]), i).answerIdx
 
-  addPack(`geo-${i}`, L(
-    `Geografia ${i + 1}`, `Geography ${i + 1}`, `Geografia ${i + 1}`, `Geographie ${i + 1}`, `Geografie ${i + 1}`,
-    `Geografia ${i + 1}`, `Geografie ${i + 1}`, `Geografia ${i + 1}`, `Geografie ${i + 1}`, `Geografi ${i + 1}`, `Geografia ${i + 1}`,
-  ), {
+const ansIdx = (correctL, wrongLs, seed) => {
+  const correct = typeof correctL === 'string' ? correctL : correctL[0]
+  const wrongs = wrongLs.map((w) => (typeof w === 'string' ? w : w[0]))
+  return rotateOpts(correct, wrongs, seed).answerIdx
+}
+
+const prompt = (parts) => L(...LOCALES.map((_, li) => parts[li]))
+
+// --- Unique named packs from real subjects ---
+const countries = [
+  { id: 'geo-italia', name: L('Italia', 'Italy', 'Italia', 'Italie', 'Italien', 'Italia', 'Italie', 'Wlochy', 'Italia', 'Italien', 'Italia'), capital: L('Roma', 'Rome', 'Roma', 'Rome', 'Rom', 'Roma', 'Rome', 'Rzym', 'Roma', 'Rom', 'Roma') },
+  { id: 'geo-francia', name: L('Francia', 'France', 'Francia', 'France', 'Frankreich', 'Franca', 'Frankrijk', 'Francja', 'Franta', 'Frankrike', 'Franca'), capital: L('Parigi', 'Paris', 'Paris', 'Paris', 'Paris', 'Paris', 'Parijs', 'Paryz', 'Paris', 'Paris', 'Paris') },
+  { id: 'geo-spagna', name: L('Spagna', 'Spain', 'Espana', 'Espagne', 'Spanien', 'Espanha', 'Spanje', 'Hiszpania', 'Spania', 'Spanien', 'Espanya'), capital: L('Madrid', 'Madrid', 'Madrid', 'Madrid', 'Madrid', 'Madrid', 'Madrid', 'Madryt', 'Madrid', 'Madrid', 'Madrid') },
+  { id: 'geo-germania', name: L('Germania', 'Germany', 'Alemania', 'Allemagne', 'Deutschland', 'Alemanha', 'Duitsland', 'Niemcy', 'Germania', 'Tyskland', 'Alemanya'), capital: L('Berlino', 'Berlin', 'Berlin', 'Berlin', 'Berlin', 'Berlim', 'Berlijn', 'Berlin', 'Berlin', 'Berlin', 'Berlin') },
+  { id: 'geo-portogallo', name: L('Portogallo', 'Portugal', 'Portugal', 'Portugal', 'Portugal', 'Portugal', 'Portugal', 'Portugalia', 'Portugalia', 'Portugal', 'Portugal'), capital: L('Lisbona', 'Lisbon', 'Lisboa', 'Lisbonne', 'Lissabon', 'Lisboa', 'Lissabon', 'Lizbona', 'Lisabona', 'Lissabon', 'Lisboa') },
+  { id: 'geo-giappone', name: L('Giappone', 'Japan', 'Japon', 'Japon', 'Japan', 'Japao', 'Japan', 'Japonia', 'Japonia', 'Japan', 'Japo'), capital: L('Tokyo', 'Tokyo', 'Tokio', 'Tokyo', 'Tokio', 'Toquio', 'Tokio', 'Tokio', 'Tokyo', 'Tokyo', 'Toquio') },
+  { id: 'geo-canada', name: L('Canada', 'Canada', 'Canada', 'Canada', 'Kanada', 'Canada', 'Canada', 'Kanada', 'Canada', 'Kanada', 'Canada'), capital: L('Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa', 'Ottawa') },
+  { id: 'geo-egitto', name: L('Egitto', 'Egypt', 'Egipto', 'Egypte', 'Agypten', 'Egito', 'Egypte', 'Egipt', 'Egipt', 'Egypten', 'Egipte'), capital: L('Il Cairo', 'Cairo', 'El Cairo', 'Le Caire', 'Kairo', 'Cairo', 'Cairo', 'Kair', 'Cairo', 'Kairo', 'El Caire') },
+  { id: 'geo-brasile', name: L('Brasile', 'Brazil', 'Brasil', 'Bresil', 'Brasilien', 'Brasil', 'Brazilië', 'Brazylia', 'Brazilia', 'Brasilien', 'Brasil'), capital: L('Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia', 'Brasilia') },
+  { id: 'geo-australia', name: L('Australia', 'Australia', 'Australia', 'Australie', 'Australien', 'Australia', 'Australië', 'Australia', 'Australia', 'Australien', 'Australia'), capital: L('Canberra', 'Canberra', 'Canberra', 'Canberra', 'Canberra', 'Camberra', 'Canberra', 'Canberra', 'Canberra', 'Canberra', 'Canberra') },
+  { id: 'geo-grecia', name: L('Grecia', 'Greece', 'Grecia', 'Grece', 'Griechenland', 'Grecia', 'Griekenland', 'Grecja', 'Grecia', 'Grekland', 'Grecia'), capital: L('Atene', 'Athens', 'Atenas', 'Athenes', 'Athen', 'Atenas', 'Athene', 'Ateny', 'Atena', 'Aten', 'Atenes') },
+  { id: 'geo-svezia', name: L('Svezia', 'Sweden', 'Suecia', 'Suede', 'Schweden', 'Suecia', 'Zweden', 'Szwecja', 'Suedia', 'Sverige', 'Suecia'), capital: L('Stoccolma', 'Stockholm', 'Estocolmo', 'Stockholm', 'Stockholm', 'Estocolmo', 'Stockholm', 'Sztokholm', 'Stockholm', 'Stockholm', 'Estocolm') },
+]
+
+countries.forEach((c, i) => {
+  const others = countries.filter((x) => x !== c).slice(0, 3)
+  addPack(c.id, c.name, {
     100: mul(
-      L(...LOCALES.map((_, li) => `Qual e la capitale di ${c.name[li]}?`.replace('Qual e', ['Qual e', 'What is', 'Cual es', 'Quelle est', 'Was ist', 'Qual e', 'Wat is', 'Jaka jest', 'Care este', 'Vad ar', 'Quina es'][li]).replace('la capitale di', ['la capitale di', 'the capital of', 'la capital de', 'la capitale de', 'die Hauptstadt von', 'a capital de', 'de hoofdstad van', 'stolica', 'capitala', 'huvudstaden i', 'la capital de'][li]))),
-      options,
-      answerIdx,
-      L(...LOCALES.map((_, li) => `${c.capital[li]} e la capitale di ${c.name[li]}.`)),
-      src,
-    ),
-    200: tf(
-      L(...LOCALES.map((_, li) => `${c.capital[li]} e la capitale di ${c.name[li]}.`)),
-      true,
-      L(...LOCALES.map((_, li) => `Corretto: ${c.capital[li]}.`)),
-      src,
-    ),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Di quale paese e capitale', 'Which country has capital', 'De que pais es capital', 'De quel pays est la capitale', 'Wovon ist die Hauptstadt', 'De que pais e capital', 'Van welk land is de hoofdstad', 'Ktorego kraju stolica jest', 'A carui tara este capitala', 'Vilket land har huvudstaden', 'De quin pais es capital'][li] + ` ${c.capital[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => {
-        const correct = c.name[li]
-        const wrongs = countries.filter((x) => x !== c).slice(0, 3).map((x) => x.name[li])
-        return rotateOpts(correct, wrongs, i + 1).arranged[oi]
-      }))),
-      rotateOpts(c.name[0], countries.filter((x) => x !== c).slice(0, 3).map((x) => x.name[0]), i + 1).answerIdx,
-      L(...LOCALES.map((_, li) => `${c.capital[li]} / ${c.name[li]}`)),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Scrivi la capitale di', 'Write the capital of', 'Escribe la capital de', 'Ecris la capitale de', 'Schreibe die Hauptstadt von', 'Escreva a capital de', 'Schrijf de hoofdstad van', 'Napisz stolice', 'Scrie capitala pentru', 'Skriv huvudstaden i', 'Escriu la capital de'][li] + ` ${c.name[li]}`)),
+      prompt(LOCALES.map((_, li) => `${['Capitale di', 'Capital of', 'Capital de', 'Capitale de', 'Hauptstadt von', 'Capital de', 'Hoofdstad van', 'Stolica', 'Capitala', 'Huvudstad i', 'Capital de'][li]} ${c.name[li]}?`)),
+      opt4(c.capital, others.map((o) => o.capital), i),
+      ansIdx(c.capital, others.map((o) => o.capital), i),
       c.capital,
-      L(...LOCALES.map((_, li) => c.capital[li])),
-      src,
+    ),
+    200: tf(prompt(LOCALES.map((_, li) => `${c.capital[li]} / ${c.name[li]}`)), true, c.capital),
+    300: mul(
+      prompt(LOCALES.map((_, li) => `${['Paese di', 'Country of', 'Pais de', 'Pays de', 'Land von', 'Pais de', 'Land van', 'Kraj', 'Tara lui', 'Land for', 'Pais de'][li]} ${c.capital[li]}?`)),
+      opt4(c.name, others.map((o) => o.name), i + 1),
+      ansIdx(c.name, others.map((o) => o.name), i + 1),
+      c.name,
+    ),
+    400: open(
+      prompt(LOCALES.map((_, li) => `${['Scrivi la capitale di', 'Write the capital of', 'Escribe la capital de', 'Ecris la capitale de', 'Schreibe die Hauptstadt von', 'Escreva a capital de', 'Schrijf de hoofdstad van', 'Napisz stolice', 'Scrie capitala', 'Skriv huvudstaden i', 'Escriu la capital de'][li]} ${c.name[li]}`)),
+      c.capital,
+      c.capital,
     ),
     500: mul(
-      L(...LOCALES.map((_, li) => ['Quanti stati membri ha circa l\'UE (ordine)?', 'About how many EU member states?', 'Aprox. cuantos estados UE?', 'Environ combien d\'Etats UE?', 'Etwa wie viele EU-Staaten?', 'Aprox. quantos estados UE?', 'Ongeveer hoeveel EU-landen?', 'Ile panstw UE okolo?', 'Aprox. cate state UE?', 'Ungefar hur manga EU-lander?', 'Aprox. quants estats UE?'][li])),
+      prompt(LOCALES.map((_, li) => `${['Continente tipico di', 'Typical continent of', 'Continente tipico de', 'Continent typique de', 'Typischer Kontinent von', 'Continente tipico de', 'Typisch continent van', 'Kontynent', 'Continentul', 'Kontinent for', 'Continent tipic de'][li]} ${c.name[li]}?`)),
       [
-        L('27', '27', '27', '27', '27', '27', '27', '27', '27', '27', '27'),
-        L('12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12'),
-        L('50', '50', '50', '50', '50', '50', '50', '50', '50', '50', '50'),
-        L('5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5'),
+        L('Europa/Asia/altro', 'Europe/Asia/other', 'Europa/Asia/otro', 'Europe/Asie/autre', 'Europa/Asien/andere', 'Europa/Asia/outro', 'Europa/Azie/anders', 'Europa/Azja/inne', 'Europa/Asia/altul', 'Europa/Asien/annat', 'Europa/Asia/altre'),
+        L('Solo Antartide', 'Only Antarctica', 'Solo Antartida', 'Antarctique seul', 'Nur Antarktis', 'So Antartida', 'Alleen Antarctica', 'Tylko Antarktyda', 'Doar Antarctica', 'Bara Antarktis', 'Nomes Antartida'),
+        L('Solo oceano', 'Ocean only', 'Solo oceano', 'Ocean seul', 'Nur Ozean', 'So oceano', 'Alleen oceaan', 'Tylko ocean', 'Doar ocean', 'Bara ocean', 'Nomes ocea'),
+        L('Nessuno', 'None', 'Ninguno', 'Aucun', 'Keiner', 'Nenhum', 'Geen', 'Zaden', 'Niciunul', 'Ingen', 'Cap'),
       ],
       0,
-      L(...LOCALES.map(() => '27')),
-      src,
+      prompt(LOCALES.map(() => 'geo')),
     ),
   })
 })
 
-// Science / elements
+const elements = [
+  { id: 'el-o', name: L('Ossigeno', 'Oxygen', 'Oxigeno', 'Oxygene', 'Sauerstoff', 'Oxigenio', 'Zuurstof', 'Tlen', 'Oxigen', 'Syre', 'Oxigen'), sym: 'O' },
+  { id: 'el-h', name: L('Idrogeno', 'Hydrogen', 'Hidrogeno', 'Hydrogene', 'Wasserstoff', 'Hidrogenio', 'Waterstof', 'Wodor', 'Hidrogen', 'Vate', 'Hidrogen'), sym: 'H' },
+  { id: 'el-c', name: L('Carbonio', 'Carbon', 'Carbono', 'Carbone', 'Kohlenstoff', 'Carbono', 'Koolstof', 'Wegiel', 'Carbon', 'Kol', 'Carboni'), sym: 'C' },
+  { id: 'el-fe', name: L('Ferro', 'Iron', 'Hierro', 'Fer', 'Eisen', 'Ferro', 'IJzer', 'Zelazo', 'Fier', 'Jarn', 'Ferro'), sym: 'Fe' },
+  { id: 'el-au', name: L('Oro', 'Gold', 'Oro', 'Or', 'Gold', 'Ouro', 'Goud', 'Zloto', 'Aur', 'Guld', 'Or'), sym: 'Au' },
+  { id: 'el-n', name: L('Azoto', 'Nitrogen', 'Nitrogeno', 'Azote', 'Stickstoff', 'Nitrogenio', 'Stikstof', 'Azot', 'Azot', 'Kvave', 'Nitrogen'), sym: 'N' },
+  { id: 'el-he', name: L('Elio', 'Helium', 'Helio', 'Helium', 'Helium', 'Helio', 'Helium', 'Hel', 'Heliu', 'Helium', 'Heli'), sym: 'He' },
+  { id: 'el-na', name: L('Sodio', 'Sodium', 'Sodio', 'Sodium', 'Natrium', 'Sodio', 'Natrium', 'Sod', 'Sodiu', 'Natrium', 'Sodi'), sym: 'Na' },
+]
+
 elements.forEach((el, i) => {
-  const options = [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => {
-    const correct = el.sym
-    const wrongs = elements.filter((x) => x !== el).slice(0, 3).map((x) => x.sym)
-    return rotateOpts(correct, wrongs, i).arranged[oi]
-  })))
-  addPack(`sci-${i}`, L(
-    `Scienza ${i + 1}`, `Science ${i + 1}`, `Ciencia ${i + 1}`, `Science ${i + 1}`, `Wissenschaft ${i + 1}`,
-    `Ciencia ${i + 1}`, `Wetenschap ${i + 1}`, `Nauka ${i + 1}`, `Stiinta ${i + 1}`, `Vetenskap ${i + 1}`, `Ciencia ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Simbolo di', 'Symbol of', 'Simbolo de', 'Symbole de', 'Symbol von', 'Simbolo de', 'Symbool van', 'Symbol', 'Simbolul pentru', 'Symbol for', 'Simbol de'][li] + ` ${el.name[li]}?`)),
-      options,
-      rotateOpts(el.sym, elements.filter((x) => x !== el).slice(0, 3).map((x) => x.sym), i).answerIdx,
-      L(...LOCALES.map((_, li) => `${el.name[li]} = ${el.sym}`)),
-      src,
-    ),
-    200: tf(
-      L(...LOCALES.map((_, li) => `Il simbolo di ${el.name[li]} e ${el.sym}.`.replace('Il simbolo di', ['Il simbolo di', 'The symbol of', 'El simbolo de', 'Le symbole de', 'Das Symbol von', 'O simbolo de', 'Het symbool van', 'Symbol', 'Simbolul pentru', 'Symbolen for', 'El simbol de'][li]))),
-      true,
-      L(...LOCALES.map((_, li) => `${el.sym}`)),
-      src,
-    ),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Cosa indica', 'What does', 'Que indica', 'Que designe', 'Was bedeutet', 'O que indica', 'Wat betekent', 'Co oznacza', 'Ce indica', 'Vad betyder', 'Que indica'][li] + ` ${el.sym}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => {
-        const correct = el.name[li]
-        const wrongs = elements.filter((x) => x !== el).slice(0, 3).map((x) => x.name[li])
-        return rotateOpts(correct, wrongs, i + 2).arranged[oi]
-      }))),
-      rotateOpts(el.name[0], elements.filter((x) => x !== el).slice(0, 3).map((x) => x.name[0]), i + 2).answerIdx,
-      L(...LOCALES.map((_, li) => el.name[li])),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Scrivi il simbolo di', 'Write the symbol of', 'Escribe el simbolo de', 'Ecris le symbole de', 'Schreibe das Symbol von', 'Escreva o simbolo de', 'Schrijf het symbool van', 'Napisz symbol', 'Scrie simbolul pentru', 'Skriv symbolen for', 'Escriu el simbol de'][li] + ` ${el.name[li]}`)),
-      L(...LOCALES.map(() => el.sym)),
-      L(...LOCALES.map(() => el.sym)),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Quanti elementi ha circa la tavola periodica moderna?', 'About how many elements in the modern periodic table?', 'Aprox. cuantos elementos en la tabla periodica?', 'Environ combien d\'elements dans le tableau periodique?', 'Etwa wie viele Elemente im Periodensystem?', 'Aprox. quantos elementos na tabela periodica?', 'Ongeveer hoeveel elementen in het periodiek systeem?', 'Ile pierwiastkow w ukladzie okresowym?', 'Aprox. cate elemente in tabelul periodic?', 'Ungefar hur manga grundamnen i periodiska systemet?', 'Aprox. quants elements a la taula periodica?'][li])),
-      [
-        L('118', '118', '118', '118', '118', '118', '118', '118', '118', '118', '118'),
-        L('92', '92', '92', '92', '92', '92', '92', '92', '92', '92', '92'),
-        L('50', '50', '50', '50', '50', '50', '50', '50', '50', '50', '50'),
-        L('200', '200', '200', '200', '200', '200', '200', '200', '200', '200', '200'),
-      ],
-      0,
-      L(...LOCALES.map(() => '118')),
-      src,
-    ),
+  const others = elements.filter((x) => x !== el).slice(0, 3)
+  addPack(el.id, el.name, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Simbolo di', 'Symbol of', 'Simbolo de', 'Symbole de', 'Symbol von', 'Simbolo de', 'Symbool van', 'Symbol', 'Simbol', 'Symbol for', 'Simbol de'][li]} ${el.name[li]}?`)), opt4(el.sym, others.map((o) => o.sym), i), ansIdx(el.sym, others.map((o) => o.sym), i), L(...LOCALES.map(() => el.sym))),
+    200: tf(prompt(LOCALES.map((_, li) => `${el.name[li]} = ${el.sym}`)), true, L(...LOCALES.map(() => el.sym))),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Elemento con simbolo', 'Element with symbol', 'Elemento con simbolo', 'Element au symbole', 'Element mit Symbol', 'Elemento com simbolo', 'Element met symbool', 'Pierwiastek o symbolu', 'Element cu simbolul', 'Grundamne med symbol', 'Element amb simbol'][li]} ${el.sym}?`)), opt4(el.name, others.map((o) => o.name), i + 2), ansIdx(el.name, others.map((o) => o.name), i + 2), el.name),
+    400: open(prompt(LOCALES.map((_, li) => `${['Simbolo di', 'Symbol of', 'Simbolo de', 'Symbole de', 'Symbol von', 'Simbolo de', 'Symbool van', 'Symbol', 'Simbol', 'Symbol for', 'Simbol de'][li]} ${el.name[li]}`)), L(...LOCALES.map(() => el.sym)), L(...LOCALES.map(() => el.sym))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Tavola periodica: circa quanti elementi?', 'Periodic table: about how many elements?', 'Tabla periodica: aprox. cuantos elementos?', 'Tableau periodique: environ combien d\'elements?', 'Periodensystem: etwa wie viele Elemente?', 'Tabela periodica: aprox. quantos elementos?', 'Periodiek systeem: ongeveer hoeveel elementen?', 'Uklad okresowy: ile pierwiastkow?', 'Tabel periodic: aprox. cate elemente?', 'Periodiska systemet: ungefar hur manga?', 'Taula periodica: aprox. quants?'][li])), [L('118','118','118','118','118','118','118','118','118','118','118'), L('92','92','92','92','92','92','92','92','92','92','92'), L('50','50','50','50','50','50','50','50','50','50','50'), L('200','200','200','200','200','200','200','200','200','200','200')], 0, L(...LOCALES.map(() => '118'))),
   })
 })
 
-// Planets
+const planets = [
+  { id: 'pl-mercury', name: L('Mercurio', 'Mercury', 'Mercurio', 'Mercure', 'Merkur', 'Mercurio', 'Mercurius', 'Merkury', 'Mercur', 'Merkurius', 'Mercuri') },
+  { id: 'pl-venus', name: L('Venere', 'Venus', 'Venus', 'Venus', 'Venus', 'Venus', 'Venus', 'Wenus', 'Venus', 'Venus', 'Venus') },
+  { id: 'pl-earth', name: L('Terra', 'Earth', 'Tierra', 'Terre', 'Erde', 'Terra', 'Aarde', 'Ziemia', 'Pamant', 'Jorden', 'Terra') },
+  { id: 'pl-mars', name: L('Marte', 'Mars', 'Marte', 'Mars', 'Mars', 'Marte', 'Mars', 'Mars', 'Marte', 'Mars', 'Mart') },
+  { id: 'pl-jupiter', name: L('Giove', 'Jupiter', 'Jupiter', 'Jupiter', 'Jupiter', 'Jupiter', 'Jupiter', 'Jowisz', 'Jupiter', 'Jupiter', 'Jupiter') },
+  { id: 'pl-saturn', name: L('Saturno', 'Saturn', 'Saturno', 'Saturne', 'Saturn', 'Saturno', 'Saturnus', 'Saturn', 'Saturn', 'Saturnus', 'Saturn') },
+  { id: 'pl-uranus', name: L('Urano', 'Uranus', 'Urano', 'Uranus', 'Uranus', 'Urano', 'Uranus', 'Uran', 'Uranus', 'Uranus', 'Ura') },
+  { id: 'pl-neptune', name: L('Nettuno', 'Neptune', 'Neptuno', 'Neptune', 'Neptun', 'Netuno', 'Neptunus', 'Neptun', 'Neptun', 'Neptunus', 'Neptu') },
+]
+
 planets.forEach((p, i) => {
-  addPack(`space-${i}`, L(
-    `Spazio ${i + 1}`, `Space ${i + 1}`, `Espacio ${i + 1}`, `Espace ${i + 1}`, `Weltraum ${i + 1}`,
-    `Espaco ${i + 1}`, `Ruimte ${i + 1}`, `Kosmos ${i + 1}`, `Spatiu ${i + 1}`, `Rymd ${i + 1}`, `Espai ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Quale pianeta e', 'Which planet is', 'Que planeta es', 'Quelle planete est', 'Welcher Planet ist', 'Que planeta e', 'Welke planeet is', 'Ktora planeta to', 'Care planeta este', 'Vilken planet ar', 'Quin planeta es'][li] + ` ${p[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => {
-        const correct = p[li]
-        const wrongs = planets.filter((x) => x !== p).slice(0, 3).map((x) => x[li])
-        return rotateOpts(correct, wrongs, i).arranged[oi]
-      }))),
-      rotateOpts(p[0], planets.filter((x) => x !== p).slice(0, 3).map((x) => x[0]), i).answerIdx,
-      L(...LOCALES.map((_, li) => p[li])),
-      src,
-    ),
-    200: tf(
-      L(...LOCALES.map((_, li) => `${p[li]} e un pianeta del Sistema Solare.`)),
-      true,
-      L(...LOCALES.map((_, li) => p[li])),
-      src,
-    ),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Il pianeta rosso e?', 'The red planet is?', 'El planeta rojo es?', 'La planete rouge est?', 'Der rote Planet ist?', 'O planeta vermelho e?', 'De rode planeet is?', 'Czerwona planeta to?', 'Planeta rosie este?', 'Denroda planeten ar?', 'El planeta vermell es?'][li])),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(planets[3][li], [planets[0][li], planets[4][li], planets[5][li]], 3).arranged[oi]))),
-      rotateOpts(planets[3][0], [planets[0][0], planets[4][0], planets[5][0]], 3).answerIdx,
-      L(...LOCALES.map((_, li) => planets[3][li])),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Quanti pianeti nel Sistema Solare?', 'How many planets in the Solar System?', 'Cuantos planetas en el Sistema Solar?', 'Combien de planetes dans le Systeme solaire?', 'Wie viele Planeten im Sonnensystem?', 'Quantos planetas no Sistema Solar?', 'Hoeveel planeten in het zonnestelsel?', 'Ile planet w Ukladzie Slonecznym?', 'Cate planete in Sistemul Solar?', 'Hur manga planeter i solsystemet?', 'Quants planetes al Sistema Solar?'][li])),
-      L(...LOCALES.map(() => '8')),
-      L(...LOCALES.map(() => '8')),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Il pianeta piu grande e?', 'The largest planet is?', 'El planeta mas grande es?', 'La plus grande planete est?', 'Der grosste Planet ist?', 'O maior planeta e?', 'De grootste planeet is?', 'Najwieksza planeta to?', 'Cea mai mare planeta este?', 'Den storsta planeten ar?', 'El planeta mes gran es?'][li])),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(planets[4][li], [planets[3][li], planets[5][li], planets[2][li]], 1).arranged[oi]))),
-      rotateOpts(planets[4][0], [planets[3][0], planets[5][0], planets[2][0]], 1).answerIdx,
-      L(...LOCALES.map((_, li) => planets[4][li])),
-      src,
-    ),
+  const others = planets.filter((x) => x !== p).slice(0, 3)
+  addPack(p.id, p.name, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Pianeta:', 'Planet:', 'Planeta:', 'Planete:', 'Planet:', 'Planeta:', 'Planeet:', 'Planeta:', 'Planeta:', 'Planet:', 'Planeta:'][li]} ${p.name[li]}?`)), opt4(p.name, others.map((o) => o.name), i), ansIdx(p.name, others.map((o) => o.name), i), p.name),
+    200: tf(prompt(LOCALES.map((_, li) => `${p.name[li]} ${['e nel Sistema Solare', 'is in the Solar System', 'esta en el Sistema Solar', 'est dans le Systeme solaire', 'ist im Sonnensystem', 'esta no Sistema Solar', 'zit in het zonnestelsel', 'jest w Ukladzie Slonecznym', 'este in Sistemul Solar', 'finns i solsystemet', 'es al Sistema Solar'][li]}`)), true, p.name),
+    300: mul(prompt(LOCALES.map((_, li) => ['Il pianeta rosso?', 'The red planet?', 'El planeta rojo?', 'La planete rouge?', 'Der rote Planet?', 'O planeta vermelho?', 'De rode planeet?', 'Czerwona planeta?', 'Planeta rosie?', 'Denroda planeten?', 'El planeta vermell?'][li])), opt4(planets[3].name, [planets[0].name, planets[4].name, planets[5].name], 3), ansIdx(planets[3].name, [planets[0].name, planets[4].name, planets[5].name], 3), planets[3].name),
+    400: open(prompt(LOCALES.map((_, li) => ['Quanti pianeti nel Sistema Solare?', 'How many planets in the Solar System?', 'Cuantos planetas en el Sistema Solar?', 'Combien de planetes?', 'Wie viele Planeten?', 'Quantos planetas?', 'Hoeveel planeten?', 'Ile planet?', 'Cate planete?', 'Hur manga planeter?', 'Quants planetes?'][li])), L(...LOCALES.map(() => '8')), L(...LOCALES.map(() => '8'))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Il piu grande?', 'The largest?', 'El mas grande?', 'Le plus grand?', 'Der grosste?', 'O maior?', 'De grootste?', 'Najwieksza?', 'Cea mai mare?', 'Den storsta?', 'El mes gran?'][li])), opt4(planets[4].name, [planets[3].name, planets[5].name, planets[2].name], 1), ansIdx(planets[4].name, [planets[3].name, planets[5].name, planets[2].name], 1), planets[4].name),
   })
 })
 
-// Inventors
-inventors.forEach((inv, i) => {
-  addPack(`inv-${i}`, L(
-    `Invenzioni ${i + 1}`, `Inventions ${i + 1}`, `Inventos ${i + 1}`, `Inventions ${i + 1}`, `Erfindungen ${i + 1}`,
-    `Inventos ${i + 1}`, `Uitvindingen ${i + 1}`, `Wynalazki ${i + 1}`, `Inventii ${i + 1}`, `Uppfinningar ${i + 1}`, `Inventos ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Chi e legato a', 'Who is linked to', 'Quien esta ligado a', 'Qui est lie a', 'Wer ist verbunden mit', 'Quem esta ligado a', 'Wie is verbonden met', 'Kto jest zwiazany z', 'Cine e legat de', 'Vem kopplas till', 'Qui esta lligat a'][li] + ` ${inv.what[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => {
-        const correct = inv.who[li]
-        const wrongs = inventors.filter((x) => x !== inv).slice(0, 3).map((x) => x.who[li])
-        return rotateOpts(correct, wrongs, i).arranged[oi]
-      }))),
-      rotateOpts(inv.who[0], inventors.filter((x) => x !== inv).slice(0, 3).map((x) => x.who[0]), i).answerIdx,
-      L(...LOCALES.map((_, li) => inv.who[li])),
-      src,
-    ),
-    200: tf(
-      L(...LOCALES.map((_, li) => `${inv.who[li]} / ${inv.what[li]}`)),
-      true,
-      L(...LOCALES.map((_, li) => inv.what[li])),
-      src,
-    ),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Cosa associ a', 'What do you associate with', 'Que asocias a', 'Que associes a', 'Was verbindest du mit', 'O que associas a', 'Wat associeer je met', 'Z czym kojarzysz', 'Ce asociezi cu', 'Vad kopplar du till', 'Que associes a'][li] + ` ${inv.who[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => {
-        const correct = inv.what[li]
-        const wrongs = inventors.filter((x) => x !== inv).slice(0, 3).map((x) => x.what[li])
-        return rotateOpts(correct, wrongs, i + 1).arranged[oi]
-      }))),
-      rotateOpts(inv.what[0], inventors.filter((x) => x !== inv).slice(0, 3).map((x) => x.what[0]), i + 1).answerIdx,
-      L(...LOCALES.map((_, li) => inv.what[li])),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Nome legato a', 'Name linked to', 'Nombre ligado a', 'Nom lie a', 'Name verbunden mit', 'Nome ligado a', 'Naam verbonden met', 'Imie zwiazane z', 'Nume legat de', 'Namn kopplat till', 'Nom lligat a'][li] + ` ${inv.what[li]}`)),
-      inv.who,
-      inv.who,
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['In quale secolo nacque Edison (approx)?', 'In which century was Edison born (approx)?', 'En que siglo nacio Edison (aprox)?', 'En quel siecle est ne Edison (approx)?', 'In welchem Jahrhundert wurde Edison geboren?', 'Em que seculo nasceu Edison?', 'In welke eeuw werd Edison geboren?', 'W ktorym wieku urodzil sie Edison?', 'In ce secol s-a nascut Edison?', 'Under vilket sekel foddes Edison?', 'En quin segle va neixer Edison?'][li])),
-      [
-        L('XIX', '19th', 'XIX', 'XIXe', '19.', 'XIX', '19e', 'XIX', 'XIX', '1800-talet', 'XIX'),
-        L('XVII', '17th', 'XVII', 'XVIIe', '17.', 'XVII', '17e', 'XVII', 'XVII', '1600-talet', 'XVII'),
-        L('XXI', '21st', 'XXI', 'XXIe', '21.', 'XXI', '21e', 'XXI', 'XXI', '2000-talet', 'XXI'),
-        L('XV', '15th', 'XV', 'XVe', '15.', 'XV', '15e', 'XV', 'XV', '1400-talet', 'XV'),
-      ],
-      0,
-      L(...LOCALES.map(() => '1847')),
-      src,
-    ),
-  })
-})
+const history = [
+  { id: 'hist-1492', year: '1492', event: L('Colombo in America', 'Columbus in America', 'Colon en America', 'Colomb en Amerique', 'Kolumbus in Amerika', 'Colombo na America', 'Columbus in Amerika', 'Kolumb w Ameryce', 'Colomb in America', 'Columbus i Amerika', 'Colom a America') },
+  { id: 'hist-1789', year: '1789', event: L('Rivoluzione francese', 'French Revolution', 'Revolucion francesa', 'Revolution francaise', 'Franzosische Revolution', 'Revolucao francesa', 'Franse Revolutie', 'Rewolucja francuska', 'Revolutia franceza', 'Franska revolutionen', 'Revolucio francesa') },
+  { id: 'hist-1969', year: '1969', event: L('Sbarco sulla Luna', 'Moon landing', 'Alunizaje', 'Alunissage', 'Mondlandung', 'Pouso na Lua', 'Maanlanding', 'Ladowanie na Ksiezycu', 'Aselenizare', 'Manlandning', 'Allunatge') },
+  { id: 'hist-1989', year: '1989', event: L('Caduta Muro di Berlino', 'Fall of Berlin Wall', 'Caida Muro Berlin', 'Chute mur Berlin', 'Fall Berliner Mauer', 'Queda Muro Berlim', 'Val Berlijnse Muur', 'Upadek Muru Berlinskiego', 'Caderea Zidului Berlin', 'Berlinmurens fall', 'Caiguda Mur Berlin') },
+  { id: 'hist-476', year: '476', event: L('Caduta Impero Romano d\'Occidente', 'Fall of Western Roman Empire', 'Caida Imperio Romano Occidental', 'Chute Empire romain d\'Occident', 'Fall Westrusisches Reich', 'Queda Imperio Romano Ocidental', 'Val West-Romeinse Rijk', 'Upadek Cesarstwa Zachodniorzymskiego', 'Caderea Imperiului Roman de Apus', 'Vastromerska rikets fall', 'Caiguda Imperi Roma d\'Occident') },
+  { id: 'hist-1914', year: '1914', event: L('Inizio Prima Guerra Mondiale', 'Start of WWI', 'Inicio Primera Guerra Mundial', 'Debut Premiere Guerre mondiale', 'Beginn Erster Weltkrieg', 'Inicio Primeira Guerra Mundial', 'Begin Eerste Wereldoorlog', 'Poczatek I wojny swiatowej', 'Inceputul Primului Razboi Mondial', 'Forsta varldskrigets borjan', 'Inici de la Primera Guerra Mundial') },
+]
 
-// History events
 history.forEach((h, i) => {
-  addPack(`hist-${i}`, L(
-    `Storia ${i + 1}`, `History ${i + 1}`, `Historia ${i + 1}`, `Histoire ${i + 1}`, `Geschichte ${i + 1}`,
-    `Historia ${i + 1}`, `Geschiedenis ${i + 1}`, `Historia ${i + 1}`, `Istorie ${i + 1}`, `Historia ${i + 1}`, `Historia ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['In che anno:', 'In which year:', 'En que ano:', 'En quelle annee:', 'In welchem Jahr:', 'Em que ano:', 'In welk jaar:', 'W ktorym roku:', 'In ce an:', 'Vilket ar:', 'En quin any:'][li] + ` ${h.event[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => {
-        const correct = h.year
-        const wrongs = history.filter((x) => x !== h).slice(0, 3).map((x) => x.year)
-        return rotateOpts(correct, wrongs, i).arranged[oi]
-      }))),
-      rotateOpts(h.year, history.filter((x) => x !== h).slice(0, 3).map((x) => x.year), i).answerIdx,
-      L(...LOCALES.map(() => h.year)),
-      src,
-    ),
-    200: tf(
-      L(...LOCALES.map((_, li) => `${h.event[li]}: ${h.year}`)),
-      true,
-      L(...LOCALES.map(() => h.year)),
-      src,
-    ),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Cosa accadde nel', 'What happened in', 'Que ocurrio en', 'Que s\'est passe en', 'Was geschah in', 'O que aconteceu em', 'Wat gebeurde er in', 'Co sie stalo w', 'Ce s-a intamplat in', 'Vad hande ar', 'Que va passar el'][li] + ` ${h.year}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => {
-        const correct = h.event[li]
-        const wrongs = history.filter((x) => x !== h).slice(0, 3).map((x) => x.event[li])
-        return rotateOpts(correct, wrongs, i + 1).arranged[oi]
-      }))),
-      rotateOpts(h.event[0], history.filter((x) => x !== h).slice(0, 3).map((x) => x.event[0]), i + 1).answerIdx,
-      h.event,
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Anno di:', 'Year of:', 'Ano de:', 'Annee de:', 'Jahr von:', 'Ano de:', 'Jaar van:', 'Rok:', 'Anul:', 'Ar for:', 'Any de:'][li] + ` ${h.event[li]}`)),
-      L(...LOCALES.map(() => h.year)),
-      L(...LOCALES.map(() => h.year)),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Ordine cronologico: quale e il piu antico?', 'Chronology: which is oldest?', 'Cual es el mas antiguo?', 'Le plus ancien?', 'Das alteste?', 'O mais antigo?', 'Het oudste?', 'Najstarsze?', 'Cel mai vechi?', 'Det aldsta?', 'El mes antic?'][li])),
-      [
-        L('1492', '1492', '1492', '1492', '1492', '1492', '1492', '1492', '1492', '1492', '1492'),
-        L('1789', '1789', '1789', '1789', '1789', '1789', '1789', '1789', '1789', '1789', '1789'),
-        L('1969', '1969', '1969', '1969', '1969', '1969', '1969', '1969', '1969', '1969', '1969'),
-        L('1989', '1989', '1989', '1989', '1989', '1989', '1989', '1989', '1989', '1989', '1989'),
-      ],
-      0,
-      L(...LOCALES.map(() => '1492')),
-      src,
-    ),
+  const others = history.filter((x) => x !== h).slice(0, 3)
+  addPack(h.id, h.event, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Anno:', 'Year:', 'Ano:', 'Annee:', 'Jahr:', 'Ano:', 'Jaar:', 'Rok:', 'An:', 'Ar:', 'Any:'][li]} ${h.event[li]}?`)), opt4(h.year, others.map((o) => o.year), i), ansIdx(h.year, others.map((o) => o.year), i), L(...LOCALES.map(() => h.year))),
+    200: tf(prompt(LOCALES.map((_, li) => `${h.event[li]}: ${h.year}`)), true, L(...LOCALES.map(() => h.year))),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Cosa nel', 'What in', 'Que en', 'Quoi en', 'Was in', 'O que em', 'Wat in', 'Co w', 'Ce in', 'Vad ar', 'Que el'][li]} ${h.year}?`)), opt4(h.event, others.map((o) => o.event), i + 1), ansIdx(h.event, others.map((o) => o.event), i + 1), h.event),
+    400: open(prompt(LOCALES.map((_, li) => `${['Anno di', 'Year of', 'Ano de', 'Annee de', 'Jahr von', 'Ano de', 'Jaar van', 'Rok', 'Anul', 'Ar for', 'Any de'][li]} ${h.event[li]}`)), L(...LOCALES.map(() => h.year)), L(...LOCALES.map(() => h.year))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Evento piu antico tra questi anni?', 'Oldest among these years?', 'El mas antiguo?', 'Le plus ancien?', 'Das alteste?', 'O mais antigo?', 'Het oudste?', 'Najstarsze?', 'Cel mai vechi?', 'Det aldsta?', 'El mes antic?'][li])), [L('476','476','476','476','476','476','476','476','476','476','476'), L('1492','1492','1492','1492','1492','1492','1492','1492','1492','1492','1492'), L('1789','1789','1789','1789','1789','1789','1789','1789','1789','1789','1789'), L('1969','1969','1969','1969','1969','1969','1969','1969','1969','1969','1969')], 0, L(...LOCALES.map(() => '476'))),
   })
 })
 
-// Sports, food, animals, tech, art, lit, math, film, music - compact generators
+const sports = [
+  { id: 'sp-calcio', name: L('Calcio', 'Football', 'Futbol', 'Football', 'Fussball', 'Futebol', 'Voetbal', 'Pilka nozna', 'Fotbal', 'Fotboll', 'Futbol') },
+  { id: 'sp-basket', name: L('Basket', 'Basketball', 'Baloncesto', 'Basket', 'Basketball', 'Basquete', 'Basketbal', 'Koszykowka', 'Baschet', 'Basket', 'Basquet') },
+  { id: 'sp-tennis', name: L('Tennis', 'Tennis', 'Tenis', 'Tennis', 'Tennis', 'Tenis', 'Tennis', 'Tenis', 'Tenis', 'Tennis', 'Tennis') },
+  { id: 'sp-nuoto', name: L('Nuoto', 'Swimming', 'Natacion', 'Natation', 'Schwimmen', 'Natacao', 'Zwemmen', 'Plywanie', 'Inot', 'Simning', 'Natacio') },
+  { id: 'sp-atletica', name: L('Atletica', 'Athletics', 'Atletismo', 'Athletisme', 'Leichtathletik', 'Atletismo', 'Atletiek', 'Lekkoatletyka', 'Atletism', 'Friidrott', 'Atletisme') },
+  { id: 'sp-ciclismo', name: L('Ciclismo', 'Cycling', 'Ciclismo', 'Cyclisme', 'Radsport', 'Ciclismo', 'Wielrennen', 'Kolarstwo', 'Ciclism', 'Cykling', 'Ciclisme') },
+]
+
 sports.forEach((sp, i) => {
-  addPack(`sport-${i}`, L(
-    `Sport ${i + 1}`, `Sports ${i + 1}`, `Deporte ${i + 1}`, `Sport ${i + 1}`, `Sport ${i + 1}`,
-    `Desporto ${i + 1}`, `Sport ${i + 1}`, `Sport ${i + 1}`, `Sport ${i + 1}`, `Sport ${i + 1}`, `Esport ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Quale sport:', 'Which sport:', 'Que deporte:', 'Quel sport:', 'Welcher Sport:', 'Que desporto:', 'Welke sport:', 'Jaki sport:', 'Ce sport:', 'Vilken sport:', 'Quin esport:'][li] + ` ${sp.name[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(sp.name[li], sports.filter((x) => x !== sp).slice(0, 3).map((x) => x.name[li]), i).arranged[oi]))),
-      rotateOpts(sp.name[0], sports.filter((x) => x !== sp).slice(0, 3).map((x) => x.name[0]), i).answerIdx,
-      sp.name,
-      src,
-    ),
-    200: tf(
-      L(...LOCALES.map((_, li) => `${sp.name[li]} ${sp.ball ? 'usa una palla/attrezzo simile' : 'non e tipicamente uno sport con palla'}.`)),
-      true,
-      sp.name,
-      src,
-    ),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Olimpiadi moderne iniziate a:', 'Modern Olympics started in:', 'Olimpiadas modernas empezaron en:', 'JO modernes debut a:', 'Moderne Olympia begannen in:', 'Olimpíadas modernas comecaram em:', 'Moderne OS begonnen in:', 'Nowozytne IO zaczely sie w:', 'JO moderne au inceput in:', 'Moderna OS borjade i:', 'JO modernes van comencar a:'][li])),
-      [
-        L('Atene 1896', 'Athens 1896', 'Atenas 1896', 'Athenes 1896', 'Athen 1896', 'Atenas 1896', 'Athene 1896', 'Ateny 1896', 'Atena 1896', 'Aten 1896', 'Atenes 1896'),
-        L('Roma 1960', 'Rome 1960', 'Roma 1960', 'Rome 1960', 'Rom 1960', 'Roma 1960', 'Rome 1960', 'Rzym 1960', 'Roma 1960', 'Rom 1960', 'Roma 1960'),
-        L('Parigi 1900', 'Paris 1900', 'Paris 1900', 'Paris 1900', 'Paris 1900', 'Paris 1900', 'Parijs 1900', 'Paryz 1900', 'Paris 1900', 'Paris 1900', 'Paris 1900'),
-        L('Londra 2012', 'London 2012', 'Londres 2012', 'Londres 2012', 'London 2012', 'Londres 2012', 'Londen 2012', 'Londyn 2012', 'Londra 2012', 'London 2012', 'Londres 2012'),
-      ],
-      0,
-      L(...LOCALES.map(() => '1896')),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Quanti giocatori in campo per squadra nel calcio (base)?', 'How many players per soccer team on field?', 'Cuantos jugadores por equipo en futbol?', 'Combien de joueurs par equipe au football?', 'Wie viele Spieler pro Fussballteam?', 'Quantos jogadores por equipe no futebol?', 'Hoeveel spelers per voetbalteam?', 'Ilu zawodnikow w pilce noznej?', 'Cati jucatori pe echipa la fotbal?', 'Hur manga spelare per fotbollslag?', 'Quants jugadors per equip al futbol?'][li])),
-      L(...LOCALES.map(() => '11')),
-      L(...LOCALES.map(() => '11')),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Mondiali FIFA ogni quanti anni?', 'FIFA World Cup every how many years?', 'Mundial FIFA cada cuantos anos?', 'Coupe du monde tous les combien d\'annees?', 'WM alle wie viele Jahre?', 'Mundial FIFA a cada quantos anos?', 'WK elke hoeveel jaar?', 'Mistrzostwa swiata co ile lat?', 'CM FIFA la cati ani?', 'VM vart hur manga ar?', 'Mundial FIFA cada quants anys?'][li])),
-      [
-        L('4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4'),
-        L('2', '2', '2', '2', '2', '2', '2', '2', '2', '2', '2'),
-        L('5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5'),
-        L('1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1'),
-      ],
-      0,
-      L(...LOCALES.map(() => '4')),
-      src,
-    ),
+  const others = sports.filter((x) => x !== sp).slice(0, 3)
+  addPack(sp.id, sp.name, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Sport:', 'Sport:', 'Deporte:', 'Sport:', 'Sport:', 'Desporto:', 'Sport:', 'Sport:', 'Sport:', 'Sport:', 'Esport:'][li]} ${sp.name[li]}`)), opt4(sp.name, others.map((o) => o.name), i), ansIdx(sp.name, others.map((o) => o.name), i), sp.name),
+    200: tf(prompt(LOCALES.map((_, li) => `${sp.name[li]} ${['e uno sport olimpico comune', 'is a common Olympic sport', 'es un deporte olimpico comun', 'est un sport olympique courant', 'ist ein ublicher Olympiasport', 'e um desporto olimpico comum', 'is een gangbare Olympische sport', 'to popularny sport olimpijski', 'este un sport olimpic comun', 'ar en vanlig olympisk sport', 'es un esport olimpic comu'][li]}`)), true, sp.name),
+    300: mul(prompt(LOCALES.map((_, li) => ['Olimpiadi moderne: Atene?', 'Modern Olympics: Athens?', 'Olimpiadas modernas: Atenas?', 'JO modernes: Athenes?', 'Moderne Olympia: Athen?', 'Olimpíadas: Atenas?', 'Moderne OS: Athene?', 'Nowozytne IO: Ateny?', 'JO moderne: Atena?', 'Moderna OS: Aten?', 'JO modernes: Atenes?'][li])), [L('1896','1896','1896','1896','1896','1896','1896','1896','1896','1896','1896'), L('1900','1900','1900','1900','1900','1900','1900','1900','1900','1900','1900'), L('1924','1924','1924','1924','1924','1924','1924','1924','1924','1924','1924'), L('2000','2000','2000','2000','2000','2000','2000','2000','2000','2000','2000')], 0, L(...LOCALES.map(() => '1896'))),
+    400: open(prompt(LOCALES.map((_, li) => ['Giocatori in campo nel calcio (base)?', 'Soccer players on field?', 'Jugadores en el campo (futbol)?', 'Joueurs sur le terrain?', 'Spieler auf dem Feld?', 'Jogadores em campo?', 'Spelers op het veld?', 'Zawodnicy na boisku?', 'Jucatori pe teren?', 'Spelare pa plan?', 'Jugadors en camp?'][li])), L(...LOCALES.map(() => '11')), L(...LOCALES.map(() => '11'))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Mondiali FIFA ogni?', 'FIFA World Cup every?', 'Mundial FIFA cada?', 'Coupe du monde tous les?', 'WM alle?', 'Mundial a cada?', 'WK elke?', 'Mistrzostwa co?', 'CM la?', 'VM vart?', 'Mundial cada?'][li])), [L('4 anni','4 years','4 anos','4 ans','4 Jahre','4 anos','4 jaar','4 lata','4 ani','4 ar','4 anys'), L('2 anni','2 years','2 anos','2 ans','2 Jahre','2 anos','2 jaar','2 lata','2 ani','2 ar','2 anys'), L('1 anno','1 year','1 ano','1 an','1 Jahr','1 ano','1 jaar','1 rok','1 an','1 ar','1 any'), L('10 anni','10 years','10 anos','10 ans','10 Jahre','10 anos','10 jaar','10 lat','10 ani','10 ar','10 anys')], 0, L(...LOCALES.map(() => '4'))),
   })
 })
 
-food.forEach((f, i) => {
-  addPack(`food-${i}`, L(
-    `Cucina ${i + 1}`, `Food ${i + 1}`, `Comida ${i + 1}`, `Cuisine ${i + 1}`, `Essen ${i + 1}`,
-    `Comida ${i + 1}`, `Eten ${i + 1}`, `Jedzenie ${i + 1}`, `Mancare ${i + 1}`, `Mat ${i + 1}`, `Menjar ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Origine tipica di', 'Typical origin of', 'Origen tipico de', 'Origine typique de', 'Typische Herkunft von', 'Origem tipica de', 'Typische herkomst van', 'Typowe pochodzenie', 'Originea tipica a', 'Typiskt ursprung for', 'Origen tipic de'][li] + ` ${f.dish[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(f.origin[li], food.filter((x) => x !== f).slice(0, 3).map((x) => x.origin[li]), i).arranged[oi]))),
-      rotateOpts(f.origin[0], food.filter((x) => x !== f).slice(0, 3).map((x) => x.origin[0]), i).answerIdx,
-      f.origin,
-      src,
-    ),
-    200: tf(L(...LOCALES.map((_, li) => `${f.dish[li]} - ${f.origin[li]}`)), true, f.origin, src),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Piatto tipico di', 'Dish typical of', 'Plato tipico de', 'Plat typique de', 'Typisches Gericht aus', 'Prato tipico de', 'Typisch gerecht uit', 'Danie typowe dla', 'Fel tipic din', 'Ratt typisk for', 'Plat tipic de'][li] + ` ${f.origin[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(f.dish[li], food.filter((x) => x !== f).slice(0, 3).map((x) => x.dish[li]), i + 1).arranged[oi]))),
-      rotateOpts(f.dish[0], food.filter((x) => x !== f).slice(0, 3).map((x) => x.dish[0]), i + 1).answerIdx,
-      f.dish,
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Paese legato a', 'Country linked to', 'Pais ligado a', 'Pays lie a', 'Land verbunden mit', 'Pais ligado a', 'Land verbonden met', 'Kraj zwiazany z', 'Tara legata de', 'Land kopplat till', 'Pais lligat a'][li] + ` ${f.dish[li]}`)),
-      f.origin,
-      f.origin,
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['UNESCO: dieta mediterranea e patrimonio culturale?', 'UNESCO: Mediterranean diet is cultural heritage?', 'UNESCO: dieta mediterranea es patrimonio?', 'UNESCO: regime mediterraneen patrimoine?', 'UNESCO: Mittelmeer-Diat Kulturerbe?', 'UNESCO: dieta mediterranea e patrimonio?', 'UNESCO: mediterraan dieet erfgoed?', 'UNESCO: dieta srodziemnomorska dziedzictwem?', 'UNESCO: dieta mediteraneana e patrimoniu?', 'UNESCO: medelhavsdieten kulturarv?', 'UNESCO: dieta mediterrania es patrimoni?'][li])),
-      [
-        L('Si', 'Yes', 'Si', 'Oui', 'Ja', 'Sim', 'Ja', 'Tak', 'Da', 'Ja', 'Si'),
-        L('No', 'No', 'No', 'Non', 'Nein', 'Nao', 'Nee', 'Nie', 'Nu', 'Nej', 'No'),
-        L('Solo Italia', 'Italy only', 'Solo Espana', 'France seule', 'Nur DE', 'So PT', 'Alleen NL', 'Tylko PL', 'Doar RO', 'Bara SE', 'Nomes CA'),
-        L('Dal 2100', 'From 2100', 'Desde 2100', 'Depuis 2100', 'Ab 2100', 'Desde 2100', 'Vanaf 2100', 'Od 2100', 'Din 2100', 'Fran 2100', 'Des del 2100'),
-      ],
-      0,
-      L(...LOCALES.map(() => '2010')),
-      src,
-    ),
+const arts = [
+  { id: 'art-monalisa', work: 'Mona Lisa', artist: 'Leonardo da Vinci', name: L('Mona Lisa', 'Mona Lisa', 'Mona Lisa', 'La Joconde', 'Mona Lisa', 'Mona Lisa', 'Mona Lisa', 'Mona Lisa', 'Mona Lisa', 'Mona Lisa', 'Mona Lisa') },
+  { id: 'art-guernica', work: 'Guernica', artist: 'Picasso', name: L('Guernica', 'Guernica', 'Guernica', 'Guernica', 'Guernica', 'Guernica', 'Guernica', 'Guernica', 'Guernica', 'Guernica', 'Guernica') },
+  { id: 'art-starry', work: 'The Starry Night', artist: 'Van Gogh', name: L('Notte stellata', 'Starry Night', 'Noche estrellada', 'Nuit etoilee', 'Sternennacht', 'Noite estrelada', 'Sterrennacht', 'Gwiaździsta noc', 'Noapte instelata', 'Stjarnenatt', 'Nit estelada') },
+  { id: 'art-scream', work: 'The Scream', artist: 'Munch', name: L('L\'Urlo', 'The Scream', 'El Grito', 'Le Cri', 'Der Schrei', 'O Grito', 'De Schreeuw', 'Krzyk', 'Tipatul', 'Skriet', 'El Crit') },
+  { id: 'art-dali', work: 'The Persistence of Memory', artist: 'Dali', name: L('Persistenza della memoria', 'Persistence of Memory', 'Persistencia de la memoria', 'Persistance de la memoire', 'Beständigkeit der Erinnerung', 'Persistencia da memoria', 'Hardnekkigheid der herinnering', 'Trwalosc pamieci', 'Persistența memoriei', 'Minnets beständighet', 'Persistencia de la memoria') },
+  { id: 'art-david', work: 'David', artist: 'Michelangelo', name: L('David di Michelangelo', 'Michelangelo\'s David', 'David de Miguel Angel', 'David de Michel-Ange', 'David von Michelangelo', 'David de Michelangelo', 'David van Michelangelo', 'Dawid Michangelo', 'David al lui Michelangelo', 'Michelangelos David', 'David de Miquel Angel') },
+]
+
+arts.forEach((ar, i) => {
+  const others = arts.filter((x) => x !== ar).slice(0, 3)
+  addPack(ar.id, ar.name, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Autore di', 'Author of', 'Autor de', 'Auteur de', 'Schopfer von', 'Autor de', 'Maker van', 'Autor', 'Autorul', 'Upphovsman till', 'Autor de'][li]} ${ar.name[li]}?`)), opt4(ar.artist, others.map((o) => o.artist), i), ansIdx(ar.artist, others.map((o) => o.artist), i), L(...LOCALES.map(() => ar.artist))),
+    200: tf(prompt(LOCALES.map((_, li) => `${ar.name[li]} - ${ar.artist}`)), true, L(...LOCALES.map(() => ar.artist))),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Opera di', 'Work by', 'Obra de', 'Oeuvre de', 'Werk von', 'Obra de', 'Werk van', 'Dzielo', 'Opera lui', 'Verk av', 'Obra de'][li]} ${ar.artist}?`)), opt4(ar.name, others.map((o) => o.name), i + 1), ansIdx(ar.name, others.map((o) => o.name), i + 1), ar.name),
+    400: open(prompt(LOCALES.map((_, li) => `${['Autore di', 'Author of', 'Autor de', 'Auteur de', 'Schopfer von', 'Autor de', 'Maker van', 'Autor', 'Autorul', 'Upphovsman', 'Autor de'][li]} ${ar.name[li]}`)), L(...LOCALES.map(() => ar.artist)), L(...LOCALES.map(() => ar.artist))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Mona Lisa tipicamente al?', 'Mona Lisa typically at?', 'Mona Lisa normalmente en?', 'La Joconde typiquement au?', 'Mona Lisa typisch im?', 'Mona Lisa tipicamente no?', 'Mona Lisa meestal in?', 'Mona Lisa zwykle w?', 'Mona Lisa de obicei la?', 'Mona Lisa vanligen pa?', 'Mona Lisa normalment al?'][li])), [L('Louvre','Louvre','Louvre','Louvre','Louvre','Louvre','Louvre','Luwr','Louvre','Louvre','Louvre'), L('Prado','Prado','Prado','Prado','Prado','Prado','Prado','Prado','Prado','Prado','Prado'), L('Uffizi','Uffizi','Uffizi','Uffizi','Uffizi','Uffizi','Uffizi','Uffizi','Uffizi','Uffizi','Uffizi'), L('MoMA','MoMA','MoMA','MoMA','MoMA','MoMA','MoMA','MoMA','MoMA','MoMA','MoMA')], 0, L(...LOCALES.map(() => 'Louvre'))),
   })
 })
 
-animals.forEach((a, i) => {
-  addPack(`bio-${i}`, L(
-    `Animali ${i + 1}`, `Animals ${i + 1}`, `Animales ${i + 1}`, `Animaux ${i + 1}`, `Tiere ${i + 1}`,
-    `Animais ${i + 1}`, `Dieren ${i + 1}`, `Zwierzeta ${i + 1}`, `Animale ${i + 1}`, `Djur ${i + 1}`, `Animals ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Classe di', 'Class of', 'Clase de', 'Classe de', 'Klasse von', 'Classe de', 'Klasse van', 'Gromada', 'Clasa lui', 'Klass for', 'Classe de'][li] + ` ${a.name[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(a.class[li], animals.filter((x) => x !== a).slice(0, 3).map((x) => x.class[li]), i).arranged[oi]))),
-      rotateOpts(a.class[0], animals.filter((x) => x !== a).slice(0, 3).map((x) => x.class[0]), i).answerIdx,
-      a.class,
-      src,
-    ),
-    200: tf(L(...LOCALES.map((_, li) => `${a.name[li]}: ${a.class[li]}`)), true, a.class, src),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Quale animale e un', 'Which animal is a', 'Que animal es un', 'Quel animal est un', 'Welches Tier ist ein', 'Que animal e um', 'Welk dier is een', 'Ktore zwierze to', 'Care animal e un', 'Vilket djur ar ett', 'Quin animal es un'][li] + ` ${a.class[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(a.name[li], animals.filter((x) => x !== a).slice(0, 3).map((x) => x.name[li]), i + 1).arranged[oi]))),
-      rotateOpts(a.name[0], animals.filter((x) => x !== a).slice(0, 3).map((x) => x.name[0]), i + 1).answerIdx,
-      a.name,
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Scrivi la classe di', 'Write the class of', 'Escribe la clase de', 'Ecris la classe de', 'Schreibe die Klasse von', 'Escreva a classe de', 'Schrijf de klasse van', 'Napisz gromade', 'Scrie clasa pentru', 'Skriv klassen for', 'Escriu la classe de'][li] + ` ${a.name[li]}`)),
-      a.class,
-      a.class,
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Quanti cuori ha circa un polpo?', 'About how many hearts does an octopus have?', 'Cuantos corazones tiene un pulpo?', 'Combien de coeurs a une pieuvre?', 'Wie viele Herzen hat ein Oktopus?', 'Quantos coracoes tem um polvo?', 'Hoeveel harten heeft een octopus?', 'Ile serc ma osmiornica?', 'Cate inimi are o caracatita?', 'Hur manga hjartan har en blackfisk?', 'Quants cors te un pop?'][li])),
-      [
-        L('3', '3', '3', '3', '3', '3', '3', '3', '3', '3', '3'),
-        L('1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1'),
-        L('5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5'),
-        L('8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8'),
-      ],
-      0,
-      L(...LOCALES.map(() => '3')),
-      src,
-    ),
+const lit = [
+  { id: 'lit-dante', author: 'Dante', work: L('Divina Commedia', 'Divine Comedy', 'Divina Comedia', 'Divine Comedie', 'Gottliche Komodie', 'Divina Comedia', 'Goddelijke Komedie', 'Boska Komedia', 'Divina Comedie', 'Den gudomliga komedin', 'Divina Comedia') },
+  { id: 'lit-cervantes', author: 'Cervantes', work: L('Don Chisciotte', 'Don Quixote', 'Don Quijote', 'Don Quichotte', 'Don Quijote', 'Dom Quixote', 'Don Quichot', 'Don Kichot', 'Don Quijote', 'Don Quijote', 'Don Quixot') },
+  { id: 'lit-shakespeare', author: 'Shakespeare', work: L('Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet', 'Hamlet') },
+  { id: 'lit-hugo', author: 'Victor Hugo', work: L('I Miserabili', 'Les Miserables', 'Los Miserables', 'Les Miserables', 'Die Elenden', 'Os Miseraveis', 'Les Miserables', 'Nedznicy', 'Mizerabilii', 'Samhallets olycksbarn', 'Els Miserables') },
+  { id: 'lit-homer', author: 'Homer', work: L('Odissea', 'Odyssey', 'Odisea', 'Odyssee', 'Odyssee', 'Odisseia', 'Odyssee', 'Odyseja', 'Odiseea', 'Odysseen', 'Odissea') },
+  { id: 'lit-rowling', author: 'J.K. Rowling', work: L('Harry Potter', 'Harry Potter', 'Harry Potter', 'Harry Potter', 'Harry Potter', 'Harry Potter', 'Harry Potter', 'Harry Potter', 'Harry Potter', 'Harry Potter', 'Harry Potter') },
+]
+
+lit.forEach((item, i) => {
+  const others = lit.filter((x) => x !== item).slice(0, 3)
+  addPack(item.id, item.work, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Autore di', 'Author of', 'Autor de', 'Auteur de', 'Autor von', 'Autor de', 'Auteur van', 'Autor', 'Autorul', 'Forfattare till', 'Autor de'][li]} ${item.work[li]}?`)), opt4(item.author, others.map((o) => o.author), i), ansIdx(item.author, others.map((o) => o.author), i), L(...LOCALES.map(() => item.author))),
+    200: tf(prompt(LOCALES.map((_, li) => `${item.work[li]} - ${item.author}`)), true, L(...LOCALES.map(() => item.author))),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Opera di', 'Work by', 'Obra de', 'Oeuvre de', 'Werk von', 'Obra de', 'Werk van', 'Dzielo', 'Opera lui', 'Verk av', 'Obra de'][li]} ${item.author}?`)), opt4(item.work, others.map((o) => o.work), i + 1), ansIdx(item.work, others.map((o) => o.work), i + 1), item.work),
+    400: open(prompt(LOCALES.map((_, li) => `${['Autore di', 'Author of', 'Autor de', 'Auteur de', 'Autor von', 'Autor de', 'Auteur van', 'Autor', 'Autorul', 'Forfattare', 'Autor de'][li]} ${item.work[li]}`)), L(...LOCALES.map(() => item.author)), L(...LOCALES.map(() => item.author))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Nobel Letteratura dal 1901?', 'Literature Nobel since 1901?', 'Nobel Literatura desde 1901?', 'Nobel litterature depuis 1901?', 'Literatur-Nobel seit 1901?', 'Nobel Literatura desde 1901?', 'Nobel Literatuur sinds 1901?', 'Nobel literatury od 1901?', 'Nobel Literatura din 1901?', 'Nobel litteratur sedan 1901?', 'Nobel Literatura des del 1901?'][li])), [L('Si','Yes','Si','Oui','Ja','Sim','Ja','Tak','Da','Ja','Si'), L('No','No','No','Non','Nein','Nao','Nee','Nie','Nu','Nej','No'), L('1950','1950','1950','1950','1950','1950','1950','1950','1950','1950','1950'), L('1800','1800','1800','1800','1800','1800','1800','1800','1800','1800','1800')], 0, L(...LOCALES.map(() => '1901'))),
   })
 })
+
+const tech = [
+  { id: 'tech-html', term: 'HTML', mean: L('Markup per il web', 'Web markup', 'Marcado web', 'Balises web', 'Web-Auszeichnung', 'Marcacao web', 'Webopmaak', 'Znaczniki www', 'Marcare web', 'Webbmarkup', 'Marques web') },
+  { id: 'tech-cpu', term: 'CPU', mean: L('Processore centrale', 'Central processor', 'Procesador central', 'Processeur central', 'Hauptprozessor', 'Processador central', 'Centrale processor', 'Procesor centralny', 'Procesor central', 'Centralprocessor', 'Processador central') },
+  { id: 'tech-http', term: 'HTTP', mean: L('Protocollo del web', 'Web protocol', 'Protocolo web', 'Protocole web', 'Webprotokoll', 'Protocolo web', 'Webprotocol', 'Protokol www', 'Protocol web', 'Webbprotokoll', 'Protocol web') },
+  { id: 'tech-ssd', term: 'SSD', mean: L('Disco a stato solido', 'Solid-state drive', 'Disco estado solido', 'Disque SSD', 'Festkorperlaufwerk', 'Disco SSD', 'SSD-schijf', 'Dysk SSD', 'Disc SSD', 'SSD-enhet', 'Disc SSD') },
+  { id: 'tech-ram', term: 'RAM', mean: L('Memoria volatile', 'Volatile memory', 'Memoria volatil', 'Memoire volatile', 'Flüchtiger Speicher', 'Memoria volatil', 'Vluchtig geheugen', 'Pamiec ulotna', 'Memorie volatila', 'Flyktigt minne', 'Memoria volatil') },
+  { id: 'tech-gpu', term: 'GPU', mean: L('Processore grafico', 'Graphics processor', 'Procesador grafico', 'Processeur graphique', 'Grafikprozessor', 'Processador grafico', 'Grafische processor', 'Procesor graficzny', 'Procesor grafic', 'Grafikprocessor', 'Processador grafic') },
+]
 
 tech.forEach((t, i) => {
-  addPack(`tech-${i}`, L(
-    `Tech ${i + 1}`, `Tech ${i + 1}`, `Tech ${i + 1}`, `Tech ${i + 1}`, `Tech ${i + 1}`,
-    `Tech ${i + 1}`, `Tech ${i + 1}`, `Tech ${i + 1}`, `Tech ${i + 1}`, `Tech ${i + 1}`, `Tech ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ` ${t.term}: ` + ['cosa e?', 'what is it?', 'que es?', 'qu\'est-ce?', 'was ist das?', 'o que e?', 'wat is het?', 'co to jest?', 'ce este?', 'vad ar det?', 'que es?'][li])),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(t.mean[li], tech.filter((x) => x !== t).slice(0, 3).map((x) => x.mean[li]), i).arranged[oi]))),
-      rotateOpts(t.mean[0], tech.filter((x) => x !== t).slice(0, 3).map((x) => x.mean[0]), i).answerIdx,
-      t.mean,
-      src,
-    ),
-    200: tf(L(...LOCALES.map((_, li) => `${t.term}: ${t.mean[li]}`)), true, L(...LOCALES.map(() => t.term)), src),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Sigla per', 'Acronym for', 'Sigla para', 'Sigle pour', 'Kurzform fur', 'Sigla para', 'Afkorting voor', 'Skrot dla', 'Sigla pentru', 'Forkortning for', 'Sigla per'][li] + ` ${t.mean[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(t.term, tech.filter((x) => x !== t).slice(0, 3).map((x) => x.term), i + 1).arranged[oi]))),
-      rotateOpts(t.term, tech.filter((x) => x !== t).slice(0, 3).map((x) => x.term), i + 1).answerIdx,
-      L(...LOCALES.map(() => t.term)),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Scrivi la sigla:', 'Write the acronym:', 'Escribe la sigla:', 'Ecris le sigle:', 'Schreibe die Kurzform:', 'Escreva a sigla:', 'Schrijf de afkorting:', 'Napisz skrot:', 'Scrie sigla:', 'Skriv forkortningen:', 'Escriu la sigla:'][li] + ` ${t.mean[li]}`)),
-      L(...LOCALES.map(() => t.term)),
-      L(...LOCALES.map(() => t.term)),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['WWW fu proposto al CERN da Tim Berners-Lee?', 'WWW proposed at CERN by Tim Berners-Lee?', 'WWW propuesto en el CERN por Tim Berners-Lee?', 'WWW propose au CERN par Tim Berners-Lee?', 'WWW am CERN von Tim Berners-Lee vorgeschlagen?', 'WWW proposto no CERN por Tim Berners-Lee?', 'WWW voorgesteld bij CERN door Tim Berners-Lee?', 'WWW zaproponowane w CERN przez Tima Berners-Lee?', 'WWW propus la CERN de Tim Berners-Lee?', 'WWW foreslaget vid CERN av Tim Berners-Lee?', 'WWW proposat al CERN per Tim Berners-Lee?'][li])),
-      [
-        L('Si', 'Yes', 'Si', 'Oui', 'Ja', 'Sim', 'Ja', 'Tak', 'Da', 'Ja', 'Si'),
-        L('No', 'No', 'No', 'Non', 'Nein', 'Nao', 'Nee', 'Nie', 'Nu', 'Nej', 'No'),
-        L('Google', 'Google', 'Google', 'Google', 'Google', 'Google', 'Google', 'Google', 'Google', 'Google', 'Google'),
-        L('NASA', 'NASA', 'NASA', 'NASA', 'NASA', 'NASA', 'NASA', 'NASA', 'NASA', 'NASA', 'NASA'),
-      ],
-      0,
-      L(...LOCALES.map(() => '1989')),
-      src,
-    ),
+  const others = tech.filter((x) => x !== t).slice(0, 3)
+  addPack(t.id, L(...LOCALES.map(() => t.term)), {
+    100: mul(prompt(LOCALES.map((_, li) => `${t.term}: ${['cosa e?', 'what is it?', 'que es?', 'qu\'est-ce?', 'was ist das?', 'o que e?', 'wat is het?', 'co to?', 'ce este?', 'vad ar det?', 'que es?'][li]}`)), opt4(t.mean, others.map((o) => o.mean), i), ansIdx(t.mean, others.map((o) => o.mean), i), t.mean),
+    200: tf(prompt(LOCALES.map((_, li) => `${t.term}: ${t.mean[li]}`)), true, L(...LOCALES.map(() => t.term))),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Sigla per', 'Acronym for', 'Sigla para', 'Sigle pour', 'Kurzform fur', 'Sigla para', 'Afkorting voor', 'Skrot', 'Sigla pentru', 'Forkortning for', 'Sigla per'][li]} ${t.mean[li]}?`)), opt4(t.term, others.map((o) => o.term), i + 1), ansIdx(t.term, others.map((o) => o.term), i + 1), L(...LOCALES.map(() => t.term))),
+    400: open(prompt(LOCALES.map((_, li) => `${['Scrivi', 'Write', 'Escribe', 'Ecris', 'Schreibe', 'Escreva', 'Schrijf', 'Napisz', 'Scrie', 'Skriv', 'Escriu'][li]}: ${t.mean[li]}`)), L(...LOCALES.map(() => t.term)), L(...LOCALES.map(() => t.term))),
+    500: mul(prompt(LOCALES.map((_, li) => ['WWW proposto al CERN da Berners-Lee?', 'WWW proposed at CERN by Berners-Lee?', 'WWW propuesto en el CERN por Berners-Lee?', 'WWW propose au CERN par Berners-Lee?', 'WWW am CERN von Berners-Lee?', 'WWW proposto no CERN por Berners-Lee?', 'WWW bij CERN door Berners-Lee?', 'WWW w CERN przez Berners-Lee?', 'WWW la CERN de Berners-Lee?', 'WWW vid CERN av Berners-Lee?', 'WWW al CERN per Berners-Lee?'][li])), [L('Si','Yes','Si','Oui','Ja','Sim','Ja','Tak','Da','Ja','Si'), L('No','No','No','Non','Nein','Nao','Nee','Nie','Nu','Nej','No'), L('Google','Google','Google','Google','Google','Google','Google','Google','Google','Google','Google'), L('NASA','NASA','NASA','NASA','NASA','NASA','NASA','NASA','NASA','NASA','NASA')], 0, L(...LOCALES.map(() => '1989'))),
   })
 })
 
-art.forEach((ar, i) => {
-  addPack(`art-${i}`, L(
-    `Arte ${i + 1}`, `Art ${i + 1}`, `Arte ${i + 1}`, `Art ${i + 1}`, `Kunst ${i + 1}`,
-    `Arte ${i + 1}`, `Kunst ${i + 1}`, `Sztuka ${i + 1}`, `Arta ${i + 1}`, `Konst ${i + 1}`, `Art ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Autore di', 'Author of', 'Autor de', 'Auteur de', 'Schopfer von', 'Autor de', 'Maker van', 'Autor', 'Autorul lui', 'Upphovsman till', 'Autor de'][li] + ` ${ar.work}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(ar.artist, art.filter((x) => x !== ar).slice(0, 3).map((x) => x.artist), i).arranged[oi]))),
-      rotateOpts(ar.artist, art.filter((x) => x !== ar).slice(0, 3).map((x) => x.artist), i).answerIdx,
-      L(...LOCALES.map(() => ar.artist)),
-      src,
-    ),
-    200: tf(L(...LOCALES.map(() => `${ar.work} - ${ar.artist}`)), true, L(...LOCALES.map(() => ar.artist)), src),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Opera di', 'Work by', 'Obra de', 'Oeuvre de', 'Werk von', 'Obra de', 'Werk van', 'Dzielo', 'Opera lui', 'Verk av', 'Obra de'][li] + ` ${ar.artist}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(ar.work, art.filter((x) => x !== ar).slice(0, 3).map((x) => x.work), i + 1).arranged[oi]))),
-      rotateOpts(ar.work, art.filter((x) => x !== ar).slice(0, 3).map((x) => x.work), i + 1).answerIdx,
-      L(...LOCALES.map(() => ar.work)),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Autore di', 'Author of', 'Autor de', 'Auteur de', 'Schopfer von', 'Autor de', 'Maker van', 'Autor', 'Autorul', 'Upphovsman', 'Autor de'][li] + ` ${ar.work}`)),
-      L(...LOCALES.map(() => ar.artist)),
-      L(...LOCALES.map(() => ar.artist)),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Dove si trova tipicamente la Mona Lisa?', 'Where is the Mona Lisa typically kept?', 'Donde esta normalmente la Mona Lisa?', 'Ou se trouve la Joconde?', 'Wo hangt die Mona Lisa typisch?', 'Onde fica tipicamente a Mona Lisa?', 'Waar hangt de Mona Lisa meestal?', 'Gdzie zwykle jest Mona Lisa?', 'Unde se afla de obicei Mona Lisa?', 'Var finns Mona Lisa vanligen?', 'On es sol trobar la Mona Lisa?'][li])),
-      [
-        L('Louvre', 'Louvre', 'Louvre', 'Louvre', 'Louvre', 'Louvre', 'Louvre', 'Luwr', 'Louvre', 'Louvre', 'Louvre'),
-        L('Prado', 'Prado', 'Prado', 'Prado', 'Prado', 'Prado', 'Prado', 'Prado', 'Prado', 'Prado', 'Prado'),
-        L('Uffizi', 'Uffizi', 'Uffizi', 'Uffizi', 'Uffizi', 'Uffizi', 'Uffizi', 'Uffizi', 'Uffizi', 'Uffizi', 'Uffizi'),
-        L('MoMA', 'MoMA', 'MoMA', 'MoMA', 'MoMA', 'MoMA', 'MoMA', 'MoMA', 'MoMA', 'MoMA', 'MoMA'),
-      ],
-      0,
-      L(...LOCALES.map(() => 'Louvre')),
-      src,
-    ),
+const food = [
+  { id: 'food-pizza', dish: L('Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza', 'Pizza'), origin: L('Italia', 'Italy', 'Italia', 'Italie', 'Italien', 'Italia', 'Italie', 'Wlochy', 'Italia', 'Italien', 'Italia') },
+  { id: 'food-sushi', dish: L('Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi', 'Sushi'), origin: L('Giappone', 'Japan', 'Japon', 'Japon', 'Japan', 'Japao', 'Japan', 'Japonia', 'Japonia', 'Japan', 'Japo') },
+  { id: 'food-paella', dish: L('Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella', 'Paella'), origin: L('Spagna', 'Spain', 'Espana', 'Espagne', 'Spanien', 'Espanha', 'Spanje', 'Hiszpania', 'Spania', 'Spanien', 'Espanya') },
+  { id: 'food-croissant', dish: L('Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant', 'Croissant'), origin: L('Francia', 'France', 'Francia', 'France', 'Frankreich', 'Franca', 'Frankrijk', 'Francja', 'Franta', 'Frankrike', 'Franca') },
+  { id: 'food-tacos', dish: L('Tacos', 'Tacos', 'Tacos', 'Tacos', 'Tacos', 'Tacos', 'Tacos', 'Tacos', 'Tacos', 'Tacos', 'Tacos'), origin: L('Messico', 'Mexico', 'Mexico', 'Mexique', 'Mexiko', 'Mexico', 'Mexico', 'Meksyk', 'Mexic', 'Mexiko', 'Mexico') },
+  { id: 'food-curry', dish: L('Curry', 'Curry', 'Curry', 'Curry', 'Curry', 'Curry', 'Curry', 'Curry', 'Curry', 'Curry', 'Curry'), origin: L('India', 'India', 'India', 'Inde', 'Indien', 'India', 'India', 'Indie', 'India', 'Indien', 'India') },
+]
+
+food.forEach((f, i) => {
+  const others = food.filter((x) => x !== f).slice(0, 3)
+  addPack(f.id, f.dish, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Origine di', 'Origin of', 'Origen de', 'Origine de', 'Herkunft von', 'Origem de', 'Herkomst van', 'Pochodzenie', 'Originea', 'Ursprung for', 'Origen de'][li]} ${f.dish[li]}?`)), opt4(f.origin, others.map((o) => o.origin), i), ansIdx(f.origin, others.map((o) => o.origin), i), f.origin),
+    200: tf(prompt(LOCALES.map((_, li) => `${f.dish[li]} - ${f.origin[li]}`)), true, f.origin),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Piatto tipico di', 'Dish of', 'Plato de', 'Plat de', 'Gericht aus', 'Prato de', 'Gerecht uit', 'Danie z', 'Fel din', 'Ratt fran', 'Plat de'][li]} ${f.origin[li]}?`)), opt4(f.dish, others.map((o) => o.dish), i + 1), ansIdx(f.dish, others.map((o) => o.dish), i + 1), f.dish),
+    400: open(prompt(LOCALES.map((_, li) => `${['Paese di', 'Country of', 'Pais de', 'Pays de', 'Land von', 'Pais de', 'Land van', 'Kraj', 'Tara', 'Land for', 'Pais de'][li]} ${f.dish[li]}`)), f.origin, f.origin),
+    500: mul(prompt(LOCALES.map((_, li) => ['Dieta mediterranea UNESCO?', 'Mediterranean diet UNESCO?', 'Dieta mediterranea UNESCO?', 'Regime mediterraneen UNESCO?', 'Mittelmeer-Diat UNESCO?', 'Dieta mediterranea UNESCO?', 'Mediterraan dieet UNESCO?', 'Dieta srodziemnomorska UNESCO?', 'Dieta mediteraneana UNESCO?', 'Medelhavsdieten UNESCO?', 'Dieta mediterrania UNESCO?'][li])), [L('Si','Yes','Si','Oui','Ja','Sim','Ja','Tak','Da','Ja','Si'), L('No','No','No','Non','Nein','Nao','Nee','Nie','Nu','Nej','No'), L('Solo IT','IT only','Solo ES','FR seule','Nur DE','So PT','Alleen NL','Tylko PL','Doar RO','Bara SE','Nomes CA'), L('2100','2100','2100','2100','2100','2100','2100','2100','2100','2100','2100')], 0, L(...LOCALES.map(() => '2010'))),
   })
 })
 
-literature.forEach((lit, i) => {
-  addPack(`lit-${i}`, L(
-    `Letteratura ${i + 1}`, `Literature ${i + 1}`, `Literatura ${i + 1}`, `Litterature ${i + 1}`, `Literatur ${i + 1}`,
-    `Literatura ${i + 1}`, `Literatuur ${i + 1}`, `Literatura ${i + 1}`, `Literatura ${i + 1}`, `Litteratur ${i + 1}`, `Literatura ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Autore di', 'Author of', 'Autor de', 'Auteur de', 'Autor von', 'Autor de', 'Auteur van', 'Autor', 'Autorul', 'Forfattare till', 'Autor de'][li] + ` ${lit.work[li]}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(lit.author, literature.filter((x) => x !== lit).slice(0, 3).map((x) => x.author), i).arranged[oi]))),
-      rotateOpts(lit.author, literature.filter((x) => x !== lit).slice(0, 3).map((x) => x.author), i).answerIdx,
-      L(...LOCALES.map(() => lit.author)),
-      src,
-    ),
-    200: tf(L(...LOCALES.map((_, li) => `${lit.work[li]} - ${lit.author}`)), true, L(...LOCALES.map(() => lit.author)), src),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Opera di', 'Work by', 'Obra de', 'Oeuvre de', 'Werk von', 'Obra de', 'Werk van', 'Dzielo', 'Opera lui', 'Verk av', 'Obra de'][li] + ` ${lit.author}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map((_, li) => rotateOpts(lit.work[li], literature.filter((x) => x !== lit).slice(0, 3).map((x) => x.work[li]), i + 1).arranged[oi]))),
-      rotateOpts(lit.work[0], literature.filter((x) => x !== lit).slice(0, 3).map((x) => x.work[0]), i + 1).answerIdx,
-      lit.work,
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Autore di', 'Author of', 'Autor de', 'Auteur de', 'Autor von', 'Autor de', 'Auteur van', 'Autor', 'Autorul', 'Forfattare', 'Autor de'][li] + ` ${lit.work[li]}`)),
-      L(...LOCALES.map(() => lit.author)),
-      L(...LOCALES.map(() => lit.author)),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Nobel per la letteratura esiste dal 1901?', 'Nobel Prize in Literature since 1901?', 'Nobel de Literatura desde 1901?', 'Nobel de litterature depuis 1901?', 'Literatur-Nobelpreis seit 1901?', 'Nobel de Literatura desde 1901?', 'Nobel Literatuur sinds 1901?', 'Nobel w literaturze od 1901?', 'Nobel pentru literatura din 1901?', 'Nobel i litteratur sedan 1901?', 'Nobel de Literatura des del 1901?'][li])),
-      [
-        L('Si', 'Yes', 'Si', 'Oui', 'Ja', 'Sim', 'Ja', 'Tak', 'Da', 'Ja', 'Si'),
-        L('No', 'No', 'No', 'Non', 'Nein', 'Nao', 'Nee', 'Nie', 'Nu', 'Nej', 'No'),
-        L('1950', '1950', '1950', '1950', '1950', '1950', '1950', '1950', '1950', '1950', '1950'),
-        L('1800', '1800', '1800', '1800', '1800', '1800', '1800', '1800', '1800', '1800', '1800'),
-      ],
-      0,
-      L(...LOCALES.map(() => '1901')),
-      src,
-    ),
+const animals = [
+  { id: 'bio-lion', name: L('Leone', 'Lion', 'Leon', 'Lion', 'Lowe', 'Leao', 'Leeuw', 'Lew', 'Leu', 'Lejon', 'Lleo'), klass: L('mammifero', 'mammal', 'mamifero', 'mammifere', 'Saugtier', 'mamifero', 'zoogdier', 'ssak', 'mamifer', 'daggdjur', 'mamifer') },
+  { id: 'bio-eagle', name: L('Aquila', 'Eagle', 'Aguila', 'Aigle', 'Adler', 'Aguia', 'Adelaar', 'Orzel', 'Vultur', 'Orn', 'Aguila'), klass: L('uccello', 'bird', 'ave', 'oiseau', 'Vogel', 'ave', 'vogel', 'ptak', 'pasare', 'fagel', 'ocell') },
+  { id: 'bio-shark', name: L('Squalo', 'Shark', 'Tiburon', 'Requin', 'Hai', 'Tubarao', 'Haai', 'Rekin', 'Rechin', 'Haj', 'Tauro'), klass: L('pesce', 'fish', 'pez', 'poisson', 'Fisch', 'peixe', 'vis', 'ryba', 'peste', 'fisk', 'peix') },
+  { id: 'bio-frog', name: L('Rana', 'Frog', 'Rana', 'Grenouille', 'Frosch', 'Ra', 'Kikker', 'Zaba', 'Broasca', 'Groda', 'Granota'), klass: L('anfibio', 'amphibian', 'anfibio', 'amphibien', 'Amphibie', 'anfibio', 'amfibie', 'plaz', 'amfibian', 'groddjur', 'amfibi') },
+  { id: 'bio-snake', name: L('Serpente', 'Snake', 'Serpiente', 'Serpent', 'Schlange', 'Cobra', 'Slang', 'Waz', 'Sarpe', 'Orm', 'Serp'), klass: L('rettile', 'reptile', 'reptil', 'reptile', 'Reptil', 'reptil', 'reptiel', 'gad', 'reptila', 'kraldjur', 'reptil') },
+  { id: 'bio-bee', name: L('Ape', 'Bee', 'Abeja', 'Abeille', 'Biene', 'Abelha', 'Bij', 'Pszczola', 'Albina', 'Bi', 'Abella'), klass: L('insetto', 'insect', 'insecto', 'insecte', 'Insekt', 'inseto', 'insect', 'owad', 'insecta', 'insekt', 'insecte') },
+]
+
+animals.forEach((a, i) => {
+  const others = animals.filter((x) => x !== a).slice(0, 3)
+  addPack(a.id, a.name, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Classe di', 'Class of', 'Clase de', 'Classe de', 'Klasse von', 'Classe de', 'Klasse van', 'Gromada', 'Clasa', 'Klass for', 'Classe de'][li]} ${a.name[li]}?`)), opt4(a.klass, others.map((o) => o.klass), i), ansIdx(a.klass, others.map((o) => o.klass), i), a.klass),
+    200: tf(prompt(LOCALES.map((_, li) => `${a.name[li]}: ${a.klass[li]}`)), true, a.klass),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Quale e un', 'Which is a', 'Cual es un', 'Lequel est un', 'Welches ist ein', 'Qual e um', 'Welk is een', 'Ktore to', 'Care e un', 'Vilket ar ett', 'Quin es un'][li]} ${a.klass[li]}?`)), opt4(a.name, others.map((o) => o.name), i + 1), ansIdx(a.name, others.map((o) => o.name), i + 1), a.name),
+    400: open(prompt(LOCALES.map((_, li) => `${['Classe di', 'Class of', 'Clase de', 'Classe de', 'Klasse von', 'Classe de', 'Klasse van', 'Gromada', 'Clasa', 'Klass for', 'Classe de'][li]} ${a.name[li]}`)), a.klass, a.klass),
+    500: mul(prompt(LOCALES.map((_, li) => ['Cuori di un polpo?', 'Octopus hearts?', 'Corazones de un pulpo?', 'Coeurs d\'une pieuvre?', 'Herzen eines Oktopus?', 'Coracoes de um polvo?', 'Harten van een octopus?', 'Serca osmiornicy?', 'Inimi de caracatita?', 'Blackfiskens hjartan?', 'Cors d\'un pop?'][li])), [L('3','3','3','3','3','3','3','3','3','3','3'), L('1','1','1','1','1','1','1','1','1','1','1'), L('5','5','5','5','5','5','5','5','5','5','5'), L('8','8','8','8','8','8','8','8','8','8','8')], 0, L(...LOCALES.map(() => '3'))),
   })
 })
+
+const math = [
+  { id: 'math-times', q: L('7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?', '7 x 8 = ?'), a: '56', wrong: ['54', '63', '48'] },
+  { id: 'math-right', q: L('Gradi angolo retto?', 'Degrees in a right angle?', 'Grados angulo recto?', 'Degres angle droit?', 'Grad rechter Winkel?', 'Graus angulo reto?', 'Graden rechte hoek?', 'Stopnie kata prostego?', 'Grade unghi drept?', 'Grader rat vinkel?', 'Graus angle recte?'), a: '90', wrong: ['45', '180', '60'] },
+  { id: 'math-sqrt', q: L('Radice di 81?', 'Square root of 81?', 'Raiz de 81?', 'Racine de 81?', 'Wurzel aus 81?', 'Raiz de 81?', 'Wortel van 81?', 'Pierwiastek z 81?', 'Radacina lui 81?', 'Roten ur 81?', 'Arrel de 81?'), a: '9', wrong: ['8', '7', '18'] },
+  { id: 'math-pi', q: L('Pi circa?', 'Pi approx?', 'Pi aprox?', 'Pi environ?', 'Pi ungefaehr?', 'Pi aprox?', 'Pi ongeveer?', 'Pi okolo?', 'Pi aprox?', 'Pi ungefar?', 'Pi aprox?'), a: '3.14', wrong: ['2.72', '1.62', '4.20'] },
+  { id: 'math-hex', q: L('Lati di un esagono?', 'Sides of a hexagon?', 'Lados de un hexagono?', 'Cotes d\'un hexagone?', 'Seiten eines Sechsecks?', 'Lados de um hexagono?', 'Zijden van een zeshoek?', 'Boki szesciokata?', 'Laturi hexagon?', 'Sidor pa hexagon?', 'Costats d\'un hexagon?'), a: '6', wrong: ['5', '8', '4'] },
+  { id: 'math-prime', q: L('Quale e primo?', 'Which is prime?', 'Cual es primo?', 'Lequel est premier?', 'Welche ist prim?', 'Qual e primo?', 'Welk is priem?', 'Ktora jest pierwsza?', 'Care e prim?', 'Vilket ar primtal?', 'Quin es primer?'), a: '17', wrong: ['15', '21', '27'] },
+]
 
 math.forEach((m, i) => {
-  const opts = [m.a, ...m.wrong]
-  addPack(`math-${i}`, L(
-    `Matematica ${i + 1}`, `Math ${i + 1}`, `Matematicas ${i + 1}`, `Maths ${i + 1}`, `Mathe ${i + 1}`,
-    `Matematica ${i + 1}`, `Wiskunde ${i + 1}`, `Matematyka ${i + 1}`, `Matematica ${i + 1}`, `Matte ${i + 1}`, `Matematiques ${i + 1}`,
-  ), {
-    100: mul(m.q, [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(m.a, m.wrong, i).arranged[oi]))), rotateOpts(m.a, m.wrong, i).answerIdx, L(...LOCALES.map(() => m.a)), src),
-    200: tf(L(...LOCALES.map((_, li) => `${m.q[li]} -> ${m.a}`)), true, L(...LOCALES.map(() => m.a)), src),
-    300: mul(m.q, [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(m.a, m.wrong, i + 2).arranged[oi]))), rotateOpts(m.a, m.wrong, i + 2).answerIdx, L(...LOCALES.map(() => m.a)), src),
-    400: open(m.q, L(...LOCALES.map(() => m.a)), L(...LOCALES.map(() => m.a)), src),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Quanti lati ha un esagono?', 'How many sides does a hexagon have?', 'Cuantos lados tiene un hexagono?', 'Combien de cotes a un hexagone?', 'Wie viele Seiten hat ein Sechseck?', 'Quantos lados tem um hexagono?', 'Hoeveel zijden heeft een zeshoek?', 'Ile bokow ma szesciokat?', 'Cate laturi are un hexagon?', 'Hur manga sidor har en hexagon?', 'Quants costats te un hexagon?'][li])),
-      [
-        L('6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6'),
-        L('5', '5', '5', '5', '5', '5', '5', '5', '5', '5', '5'),
-        L('8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8'),
-        L('4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4'),
-      ],
-      0,
-      L(...LOCALES.map(() => '6')),
-      src,
-    ),
+  addPack(m.id, prompt(LOCALES.map((_, li) => ['Matematica', 'Math', 'Matematicas', 'Maths', 'Mathe', 'Matematica', 'Wiskunde', 'Matematyka', 'Matematica', 'Matte', 'Matematiques'][li] + ` · ${m.a}`)), {
+    100: mul(m.q, opt4(m.a, m.wrong, i), ansIdx(m.a, m.wrong, i), L(...LOCALES.map(() => m.a))),
+    200: tf(prompt(LOCALES.map((_, li) => `${m.q[li]} -> ${m.a}`)), true, L(...LOCALES.map(() => m.a))),
+    300: mul(m.q, opt4(m.a, m.wrong, i + 2), ansIdx(m.a, m.wrong, i + 2), L(...LOCALES.map(() => m.a))),
+    400: open(m.q, L(...LOCALES.map(() => m.a)), L(...LOCALES.map(() => m.a))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Zero e pari?', 'Is zero even?', 'Cero es par?', 'Zero est pair?', 'Ist Null gerade?', 'Zero e par?', 'Is nul even?', 'Czy zero jest parzyste?', 'Zero e par?', 'Ar noll jamnt?', 'Zero es parell?'][li])), [L('Si','Yes','Si','Oui','Ja','Sim','Ja','Tak','Da','Ja','Si'), L('No','No','No','Non','Nein','Nao','Nee','Nie','Nu','Nej','No'), L('Solo dispari','Odd only','Solo impar','Impair seul','Nur ungerade','So impar','Alleen oneven','Tylko nieparzyste','Doar impar','Bara udda','Nomes senar'), L('Non definito','Undefined','No definido','Non defini','Undefiniert','Indefinido','Ongedefinieerd','Niezdefiniowane','Nedefinit','Odefinierat','Indefinit')], 0, L(...LOCALES.map(() => '0'))),
   })
 })
 
-films.forEach((f, i) => {
-  addPack(`film-${i}`, L(
-    `Cinema ${i + 1}`, `Film ${i + 1}`, `Cine ${i + 1}`, `Cinema ${i + 1}`, `Film ${i + 1}`,
-    `Cinema ${i + 1}`, `Film ${i + 1}`, `Film ${i + 1}`, `Film ${i + 1}`, `Film ${i + 1}`, `Cinema ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Regista di', 'Director of', 'Director de', 'Realisateur de', 'Regisseur von', 'Realizador de', 'Regisseur van', 'Rezyser', 'Regizorul lui', 'Regissor till', 'Director de'][li] + ` ${f.title}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(f.director, films.filter((x) => x !== f).slice(0, 3).map((x) => x.director), i).arranged[oi]))),
-      rotateOpts(f.director, films.filter((x) => x !== f).slice(0, 3).map((x) => x.director), i).answerIdx,
-      L(...LOCALES.map(() => f.director)),
-      src,
-    ),
-    200: tf(L(...LOCALES.map(() => `${f.title} (${f.year})`)), true, L(...LOCALES.map(() => f.year)), src),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Anno di', 'Year of', 'Ano de', 'Annee de', 'Jahr von', 'Ano de', 'Jaar van', 'Rok', 'Anul', 'Ar for', 'Any de'][li] + ` ${f.title}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(f.year, films.filter((x) => x !== f).slice(0, 3).map((x) => x.year), i).arranged[oi]))),
-      rotateOpts(f.year, films.filter((x) => x !== f).slice(0, 3).map((x) => x.year), i).answerIdx,
-      L(...LOCALES.map(() => f.year)),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Regista di', 'Director of', 'Director de', 'Realisateur de', 'Regisseur von', 'Realizador de', 'Regisseur van', 'Rezyser', 'Regizor', 'Regissor', 'Director de'][li] + ` ${f.title}`)),
-      L(...LOCALES.map(() => f.director)),
-      L(...LOCALES.map(() => f.director)),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Primo festival di Cannes: circa 1946?', 'First Cannes festival around 1946?', 'Primer festival de Cannes ~1946?', 'Premier festival de Cannes ~1946?', 'Erstes Cannes-Festival ~1946?', 'Primeiro festival de Cannes ~1946?', 'Eerste Cannes-festival ~1946?', 'Pierwszy festiwal w Cannes ~1946?', 'Primul festival de la Cannes ~1946?', 'Forsta Cannes-festivalen ~1946?', 'Primer festival de Canes ~1946?'][li])),
-      [
-        L('Si', 'Yes', 'Si', 'Oui', 'Ja', 'Sim', 'Ja', 'Tak', 'Da', 'Ja', 'Si'),
-        L('No', 'No', 'No', 'Non', 'Nein', 'Nao', 'Nee', 'Nie', 'Nu', 'Nej', 'No'),
-        L('1900', '1900', '1900', '1900', '1900', '1900', '1900', '1900', '1900', '1900', '1900'),
-        L('2000', '2000', '2000', '2000', '2000', '2000', '2000', '2000', '2000', '2000', '2000'),
-      ],
-      0,
-      L(...LOCALES.map(() => '1946')),
-      src,
-    ),
-  })
-})
+const music = [
+  { id: 'mu-beatles', artist: 'The Beatles', work: 'Abbey Road', name: L('The Beatles', 'The Beatles', 'The Beatles', 'The Beatles', 'The Beatles', 'The Beatles', 'The Beatles', 'The Beatles', 'The Beatles', 'The Beatles', 'The Beatles') },
+  { id: 'mu-mozart', artist: 'Mozart', work: 'Requiem', name: L('Mozart', 'Mozart', 'Mozart', 'Mozart', 'Mozart', 'Mozart', 'Mozart', 'Mozart', 'Mozart', 'Mozart', 'Mozart') },
+  { id: 'mu-beethoven', artist: 'Beethoven', work: 'Nona', name: L('Beethoven', 'Beethoven', 'Beethoven', 'Beethoven', 'Beethoven', 'Beethoven', 'Beethoven', 'Beethoven', 'Beethoven', 'Beethoven', 'Beethoven') },
+  { id: 'mu-queen', artist: 'Queen', work: 'Bohemian Rhapsody', name: L('Queen', 'Queen', 'Queen', 'Queen', 'Queen', 'Queen', 'Queen', 'Queen', 'Queen', 'Queen', 'Queen') },
+  { id: 'mu-miles', artist: 'Miles Davis', work: 'Kind of Blue', name: L('Miles Davis', 'Miles Davis', 'Miles Davis', 'Miles Davis', 'Miles Davis', 'Miles Davis', 'Miles Davis', 'Miles Davis', 'Miles Davis', 'Miles Davis', 'Miles Davis') },
+  { id: 'mu-bach', artist: 'Bach', work: 'Goldberg Variations', name: L('Bach', 'Bach', 'Bach', 'Bach', 'Bach', 'Bach', 'Bach', 'Bach', 'Bach', 'Bach', 'Bach') },
+]
 
 music.forEach((mu, i) => {
-  addPack(`music-${i}`, L(
-    `Musica ${i + 1}`, `Music ${i + 1}`, `Musica ${i + 1}`, `Musique ${i + 1}`, `Musik ${i + 1}`,
-    `Musica ${i + 1}`, `Muziek ${i + 1}`, `Muzyka ${i + 1}`, `Muzica ${i + 1}`, `Musik ${i + 1}`, `Musica ${i + 1}`,
-  ), {
-    100: mul(
-      L(...LOCALES.map((_, li) => ['Chi e legato a', 'Who is linked to', 'Quien esta ligado a', 'Qui est lie a', 'Wer ist verbunden mit', 'Quem esta ligado a', 'Wie hoort bij', 'Kto jest zwiazany z', 'Cine e legat de', 'Vem kopplas till', 'Qui esta lligat a'][li] + ` ${mu.work}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(mu.artist, music.filter((x) => x !== mu).slice(0, 3).map((x) => x.artist), i).arranged[oi]))),
-      rotateOpts(mu.artist, music.filter((x) => x !== mu).slice(0, 3).map((x) => x.artist), i).answerIdx,
-      L(...LOCALES.map(() => mu.artist)),
-      src,
-    ),
-    200: tf(L(...LOCALES.map(() => `${mu.artist} - ${mu.work}`)), true, L(...LOCALES.map(() => mu.artist)), src),
-    300: mul(
-      L(...LOCALES.map((_, li) => ['Opera/album legato a', 'Work/album linked to', 'Obra/album ligado a', 'Oeuvre/album lie a', 'Werk/Album von', 'Obra/album ligado a', 'Werk/album van', 'Dzielo/album', 'Opera/album', 'Verk/album', 'Obra/album de'][li] + ` ${mu.artist}?`)),
-      [0, 1, 2, 3].map((oi) => L(...LOCALES.map(() => rotateOpts(mu.work, music.filter((x) => x !== mu).slice(0, 3).map((x) => x.work), i + 1).arranged[oi]))),
-      rotateOpts(mu.work, music.filter((x) => x !== mu).slice(0, 3).map((x) => x.work), i + 1).answerIdx,
-      L(...LOCALES.map(() => mu.work)),
-      src,
-    ),
-    400: open(
-      L(...LOCALES.map((_, li) => ['Artista di', 'Artist of', 'Artista de', 'Artiste de', 'Kunstler von', 'Artista de', 'Artiest van', 'Artysta', 'Artistul', 'Artist bakom', 'Artista de'][li] + ` ${mu.work}`)),
-      L(...LOCALES.map(() => mu.artist)),
-      L(...LOCALES.map(() => mu.artist)),
-      src,
-    ),
-    500: mul(
-      L(...LOCALES.map((_, li) => ['Quante corde ha tipicamente una chitarra standard?', 'How many strings on a standard guitar?', 'Cuantas cuerdas tiene una guitarra estandar?', 'Combien de cordes une guitare standard?', 'Wie viele Saiten hat eine Standardgitarre?', 'Quantas cordas tem um violao padrao?', 'Hoeveel snaren heeft een standaardgitaar?', 'Ile strun ma standardowa gitara?', 'Cate corzi are o chitara standard?', 'Hur manga strangar har en standardgitarr?', 'Quantes cordes te una guitarra estandard?'][li])),
-      [
-        L('6', '6', '6', '6', '6', '6', '6', '6', '6', '6', '6'),
-        L('4', '4', '4', '4', '4', '4', '4', '4', '4', '4', '4'),
-        L('8', '8', '8', '8', '8', '8', '8', '8', '8', '8', '8'),
-        L('12', '12', '12', '12', '12', '12', '12', '12', '12', '12', '12'),
-      ],
-      0,
-      L(...LOCALES.map(() => '6')),
-      src,
-    ),
+  const others = music.filter((x) => x !== mu).slice(0, 3)
+  addPack(mu.id, mu.name, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Chi:', 'Who:', 'Quien:', 'Qui:', 'Wer:', 'Quem:', 'Wie:', 'Kto:', 'Cine:', 'Vem:', 'Qui:'][li]} ${mu.work}?`)), opt4(mu.artist, others.map((o) => o.artist), i), ansIdx(mu.artist, others.map((o) => o.artist), i), L(...LOCALES.map(() => mu.artist))),
+    200: tf(prompt(LOCALES.map(() => `${mu.artist} - ${mu.work}`)), true, L(...LOCALES.map(() => mu.artist))),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Opera di', 'Work by', 'Obra de', 'Oeuvre de', 'Werk von', 'Obra de', 'Werk van', 'Dzielo', 'Opera', 'Verk av', 'Obra de'][li]} ${mu.artist}?`)), opt4(mu.work, others.map((o) => o.work), i + 1), ansIdx(mu.work, others.map((o) => o.work), i + 1), L(...LOCALES.map(() => mu.work))),
+    400: open(prompt(LOCALES.map((_, li) => `${['Artista di', 'Artist of', 'Artista de', 'Artiste de', 'Kunstler von', 'Artista de', 'Artiest van', 'Artysta', 'Artistul', 'Artist bakom', 'Artista de'][li]} ${mu.work}`)), L(...LOCALES.map(() => mu.artist)), L(...LOCALES.map(() => mu.artist))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Corde chitarra standard?', 'Standard guitar strings?', 'Cuerdas guitarra estandar?', 'Cordes guitare standard?', 'Saiten Standardgitarre?', 'Cordas violao padrao?', 'Snaren standaardgitaar?', 'Struny gitary?', 'Corzi chitara?', 'Strangar gitarr?', 'Cordes guitarra?'][li])), [L('6','6','6','6','6','6','6','6','6','6','6'), L('4','4','4','4','4','4','4','4','4','4','4'), L('8','8','8','8','8','8','8','8','8','8','8'), L('12','12','12','12','12','12','12','12','12','12','12')], 0, L(...LOCALES.map(() => '6'))),
   })
+})
+
+const films = [
+  { id: 'film-titanic', title: 'Titanic', year: '1997', director: 'James Cameron' },
+  { id: 'film-godfather', title: 'The Godfather', year: '1972', director: 'Francis Ford Coppola' },
+  { id: 'film-inception', title: 'Inception', year: '2010', director: 'Christopher Nolan' },
+  { id: 'film-spirited', title: 'Spirited Away', year: '2001', director: 'Hayao Miyazaki' },
+  { id: 'film-casablanca', title: 'Casablanca', year: '1942', director: 'Michael Curtiz' },
+  { id: 'film-matrix', title: 'The Matrix', year: '1999', director: 'Wachowski' },
+]
+
+films.forEach((f, i) => {
+  const others = films.filter((x) => x !== f).slice(0, 3)
+  const name = L(...LOCALES.map(() => f.title))
+  addPack(f.id, name, {
+    100: mul(prompt(LOCALES.map((_, li) => `${['Regista di', 'Director of', 'Director de', 'Realisateur de', 'Regisseur von', 'Realizador de', 'Regisseur van', 'Rezyser', 'Regizor', 'Regissor till', 'Director de'][li]} ${f.title}?`)), opt4(f.director, others.map((o) => o.director), i), ansIdx(f.director, others.map((o) => o.director), i), L(...LOCALES.map(() => f.director))),
+    200: tf(prompt(LOCALES.map(() => `${f.title} (${f.year})`)), true, L(...LOCALES.map(() => f.year))),
+    300: mul(prompt(LOCALES.map((_, li) => `${['Anno di', 'Year of', 'Ano de', 'Annee de', 'Jahr von', 'Ano de', 'Jaar van', 'Rok', 'Anul', 'Ar for', 'Any de'][li]} ${f.title}?`)), opt4(f.year, others.map((o) => o.year), i), ansIdx(f.year, others.map((o) => o.year), i), L(...LOCALES.map(() => f.year))),
+    400: open(prompt(LOCALES.map((_, li) => `${['Regista di', 'Director of', 'Director de', 'Realisateur de', 'Regisseur von', 'Realizador de', 'Regisseur van', 'Rezyser', 'Regizor', 'Regissor', 'Director de'][li]} ${f.title}`)), L(...LOCALES.map(() => f.director)), L(...LOCALES.map(() => f.director))),
+    500: mul(prompt(LOCALES.map((_, li) => ['Primo Cannes ~1946?', 'First Cannes ~1946?', 'Primer Cannes ~1946?', 'Premier Cannes ~1946?', 'Erstes Cannes ~1946?', 'Primeiro Cannes ~1946?', 'Eerste Cannes ~1946?', 'Pierwszy Cannes ~1946?', 'Primul Cannes ~1946?', 'Forsta Cannes ~1946?', 'Primer Canes ~1946?'][li])), [L('Si','Yes','Si','Oui','Ja','Sim','Ja','Tak','Da','Ja','Si'), L('No','No','No','Non','Nein','Nao','Nee','Nie','Nu','Nej','No'), L('1900','1900','1900','1900','1900','1900','1900','1900','1900','1900','1900'), L('2000','2000','2000','2000','2000','2000','2000','2000','2000','2000','2000')], 0, L(...LOCALES.map(() => '1946'))),
+  })
+})
+
+// Extra unique topic packs (inventors, landmarks, science misc)
+const extras = [
+  { id: 'inv-marconi', name: L('Marconi e la radio', 'Marconi and radio', 'Marconi y la radio', 'Marconi et la radio', 'Marconi und Radio', 'Marconi e o radio', 'Marconi en radio', 'Marconi i radio', 'Marconi si radio', 'Marconi och radio', 'Marconi i la radio'), who: 'Marconi', what: L('radio', 'radio', 'radio', 'radio', 'Radio', 'radio', 'radio', 'radio', 'radio', 'radio', 'radio') },
+  { id: 'inv-bell', name: L('Bell e il telefono', 'Bell and telephone', 'Bell y el telefono', 'Bell et le telephone', 'Bell und Telefon', 'Bell e o telefone', 'Bell en telefoon', 'Bell i telefon', 'Bell si telefon', 'Bell och telefon', 'Bell i el telefon'), who: 'Bell', what: L('telefono', 'telephone', 'telefono', 'telephone', 'Telefon', 'telefone', 'telefoon', 'telefon', 'telefon', 'telefon', 'telefon') },
+  { id: 'inv-edison', name: L('Edison e la lampadina', 'Edison and light bulb', 'Edison y la bombilla', 'Edison et l\'ampoule', 'Edison und Gluhbirne', 'Edison e a lampada', 'Edison en gloeilamp', 'Edison i zarowka', 'Edison si becul', 'Edison och glodlampa', 'Edison i la bombeta'), who: 'Edison', what: L('lampadina', 'light bulb', 'bombilla', 'ampoule', 'Gluhbirne', 'lampada', 'gloeilamp', 'zarowka', 'bec', 'glodlampa', 'bombeta') },
+  { id: 'lm-eiffel', name: L('Torre Eiffel', 'Eiffel Tower', 'Torre Eiffel', 'Tour Eiffel', 'Eiffelturm', 'Torre Eiffel', 'Eiffeltoren', 'Wieza Eiffla', 'Turnul Eiffel', 'Eiffeltornet', 'Torre Eiffel'), city: L('Parigi', 'Paris', 'Paris', 'Paris', 'Paris', 'Paris', 'Parijs', 'Paryz', 'Paris', 'Paris', 'Paris') },
+  { id: 'lm-colosseo', name: L('Colosseo', 'Colosseum', 'Coliseo', 'Colisee', 'Kolosseum', 'Coliseu', 'Colosseum', 'Koloseum', 'Colosseum', 'Colosseum', 'Colosseu'), city: L('Roma', 'Rome', 'Roma', 'Rome', 'Rom', 'Roma', 'Rome', 'Rzym', 'Roma', 'Rom', 'Roma') },
+  { id: 'lm-statue', name: L('Statua della Liberta', 'Statue of Liberty', 'Estatua de la Libertad', 'Statue de la Liberte', 'Freiheitsstatue', 'Estatua da Liberdade', 'Vrijheidsbeeld', 'Statua Wolnosci', 'Statuia Libertatii', 'Frihetsgudinnan', 'Estatua de la Llibertat'), city: L('New York', 'New York', 'Nueva York', 'New York', 'New York', 'Nova Iorque', 'New York', 'Nowy Jork', 'New York', 'New York', 'Nova York') },
+  { id: 'sci-dna', name: L('DNA', 'DNA', 'ADN', 'ADN', 'DNA', 'ADN', 'DNA', 'DNA', 'ADN', 'DNA', 'ADN'), fact: L('informazione genetica', 'genetic information', 'informacion genetica', 'information genetique', 'genetische Information', 'informacao genetica', 'genetische informatie', 'informacja genetyczna', 'informatie genetica', 'genetisk information', 'informacio genetica') },
+  { id: 'sci-photo', name: L('Fotosintesi', 'Photosynthesis', 'Fotosintesis', 'Photosynthese', 'Photosynthese', 'Fotossintese', 'Fotosynthese', 'Fotosynteza', 'Fotosinteza', 'Fotosyntes', 'Fotosintesi'), fact: L('piante e luce', 'plants and light', 'plantas y luz', 'plantes et lumiere', 'Pflanzen und Licht', 'plantas e luz', 'planten en licht', 'rosliny i swiatlo', 'plante si lumina', 'vaxter och ljus', 'plantes i llum') },
+  { id: 'sci-gravity', name: L('Gravita', 'Gravity', 'Gravedad', 'Gravite', 'Schwerkraft', 'Gravidade', 'Zwaartekracht', 'Grawitacja', 'Gravitatie', 'Gravitation', 'Gravetat'), fact: L('attrazione di massa', 'mass attraction', 'atraccion de masa', 'attraction de masse', 'Massenanziehung', 'atracao de massa', 'massa-aantrekking', 'przyciąganie masy', 'atractie de masa', 'massattraktion', 'atraccio de massa') },
+  { id: 'sci-atom', name: L('Atomo', 'Atom', 'Atom', 'Atome', 'Atom', 'Atomo', 'Atoom', 'Atom', 'Atom', 'Atom', 'Atom'), fact: L('unita della materia', 'unit of matter', 'unidad de materia', 'unite de matiere', 'Baustein der Materie', 'unidade da materia', 'bouwsteen van materie', 'jednostka materii', 'unitate a materiei', 'materiens enhet', 'unitat de materia') },
+]
+
+extras.forEach((ex, i) => {
+  if (ex.who) {
+    addPack(ex.id, ex.name, {
+      100: mul(prompt(LOCALES.map((_, li) => `${['Chi legato a', 'Who linked to', 'Quien ligado a', 'Qui lie a', 'Wer verbunden mit', 'Quem ligado a', 'Wie verbonden met', 'Kto zwiazany z', 'Cine legat de', 'Vem kopplad till', 'Qui lligat a'][li]} ${ex.what[li]}?`)), opt4(ex.who, ['Newton', 'Einstein', 'Galileo'], i), ansIdx(ex.who, ['Newton', 'Einstein', 'Galileo'], i), L(...LOCALES.map(() => ex.who))),
+      200: tf(prompt(LOCALES.map((_, li) => `${ex.who} / ${ex.what[li]}`)), true, ex.what),
+      300: mul(prompt(LOCALES.map((_, li) => `${['Cosa associ a', 'Associate with', 'Asocias a', 'Associes a', 'Verbindest mit', 'Associas a', 'Associeer met', 'Kojarzysz z', 'Asociezi cu', 'Kopplar till', 'Associes a'][li]} ${ex.who}?`)), opt4(ex.what, extras.filter((x) => x.what && x !== ex).slice(0, 3).map((x) => x.what), i), ansIdx(ex.what, extras.filter((x) => x.what && x !== ex).slice(0, 3).map((x) => x.what), i), ex.what),
+      400: open(prompt(LOCALES.map((_, li) => `${['Nome per', 'Name for', 'Nombre para', 'Nom pour', 'Name fur', 'Nome para', 'Naam voor', 'Imie dla', 'Nume pentru', 'Namn for', 'Nom per'][li]} ${ex.what[li]}`)), L(...LOCALES.map(() => ex.who)), L(...LOCALES.map(() => ex.who))),
+      500: mul(prompt(LOCALES.map((_, li) => ['XIX secolo: Edison?', '19th century: Edison?', 'Siglo XIX: Edison?', 'XIXe: Edison?', '19. Jh.: Edison?', 'Seculo XIX: Edison?', '19e eeuw: Edison?', 'XIX w.: Edison?', 'Secolul XIX: Edison?', '1800-talet: Edison?', 'Segle XIX: Edison?'][li])), [L('Si','Yes','Si','Oui','Ja','Sim','Ja','Tak','Da','Ja','Si'), L('No','No','No','Non','Nein','Nao','Nee','Nie','Nu','Nej','No'), L('XV','15th','XV','XVe','15.','XV','15e','XV','XV','1400-t','XV'), L('XXI','21st','XXI','XXIe','21.','XXI','21e','XXI','XXI','2000-t','XXI')], 0, L(...LOCALES.map(() => '1847'))),
+    })
+  } else if (ex.city) {
+    addPack(ex.id, ex.name, {
+      100: mul(prompt(LOCALES.map((_, li) => `${['Dove sta', 'Where is', 'Donde esta', 'Ou est', 'Wo steht', 'Onde fica', 'Waar staat', 'Gdzie jest', 'Unde e', 'Var finns', 'On es'][li]} ${ex.name[li]}?`)), opt4(ex.city, extras.filter((x) => x.city && x !== ex).slice(0, 3).map((x) => x.city), i), ansIdx(ex.city, extras.filter((x) => x.city && x !== ex).slice(0, 3).map((x) => x.city), i), ex.city),
+      200: tf(prompt(LOCALES.map((_, li) => `${ex.name[li]} - ${ex.city[li]}`)), true, ex.city),
+      300: mul(prompt(LOCALES.map((_, li) => `${['Monumento di', 'Landmark of', 'Monumento de', 'Monument de', 'Wahrzeichen von', 'Monumento de', 'Landmark van', 'Zabytek', 'Monument din', 'Landmarke i', 'Monument de'][li]} ${ex.city[li]}?`)), opt4(ex.name, extras.filter((x) => x.city && x !== ex).slice(0, 3).map((x) => x.name), i), ansIdx(ex.name, extras.filter((x) => x.city && x !== ex).slice(0, 3).map((x) => x.name), i), ex.name),
+      400: open(prompt(LOCALES.map((_, li) => `${['Citta di', 'City of', 'Ciudad de', 'Ville de', 'Stadt von', 'Cidade de', 'Stad van', 'Miasto', 'Orasul', 'Stad for', 'Ciutat de'][li]} ${ex.name[li]}`)), ex.city, ex.city),
+      500: mul(prompt(LOCALES.map((_, li) => ['7 meraviglie moderne esistono?', 'Modern 7 wonders exist?', 'Existen 7 maravillas modernas?', '7 merveilles modernes existent?', 'Gibt es 7 moderne Weltwunder?', 'Existem 7 maravilhas modernas?', 'Bestaan 7 moderne wonderen?', 'Istnieje 7 nowoczesnych cudow?', 'Exista 7 minuni moderne?', 'Finns 7 moderna under?', 'Existeixen 7 meravelles modernes?'][li])), [L('Si','Yes','Si','Oui','Ja','Sim','Ja','Tak','Da','Ja','Si'), L('No','No','No','Non','Nein','Nao','Nee','Nie','Nu','Nej','No'), L('Solo 3','Only 3','Solo 3','Seulement 3','Nur 3','So 3','Alleen 3','Tylko 3','Doar 3','Bara 3','Nomes 3'), L('100','100','100','100','100','100','100','100','100','100','100')], 0, L(...LOCALES.map(() => '2007'))),
+    })
+  } else {
+    addPack(ex.id, ex.name, {
+      100: mul(prompt(LOCALES.map((_, li) => `${ex.name[li]}: ${['riguarda?', 'about?', 'trata de?', 'concerne?', 'betrifft?', 'trata de?', 'gaat over?', 'dotyczy?', 'priveste?', 'handlar om?', 'tracta de?'][li]}`)), opt4(ex.fact, extras.filter((x) => x.fact && x !== ex).slice(0, 3).map((x) => x.fact), i), ansIdx(ex.fact, extras.filter((x) => x.fact && x !== ex).slice(0, 3).map((x) => x.fact), i), ex.fact),
+      200: tf(prompt(LOCALES.map((_, li) => `${ex.name[li]} - ${ex.fact[li]}`)), true, ex.fact),
+      300: mul(prompt(LOCALES.map((_, li) => `${['Tema legato a', 'Topic linked to', 'Tema ligado a', 'Theme lie a', 'Thema verbunden mit', 'Tema ligado a', 'Thema verbonden met', 'Temat zwiazany z', 'Tema legat de', 'Amne kopplat till', 'Tema lligat a'][li]} ${ex.fact[li]}?`)), opt4(ex.name, extras.filter((x) => x.fact && x !== ex).slice(0, 3).map((x) => x.name), i), ansIdx(ex.name, extras.filter((x) => x.fact && x !== ex).slice(0, 3).map((x) => x.name), i), ex.name),
+      400: open(prompt(LOCALES.map((_, li) => `${['Parola chiave di', 'Keyword for', 'Palabra clave de', 'Mot-cle de', 'Schusselwort fur', 'Palavra-chave de', 'Trefwoord voor', 'Slowo kluczowe', 'Cuvant cheie', 'Nyckelord for', 'Paraula clau de'][li]} ${ex.name[li]}`)), ex.fact, ex.fact),
+      500: mul(prompt(LOCALES.map((_, li) => ['Scienza: metodo sperimentale?', 'Science: experimental method?', 'Ciencia: metodo experimental?', 'Science: methode experimentale?', 'Wissenschaft: Experiment?', 'Ciencia: metodo experimental?', 'Wetenschap: experiment?', 'Nauka: metoda eksperymentalna?', 'Stiinta: metoda experimentala?', 'Vetenskap: experiment?', 'Ciencia: metode experimental?'][li])), [L('Si','Yes','Si','Oui','Ja','Sim','Ja','Tak','Da','Ja','Si'), L('No','No','No','Non','Nein','Nao','Nee','Nie','Nu','Nej','No'), L('Mai','Never','Nunca','Jamais','Nie','Nunca','Nooit','Nigdy','Niciodata','Aldrig','Mai'), L('Solo arte','Art only','Solo arte','Art seul','Nur Kunst','So arte','Alleen kunst','Tylko sztuka','Doar arta','Bara konst','Nomes art')], 0, L(...LOCALES.map(() => 'yes'))),
+    })
+  }
 })
 
 const packIds = Object.keys(packs)
-if (packIds.length < 8) throw new Error('need at least 8 packs')
+if (packIds.length < 8) throw new Error('need >= 8 packs')
 
-const themeNames = (n) => L(
-  `Set ${n}`, `Set ${n}`, `Set ${n}`, `Serie ${n}`, `Set ${n}`,
-  `Set ${n}`, `Set ${n}`, `Zestaw ${n}`, `Set ${n}`, `Set ${n}`, `Set ${n}`,
-)
+// Domain buckets so themes feel different
+const buckets = {
+  geo: packIds.filter((id) => id.startsWith('geo-') || id.startsWith('lm-')),
+  science: packIds.filter((id) => id.startsWith('el-') || id.startsWith('sci-') || id.startsWith('pl-') || id.startsWith('math-')),
+  culture: packIds.filter((id) => id.startsWith('art-') || id.startsWith('lit-') || id.startsWith('mu-') || id.startsWith('film-')),
+  life: packIds.filter((id) => id.startsWith('sp-') || id.startsWith('food-') || id.startsWith('bio-') || id.startsWith('inv-') || id.startsWith('hist-')),
+}
+
+const titleParts = {
+  it: { a: ['Serata', 'Quiz', 'Sfida', 'Torneo', 'Maratona', 'Battaglia', 'Duello', 'Arena', 'Club', 'Academy'], b: ['STEM', 'geografica', 'storica', 'artistica', 'sportiva', 'culinaria', 'letteraria', 'spaziale', 'pop', 'classica', 'mondiale', 'scientifica', 'cinefila', 'musicale', 'animalista', 'tech', 'olimpica', 'europea', 'asiatica', 'naturale'] },
+  en: { a: ['Night of', 'Quiz', 'Challenge', 'Tournament', 'Marathon', 'Battle', 'Duel', 'Arena', 'Club', 'Academy'], b: ['STEM', 'Geography', 'History', 'Art', 'Sports', 'Food', 'Literature', 'Space', 'Pop', 'Classics', 'World', 'Science', 'Cinema', 'Music', 'Animals', 'Tech', 'Olympics', 'Europe', 'Asia', 'Nature'] },
+  es: { a: ['Noche', 'Quiz', 'Desafio', 'Torneo', 'Maraton', 'Batalla', 'Duelo', 'Arena', 'Club', 'Academia'], b: ['STEM', 'geografica', 'historica', 'artistica', 'deportiva', 'culinaria', 'literaria', 'espacial', 'pop', 'clasica', 'mundial', 'cientifica', 'cinefila', 'musical', 'animal', 'tech', 'olimpica', 'europea', 'asiatica', 'natural'] },
+  fr: { a: ['Soiree', 'Quiz', 'Defi', 'Tournoi', 'Marathon', 'Bataille', 'Duel', 'Arena', 'Club', 'Academie'], b: ['STEM', 'geo', 'histoire', 'art', 'sport', 'cuisine', 'litterature', 'espace', 'pop', 'classique', 'monde', 'science', 'cinema', 'musique', 'animaux', 'tech', 'olympique', 'europe', 'asie', 'nature'] },
+  de: { a: ['Abend', 'Quiz', 'Challenge', 'Turnier', 'Marathon', 'Battle', 'Duell', 'Arena', 'Club', 'Academy'], b: ['STEM', 'Geo', 'Geschichte', 'Kunst', 'Sport', 'Kulinarik', 'Literatur', 'Weltraum', 'Pop', 'Klassik', 'Welt', 'Wissenschaft', 'Kino', 'Musik', 'Tiere', 'Tech', 'Olympia', 'Europa', 'Asien', 'Natur'] },
+  pt: { a: ['Noite', 'Quiz', 'Desafio', 'Torneio', 'Maratona', 'Batalha', 'Duelo', 'Arena', 'Clube', 'Academia'], b: ['STEM', 'geografica', 'historica', 'artistica', 'desportiva', 'culinaria', 'literaria', 'espacial', 'pop', 'classica', 'mundial', 'cientifica', 'cinefila', 'musical', 'animal', 'tech', 'olimpica', 'europeia', 'asiatica', 'natural'] },
+  nl: { a: ['Avond', 'Quiz', 'Challenge', 'Toernooi', 'Marathon', 'Battle', 'Duel', 'Arena', 'Club', 'Academy'], b: ['STEM', 'geo', 'geschiedenis', 'kunst', 'sport', 'culinair', 'literatuur', 'ruimte', 'pop', 'klassiek', 'wereld', 'wetenschap', 'film', 'muziek', 'dieren', 'tech', 'olympisch', 'Europa', 'Azie', 'natuur'] },
+  pl: { a: ['Wieczor', 'Quiz', 'Wyzwanie', 'Turniej', 'Maraton', 'Bitwa', 'Pojedynek', 'Arena', 'Klub', 'Akademia'], b: ['STEM', 'geo', 'historii', 'sztuki', 'sportu', 'kuchni', 'literatury', 'kosmosu', 'pop', 'klasyki', 'swiata', 'nauki', 'kina', 'muzyki', 'zwierzat', 'tech', 'olimpijski', 'Europy', 'Azji', 'natury'] },
+  ro: { a: ['Seara', 'Quiz', 'Provocare', 'Turneu', 'Maraton', 'Batalie', 'Duel', 'Arena', 'Club', 'Academie'], b: ['STEM', 'geo', 'istorie', 'arta', 'sport', 'culinar', 'literatura', 'spatiu', 'pop', 'clasic', 'mondial', 'stiinta', 'cinema', 'muzica', 'animale', 'tech', 'olimpic', 'Europa', 'Asia', 'natura'] },
+  sv: { a: ['Kväll', 'Quiz', 'Utmaning', 'Turnering', 'Maraton', 'Battle', 'Duell', 'Arena', 'Klubb', 'Academy'], b: ['STEM', 'geo', 'historia', 'konst', 'sport', 'mat', 'litteratur', 'rymd', 'pop', 'klassiker', 'varld', 'vetenskap', 'film', 'musik', 'djur', 'tech', 'olympisk', 'Europa', 'Asien', 'natur'] },
+  ca: { a: ['Nit', 'Quiz', 'Repte', 'Torneig', 'Marato', 'Batalla', 'Duel', 'Arena', 'Club', 'Academia'], b: ['STEM', 'geo', 'historia', 'art', 'esport', 'culinaria', 'literatura', 'espai', 'pop', 'classic', 'mondial', 'ciencia', 'cinema', 'musica', 'animals', 'tech', 'olimpic', 'Europa', 'Asia', 'natura'] },
+}
+
+const themeTitle = (n) => {
+  const ai = n % 10
+  const bi = Math.floor(n / 10) % 20
+  return L(...LOCALES.map((loc) => {
+    const p = titleParts[loc]
+    return `${p.a[ai]} ${p.b[bi]} #${n}`
+  }))
+}
+
+const pickFrom = (arr, start, count, step) => {
+  const out = []
+  for (let i = 0; i < count && arr.length; i++) {
+    out.push(arr[(start + i * step) % arr.length])
+  }
+  return [...new Set(out)]
+}
 
 const themes = []
-for (let n = 1; n <= 200; n++) {
-  const chosen = []
-  for (let k = 0; k < 8; k++) {
-    chosen.push(packIds[(n * 3 + k * 7) % packIds.length])
-  }
-  // ensure unique packs in theme
-  const unique = [...new Set(chosen)]
-  while (unique.length < 8) {
-    const next = packIds[(unique.length * 11 + n) % packIds.length]
-    if (!unique.includes(next)) unique.push(next)
-    else unique.push(packIds[(unique.length + n + 13) % packIds.length])
-  }
-  const finalPacks = [...new Set(unique)].slice(0, 8)
-  while (finalPacks.length < 8) finalPacks.push(packIds[finalPacks.length % packIds.length])
+const usedSig = new Set()
 
+for (let n = 1; n <= THEME_COUNT; n++) {
+  // Rotate focus bucket so consecutive themes differ in domain mix
+  const order = ['geo', 'science', 'culture', 'life']
+  const focus = order[n % 4]
+  const secondary = order[(n + 1) % 4]
+  const tertiary = order[(n + 2) % 4]
+  let chosen = [
+    ...pickFrom(buckets[focus], n * 3, 3, 5),
+    ...pickFrom(buckets[secondary], n * 5, 3, 7),
+    ...pickFrom(buckets[tertiary], n * 7, 2, 11),
+  ]
+  chosen = [...new Set(chosen)]
+  let guard = 0
+  while (chosen.length < 8 && guard < 200) {
+    const id = packIds[(n * 13 + guard * 17) % packIds.length]
+    if (!chosen.includes(id)) chosen.push(id)
+    guard++
+  }
+  chosen = chosen.slice(0, 8)
+  const sig = chosen.slice().sort().join('|')
+  if (usedSig.has(sig)) {
+    // force uniqueness by swapping last pack
+    for (let k = 0; k < packIds.length; k++) {
+      const alt = [...chosen.slice(0, 7), packIds[(n + k) % packIds.length]]
+      const s2 = alt.slice().sort().join('|')
+      if (!usedSig.has(s2) && new Set(alt).size === 8) {
+        chosen = alt
+        break
+      }
+    }
+  }
+  usedSig.add(chosen.slice().sort().join('|'))
   themes.push({
     id: `theme-${String(n).padStart(3, '0')}`,
-    name: L(
-      `Tema ${n}`, `Theme ${n}`, `Tema ${n}`, `Theme ${n}`, `Thema ${n}`,
-      `Tema ${n}`, `Thema ${n}`, `Temat ${n}`, `Tema ${n}`, `Tema ${n}`, `Tema ${n}`,
-    ),
-    packs: finalPacks.slice(0, 8),
+    name: themeTitle(n),
+    packs: chosen,
   })
 }
 
@@ -864,4 +485,4 @@ const bank = { locales: LOCALES, diff: DIFF, packs, themes }
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
 fs.writeFileSync(OUT, JSON.stringify(bank))
 console.log(`wrote ${OUT}`)
-console.log(`packs=${packIds.length} themes=${themes.length} bytes=${fs.statSync(OUT).size}`)
+console.log(`packs=${packIds.length} themes=${themes.length} uniqueSigs=${usedSig.size} bytes=${fs.statSync(OUT).size}`)

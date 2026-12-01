@@ -20,8 +20,20 @@ export const ThemePickerScreen = () => {
   return (
     <div className="themes-screen animate-fade-in">
       <header className="themes-header">
-        <h1>{m.themes.title}</h1>
-        <p className="themes-sub">{m.themes.subtitle.replace('{n}', String(questionSets.length))}</p>
+        <div className="themes-header-bar">
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => dispatch({ type: 'SET_PHASE', phase: 'home' })}
+            aria-label={m.themes.back}
+          >
+            {m.themes.back}
+          </button>
+          <div className="themes-header-copy">
+            <h1>{m.themes.title}</h1>
+            <p className="themes-sub">{m.themes.subtitle.replace('{n}', String(questionSets.length))}</p>
+          </div>
+        </div>
         <label className="themes-search">
           <span className="sr-only">{m.themes.search}</span>
           <input
@@ -35,32 +47,35 @@ export const ThemePickerScreen = () => {
       </header>
 
       <div className="themes-grid" role="list" aria-label={m.themes.title}>
-        <div role="listitem">
+        <div role="listitem" className="theme-card-wrap">
           <button
             type="button"
             className="theme-card theme-card--random"
             onClick={() => dispatch({ type: 'SELECT_THEME', setId: 'random' })}
           >
+            <span className="theme-card-kicker">{m.themes.randomHint}</span>
             <span className="theme-card-name">{m.themes.random}</span>
-            <span className="theme-card-meta">{m.themes.randomHint}</span>
           </button>
         </div>
 
         {filtered.map((set) => (
-          <div key={set.id} role="listitem">
+          <div key={set.id} role="listitem" className="theme-card-wrap">
             <button
               type="button"
               className="theme-card"
               onClick={() => dispatch({ type: 'SELECT_THEME', setId: set.id })}
             >
-              <span className="theme-card-name">{set.name}</span>
-              <span className="theme-card-meta">
-                {set.categories.slice(0, 3).join(' · ')}
-                {set.categories.length > 3 ? '…' : ''}
+              <span className="theme-card-top">
+                <span className="theme-card-name">{set.name}</span>
+                <span className="theme-card-count">
+                  {set.categories.length} · {set.questions.length} {m.common.questions}
+                </span>
               </span>
-              <span className="theme-card-count">
-                {set.questions.length} {m.common.questions}
-              </span>
+              <ul className="theme-cats" aria-label={m.setup.categories}>
+                {set.categories.map((cat) => (
+                  <li key={cat} className="theme-cat">{cat}</li>
+                ))}
+              </ul>
             </button>
           </div>
         ))}
@@ -69,16 +84,6 @@ export const ThemePickerScreen = () => {
       {filtered.length === 0 && (
         <p className="themes-empty" role="status">{m.themes.empty}</p>
       )}
-
-      <div className="themes-actions">
-        <button
-          className="btn btn-secondary"
-          onClick={() => dispatch({ type: 'SET_PHASE', phase: 'home' })}
-          aria-label={m.themes.back}
-        >
-          {m.themes.back}
-        </button>
-      </div>
     </div>
   )
 }

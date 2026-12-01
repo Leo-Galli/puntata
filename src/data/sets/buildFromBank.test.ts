@@ -3,10 +3,14 @@ import { buildSetsForLocale, themeCount } from './buildFromBank.ts'
 import { validateBoardCoverage, validateQuestionSet } from '../validate.ts'
 
 describe('buildFromBank', () => {
-  it('builds 200 localized sets with full board coverage', () => {
-    expect(themeCount()).toBe(200)
+  it('builds distinct localized sets with full board coverage', () => {
+    expect(themeCount()).toBeGreaterThanOrEqual(300)
     const sets = buildSetsForLocale('en')
-    expect(sets).toHaveLength(200)
+    expect(sets).toHaveLength(themeCount())
+    const names = new Set(sets.map((s) => s.name))
+    expect(names.size).toBe(sets.length)
+    const catSigs = new Set(sets.map((s) => [...s.categories].sort().join('|')))
+    expect(catSigs.size).toBe(sets.length)
     const sample = sets[0]
     const shape = validateQuestionSet(sample)
     expect(shape.ok).toBe(true)

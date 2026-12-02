@@ -439,6 +439,12 @@ describe('persistence', () => {
     expect(load()).toBeNull()
   })
 
+  it('accepts themes phase in saved envelopes', () => {
+    const s = { ...setup({ teams: 0 }), phase: 'themes' as const }
+    save(s)
+    expect(load()?.phase).toBe('themes')
+  })
+
   it('exports a ranking CSV', () => {
     const ranking = computeRanking(setup({ teams: 2 }).teams)
     const csv = rankingToCsv(ranking)

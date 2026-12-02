@@ -14,6 +14,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const VALID_PHASES: ReadonlySet<string> = new Set<Phase>([
   'home',
+  'themes',
   'setup',
   'board',
   'question',

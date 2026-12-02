@@ -20,8 +20,8 @@ body {
   overflow-x: hidden;
   line-height: 1.45;
   background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 213, 74, 0.07), transparent 55%),
-    linear-gradient(180deg, var(--color-bg-deep), var(--color-bg) 45%, var(--color-stage));
+    linear-gradient(180deg, rgba(255, 213, 74, 0.05), transparent 28%),
+    linear-gradient(180deg, var(--color-bg-deep), var(--color-bg) 50%, var(--color-stage));
 }
 
 #root {
@@ -95,6 +95,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .btn-primary {
   background: var(--color-gold);
   color: #1a1200;
+  border: 1px solid var(--color-gold-dim);
 }
 
 .btn-primary:hover {
@@ -109,6 +110,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .btn-secondary:hover {
   border-color: var(--color-gold);
+  color: var(--color-gold);
   background: var(--color-surface-hover);
 }
 
@@ -242,57 +244,35 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   max-width: 28ch;
 }
 
-.home-github {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  padding: 8px 12px 8px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 650;
-  letter-spacing: 0.02em;
-  transition: border-color var(--duration-fast), color var(--duration-fast), background var(--duration-fast);
-}
-
-.home-github:hover,
-.home-github:focus-visible {
-  color: var(--color-text);
-  border-color: var(--color-gold);
-  background: rgba(255, 213, 74, 0.06);
-  outline: none;
-}
-
 .home-menu {
   display: flex;
   flex-direction: column;
   gap: 0;
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
 }
 
 .home-cue {
   display: grid;
-  grid-template-columns: 48px 1fr;
+  grid-template-columns: 48px 1fr auto;
   align-items: center;
   gap: 14px;
   width: 100%;
   min-height: 58px;
-  padding: 12px 4px;
+  padding: 12px 14px;
   text-align: left;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  transition: background var(--duration-fast), color var(--duration-fast);
+  border-left: 3px solid transparent;
+  transition: background var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
 }
 
 .home-cue:last-child { border-bottom: none; }
 
 .home-cue:hover,
 .home-cue:focus-visible {
-  background: rgba(255, 213, 74, 0.06);
+  background: rgba(255, 213, 74, 0.08);
+  border-left-color: var(--color-gold);
   outline: none;
 }
 
@@ -312,10 +292,43 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .home-cue--primary .home-cue-label { color: var(--color-gold); }
 .home-cue--primary .home-cue-idx { color: var(--color-gold); }
+.home-cue--primary { border-left-color: var(--color-gold); }
 
 .home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-top: 4px;
   color: var(--color-text-muted);
   font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.home-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color var(--duration-fast), color var(--duration-fast), background var(--duration-fast);
+}
+
+.home-github:hover,
+.home-github:focus-visible {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+  background: rgba(255, 213, 74, 0.06);
+  outline: none;
 }
 
 .home-lang {
@@ -355,7 +368,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   padding: 14px 16px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  background: linear-gradient(180deg, rgba(20, 56, 114, 0.35), rgba(10, 31, 69, 0.5));
+  background: var(--color-surface);
 }
 
 .setup-hint {
@@ -441,15 +454,16 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   font-size: clamp(0.7rem, 1.15vw, 1.05rem);
   text-align: center;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   padding: 10px 6px;
-  min-height: 52px;
+  min-height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-gold);
-  background: #0d2a5c;
+  background: var(--color-cell-header);
   border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
   border-radius: var(--radius-md);
   line-height: 1.2;
 }
@@ -459,7 +473,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   height: 100%;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-bright);
-  background: #13408a;
+  background: var(--color-cell);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -468,7 +482,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 
 .board-cell--active:hover,
 .board-cell--focused {
-  background: #1a529e;
+  background: var(--color-cell-hover);
   border-color: var(--color-gold);
 }
 
@@ -481,11 +495,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 }
 
 .board-cell--used {
-  background: linear-gradient(180deg, #152238, #0d1628);
-  opacity: 0.72;
+  background: #101a2c;
+  opacity: 0.7;
   cursor: default;
   border-color: color-mix(in srgb, var(--used-color, #445) 55%, #1a2438);
-  box-shadow: none;
 }
 
 .board-cell-used-mark {
@@ -541,12 +554,13 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   padding: 12px 14px 12px 18px;
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  border: 2px solid var(--color-border);
+  border: 1px solid var(--color-border);
   overflow: hidden;
 }
 
 .scoreboard-card--current {
   border-color: var(--team-color, var(--color-gold));
+  background: var(--color-surface-2);
 }
 
 .scoreboard-card-indicator {
@@ -990,6 +1004,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   padding: 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-border-bright);
   background: var(--color-surface);
   color: var(--color-text);
   min-height: 0;
@@ -999,6 +1014,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .theme-card:hover,
 .theme-card:focus-visible {
   border-color: var(--color-gold);
+  border-top-color: var(--color-gold);
   background: var(--color-surface-hover);
   outline: none;
 }
@@ -1011,6 +1027,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   min-height: 88px;
   padding: 18px 20px;
   border-color: var(--color-gold);
+  border-top-color: var(--color-gold);
   background: color-mix(in srgb, var(--color-gold) 10%, var(--color-surface));
 }
 
@@ -1064,9 +1081,9 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   min-height: 36px;
   padding: 0 10px;
   border-radius: var(--radius-sm);
-  background: #0a1a3a;
-  border: 1px solid rgba(180, 200, 240, 0.18);
-  color: #e8eefc;
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
   font-size: 0.78rem;
   font-weight: 650;
   line-height: 1.2;

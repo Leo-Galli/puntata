@@ -39,7 +39,10 @@ export const HomeScreen = () => {
   return (
     <div className="home-screen">
       <div className="home-stage">
-        <p className="home-eyebrow">in onda</p>
+        <p className="home-eyebrow">
+          <span className="home-live-dot" aria-hidden="true" />
+          in onda
+        </p>
         <h1 className="home-title">{m.home.title}</h1>
         <div className="home-rule" aria-hidden="true" />
         <p className="home-subtitle">{m.home.subtitle}</p>

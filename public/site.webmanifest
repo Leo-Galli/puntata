@@ -1,13 +1,13 @@
 {
-  "name": "Puntata — Quiz a squadre",
+  "name": "Puntata",
   "short_name": "Puntata",
-  "description": "Quiz a squadre offline stile Jeopardy da proiettare in classe o a eventi.",
+  "description": "Quiz a squadre da proiettare: tabellone a puntate, timer ed editor. Offline nel browser.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#040a18",
-  "theme_color": "#07112a",
+  "background_color": "#030814",
+  "theme_color": "#050d22",
   "lang": "it",
   "categories": ["education", "games", "entertainment"],
   "icons": [

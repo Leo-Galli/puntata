@@ -11,6 +11,8 @@
 html {
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 body {
@@ -19,9 +21,18 @@ body {
   min-height: 100dvh;
   overflow-x: hidden;
   line-height: 1.45;
-  background:
-    linear-gradient(180deg, rgba(255, 213, 74, 0.05), transparent 28%),
-    linear-gradient(180deg, var(--color-bg-deep), var(--color-bg) 50%, var(--color-stage));
+  background-color: var(--color-bg-deep);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(255, 213, 74, 0.09), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(20, 96, 196, 0.18), transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255, 255, 255, 0.012) 3px,
+      rgba(255, 255, 255, 0.012) 4px
+    ),
+    linear-gradient(180deg, var(--color-bg-deep), var(--color-bg) 42%, var(--color-stage));
 }
 
 #root {
@@ -35,6 +46,7 @@ h1, h2, h3, h4 {
   color: var(--color-text-heading);
   line-height: 1.15;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 button {
@@ -161,6 +173,10 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .home-live-dot { animation: none; opacity: 1; }
+  .board-cell--active:hover,
+  .board-cell--focused { transform: none; }
 }
 
 .live-region {
@@ -174,17 +190,19 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .overlay-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 15, 0.88);
+  background: rgba(2, 6, 15, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
   animation: fadeIn var(--duration-fast) var(--ease-out);
+  overscroll-behavior: contain;
 }
 
 .overlay-panel {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
   border-radius: var(--radius-lg);
   padding: 28px 32px;
   max-width: 640px;
@@ -192,86 +210,128 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   max-height: 85vh;
   overflow-y: auto;
   box-shadow: var(--shadow-card);
+  overscroll-behavior: contain;
 }
 
-/* ===== HOME — broadcast cue sheet ===== */
+/* ===== HOME — studio rundown ===== */
+@keyframes homeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
 .home-screen {
   flex: 1;
   min-height: 100dvh;
   display: grid;
   align-content: center;
   justify-items: stretch;
-  gap: clamp(22px, 4vh, 40px);
+  gap: clamp(20px, 3.6vh, 36px);
   padding: clamp(28px, 6vh, 64px) clamp(20px, 6vw, 72px);
-  max-width: 720px;
+  max-width: 680px;
   margin-inline: auto;
   width: 100%;
 }
 
+.home-stage,
+.home-lang,
+.home-menu,
+.home-footer {
+  animation: homeIn var(--duration-slow) var(--ease-out) both;
+}
+
+.home-lang { animation-delay: 60ms; }
+.home-menu { animation-delay: 120ms; }
+.home-footer { animation-delay: 180ms; }
+
 .home-stage {
   text-align: left;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 213, 74, 0.18);
 }
 
 .home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-bottom: 10px;
+  color: var(--color-gold);
+  margin-bottom: 14px;
+  padding: 5px 10px 5px 8px;
+  border: 1px solid rgba(255, 213, 74, 0.35);
+  background: rgba(255, 213, 74, 0.06);
+}
+
+.home-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-wrong);
+  animation: livePulse 1.4s ease-in-out infinite;
 }
 
 .home-title {
-  font-size: clamp(3.6rem, 12vw, 6.5rem);
+  font-size: clamp(3.8rem, 13vw, 6.8rem);
   font-weight: 800;
   color: var(--color-gold);
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
 }
 
 .home-rule {
-  width: 72px;
-  height: 3px;
-  margin: 16px 0 14px;
+  width: 56px;
+  height: 4px;
+  margin: 18px 0 14px;
   background: var(--color-gold);
 }
 
 .home-subtitle {
   color: var(--color-text-muted);
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
   font-weight: 500;
-  max-width: 28ch;
+  max-width: 26ch;
+  text-wrap: pretty;
 }
 
 .home-menu {
   display: flex;
   flex-direction: column;
   gap: 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(255, 213, 74, 0.28);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
 }
 
 .home-cue {
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 52px 1fr auto;
   align-items: center;
   gap: 14px;
   width: 100%;
-  min-height: 58px;
-  padding: 12px 14px;
+  min-height: 60px;
+  padding: 13px 16px;
   text-align: left;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   border-left: 3px solid transparent;
-  transition: background var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .home-cue:last-child { border-bottom: none; }
 
 .home-cue:hover,
 .home-cue:focus-visible {
-  background: rgba(255, 213, 74, 0.08);
+  background: rgba(255, 213, 74, 0.09);
   border-left-color: var(--color-gold);
   outline: none;
 }
@@ -279,20 +339,25 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
 .home-cue-idx {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 
 .home-cue-label {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.22rem;
+  letter-spacing: -0.01em;
 }
 
 .home-cue--primary .home-cue-label { color: var(--color-gold); }
 .home-cue--primary .home-cue-idx { color: var(--color-gold); }
-.home-cue--primary { border-left-color: var(--color-gold); }
+.home-cue--primary {
+  border-left-color: var(--color-gold);
+  background: rgba(255, 213, 74, 0.05);
+}
 
 .home-footer {
   display: flex;
@@ -300,55 +365,63 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
-  padding-top: 4px;
+  padding-top: 2px;
   color: var(--color-text-muted);
-  font-size: 0.9rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.88rem;
 }
 
 .home-github {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 11px;
+  padding: 7px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: border-color var(--duration-fast), color var(--duration-fast), background var(--duration-fast);
+  transition:
+    border-color var(--duration-fast),
+    color var(--duration-fast),
+    background var(--duration-fast);
 }
 
 .home-github:hover,
 .home-github:focus-visible {
   color: var(--color-gold);
   border-color: var(--color-gold);
-  background: rgba(255, 213, 74, 0.06);
+  background: rgba(255, 213, 74, 0.07);
   outline: none;
 }
 
 .home-lang {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   flex-wrap: wrap;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(3, 8, 20, 0.35);
 }
 
 .home-lang button {
-  min-width: 40px;
-  padding: 6px 8px;
+  min-width: 38px;
+  padding: 6px 7px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
   color: var(--color-text-muted);
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  transition: border-color var(--duration-fast), color var(--duration-fast), background var(--duration-fast);
+  letter-spacing: 0.07em;
+  transition:
+    border-color var(--duration-fast),
+    color var(--duration-fast),
+    background var(--duration-fast);
 }
 
 .home-lang button:hover {
@@ -454,14 +527,16 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   font-size: clamp(0.7rem, 1.15vw, 1.05rem);
   text-align: center;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   padding: 10px 6px;
   min-height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-gold);
-  background: var(--color-cell-header);
+  background:
+    linear-gradient(180deg, rgba(255, 213, 74, 0.08), transparent 60%),
+    var(--color-cell-header);
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-gold);
   border-radius: var(--radius-md);
@@ -472,18 +547,26 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   min-height: var(--cell-min-h);
   height: 100%;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-bright);
-  background: var(--color-cell);
+  border: 1px solid color-mix(in srgb, var(--color-border-bright) 80%, #fff 12%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 42%),
+    var(--color-cell);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background var(--duration-fast), border-color var(--duration-fast);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .board-cell--active:hover,
 .board-cell--focused {
-  background: var(--color-cell-hover);
+  background:
+    linear-gradient(180deg, rgba(255, 213, 74, 0.12), transparent 50%),
+    var(--color-cell-hover);
   border-color: var(--color-gold);
+  transform: translateY(-1px);
 }
 
 .board-cell-value {
@@ -492,6 +575,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   font-size: clamp(1.75rem, 4.2vw, 3.2rem);
   color: var(--color-gold);
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
 
 .board-cell--used {
@@ -553,14 +638,18 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   min-width: 118px;
   padding: 12px 14px 12px 18px;
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
+    var(--color-surface);
   border: 1px solid var(--color-border);
   overflow: hidden;
 }
 
 .scoreboard-card--current {
   border-color: var(--team-color, var(--color-gold));
-  background: var(--color-surface-2);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--team-color, var(--color-gold)) 12%, transparent), transparent 55%),
+    var(--color-surface-2);
 }
 
 .scoreboard-card-indicator {
@@ -583,6 +672,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-weight: 800;
   color: var(--color-gold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .scoreboard-score--up { color: var(--color-correct); }
@@ -946,7 +1037,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   top: 0;
   z-index: 5;
   padding: 10px 0 12px;
-  background: var(--color-bg);
+  background:
+    linear-gradient(180deg, var(--color-bg-deep) 55%, transparent);
 }
 
 .themes-header-bar {
@@ -1004,11 +1096,16 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   padding: 14px;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
+  border-left: 3px solid color-mix(in srgb, var(--color-gold) 45%, var(--color-border));
   border-top: 3px solid var(--color-border-bright);
-  background: var(--color-surface);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%),
+    var(--color-surface);
   color: var(--color-text);
   min-height: 0;
-  transition: border-color var(--duration-fast), background var(--duration-fast);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
 }
 
 .theme-card:hover,

@@ -4,57 +4,57 @@ const META: Record<Locale, { title: string, description: string }> = {
   it: {
     title: 'Puntata — Quiz a squadre da proiettare',
     description:
-      'Puntata è un quiz a squadre offline stile Jeopardy: tabellone 100–500, 11 lingue, temi curati, host-driven. Perfetto da proiettare in classe o a eventi.',
+      'Quiz a squadre con tabellone a puntate 100–500, timer, rubate ed editor. Offline nel browser, 11 lingue. Per la classe e le serate.',
   },
   en: {
-    title: 'Puntata — Team quiz for the classroom',
+    title: 'Puntata — Team quiz for the projector',
     description:
-      'Puntata is an offline Jeopardy-style team quiz: 100–500 board, 11 languages, curated themes, host-driven. Project it in class or at events.',
+      'Team quiz with a 100–500 stake board, timer, steals, and a question editor. Offline in the browser, 11 languages.',
   },
   es: {
     title: 'Puntata — Quiz por equipos para proyectar',
     description:
-      'Puntata es un quiz por equipos offline al estilo Jeopardy: tablero 100–500, 11 idiomas, temas curados. Ideal para proyectar en clase.',
+      'Quiz por equipos con tablero de apuestas 100–500, temporizador, robos y editor. Offline en el navegador, 11 idiomas.',
   },
   fr: {
     title: 'Puntata — Quiz en équipes à projeter',
     description:
-      'Puntata est un quiz d’équipes hors ligne façon Jeopardy : plateau 100–500, 11 langues, thèmes soignés. À projeter en classe.',
+      'Quiz en équipes avec plateau de mises 100–500, chrono, vols et éditeur. Hors ligne dans le navigateur, 11 langues.',
   },
   de: {
     title: 'Puntata — Team-Quiz für den Projektor',
     description:
-      'Puntata ist ein Offline-Teamquiz im Jeopardy-Stil: Brett 100–500, 11 Sprachen, kuratierte Themen. Ideal für den Unterricht.',
+      'Team-Quiz mit Einsatzbrett 100–500, Timer, Diebstahl und Editor. Offline im Browser, 11 Sprachen.',
   },
   pt: {
     title: 'Puntata — Quiz em equipas para projetar',
     description:
-      'Puntata é um quiz em equipas offline estilo Jeopardy: tabuleiro 100–500, 11 idiomas, temas curados. Ideal para projetar na sala.',
+      'Quiz em equipas com tabuleiro de apostas 100–500, temporizador, roubos e editor. Offline no browser, 11 idiomas.',
   },
   nl: {
     title: 'Puntata — Teamquiz om te projecteren',
     description:
-      'Puntata is een offline teamquiz in Jeopardy-stijl: bord 100–500, 11 talen, samengestelde thema’s. Ideaal voor in de klas.',
+      'Teamquiz met inzetbord 100–500, timer, stelen en editor. Offline in de browser, 11 talen.',
   },
   pl: {
     title: 'Puntata — Quiz drużynowy do projekcji',
     description:
-      'Puntata to offline’owy quiz drużynowy w stylu Jeopardy: plansza 100–500, 11 języków, wyselekcjonowane tematy. Idealny do klasy.',
+      'Quiz drużynowy z planszą stawek 100–500, timerem, kradzieżą i edytorem. Offline w przeglądarce, 11 języków.',
   },
   ro: {
     title: 'Puntata — Quiz pe echipe de proiectat',
     description:
-      'Puntata este un quiz pe echipe offline în stil Jeopardy: tablă 100–500, 11 limbi, teme curate. Ideal de proiectat la clasă.',
+      'Quiz pe echipe cu tablă de mize 100–500, cronometru, furturi și editor. Offline în browser, 11 limbi.',
   },
   sv: {
     title: 'Puntata — Lagquiz att projicera',
     description:
-      'Puntata är ett offline-lagquiz i Jeopardy-stil: bräde 100–500, 11 språk, utvalda teman. Perfekt att projicera i klassrummet.',
+      'Lagquiz med insatstavla 100–500, timer, stöld och editor. Offline i webbläsaren, 11 språk.',
   },
   ca: {
     title: 'Puntata — Quiz per equips per projectar',
     description:
-      'Puntata és un quiz per equips offline a l’estil Jeopardy: tauler 100–500, 11 llengües, temes curats. Ideal per projectar a classe.',
+      'Quiz per equips amb tauler d’apostes 100–500, temporitzador, robatoris i editor. Offline al navegador, 11 llengües.',
   },
 }
 

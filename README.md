@@ -2,7 +2,7 @@
 
 <a href="https://github.com/Leo-Galli/puntata"><img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:040b1a,45:0b2250,100:12306a&text=Puntata&fontColor=ffd54a&fontSize=64&fontAlignY=45&animation=twinkling" alt="Puntata" width="100%" /></a>
 
-<img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=500&size=16&color=FFD54A&center=true&vCenter=true&width=620&height=34&duration=2800&pause=1200&lines=Quiz+a+squadre+da+proiettare;Categorie.+Puntate+100-500.+Host+driven;11+lingue.+Temi+curati.+Offline-first;Seleziona.+Conferma.+%2Bpunti+o+-punti." alt="Quiz a squadre da proiettare" />
+<img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=500&size=16&color=FFD54A&center=true&vCenter=true&width=620&height=34&duration=2800&pause=1200&lines=Quiz+a+squadre+da+proiettare;Tabellone+100-500.+Timer.+Rubate;11+lingue.+Offline+nel+browser;Seleziona.+Conferma.+%2Bpunti+o+-punti." alt="Quiz a squadre da proiettare" />
 
 <p>
   <a href="https://github.com/Leo-Galli/puntata"><img src="https://skillicons.dev/icons?i=react,ts,vite,vitest,css,html,github&theme=dark" alt="React, TypeScript, Vite, Vitest, CSS, HTML, GitHub" /></a>
@@ -22,7 +22,7 @@
 
 <br/>
 
-Puntata is an offline-first team quiz for the classroom or stage: Jeopardy-style board, bets from 100 to 500, host-driven flow, Italian UI by default, and curated themes in 11 languages. No ads. No account. No backend.
+Puntata is a team quiz for the classroom or stage. Stake board from 100 to 500, Italian UI by default, themes in 11 languages. Runs offline in the browser. No ads, no account, no backend.
 
 <img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:040b1a,35:3d8af0,70:ffd54a,100:040b1a" width="100%" alt="" />
 
@@ -60,9 +60,9 @@ Puntata is an offline-first team quiz for the classroom or stage: Jeopardy-style
 <p align="center"><img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=18&color=FFD54A&center=true&vCenter=true&width=420&height=40&duration=1&pause=1000000&letterSpacing=6px&lines=FEATURES" alt="Features" /></p>
 
 - Projected TV board: midnight navy + amber gold
-- 200 curated themes (8 categories x 5 values = 40 questions)
+- 200 themes (8 categories x 5 values = 40 questions each)
 - Select answer, then confirm: correct = +stake, wrong = -stake (can go negative)
-- 11 curated UI + question locales
+- 11 UI + question locales
 - Optional steal, double bet, free choice
 - Timer off by default; host can enable 10-120s
 - In-app editor: create / import / export JSON sets

@@ -47,7 +47,7 @@ export const ThemePickerScreen = () => {
       </header>
 
       <div className="themes-grid" role="list" aria-label={m.themes.title}>
-        <div role="listitem" className="theme-card-wrap">
+        <div role="listitem" className="theme-card-wrap theme-card-wrap--banner">
           <button
             type="button"
             className="theme-card theme-card--random"
@@ -73,7 +73,9 @@ export const ThemePickerScreen = () => {
               </span>
               <ul className="theme-cats" aria-label={m.setup.categories}>
                 {set.categories.map((cat) => (
-                  <li key={cat} className="theme-cat">{cat}</li>
+                  <li key={cat} className="theme-cat" title={cat}>
+                    <span className="theme-cat-text">{cat}</span>
+                  </li>
                 ))}
               </ul>
             </button>

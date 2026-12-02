@@ -166,7 +166,9 @@ export const SetupScreen = () => {
         {selectedSet && (
           <ul className="theme-cats setup-theme-cats" aria-label={m.setup.categories}>
             {selectedSet.categories.map((cat) => (
-              <li key={cat} className="theme-cat">{cat}</li>
+              <li key={cat} className="theme-cat" title={cat}>
+                <span className="theme-cat-text">{cat}</span>
+              </li>
             ))}
           </ul>
         )}

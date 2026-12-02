@@ -1,6 +1,7 @@
 import { useGameStore } from '../hooks/useGameStore.ts'
 import { useI18n } from '../i18n/I18nContext.tsx'
-import { LOCALES, LOCALE_LABELS, type Locale } from '../i18n/index.ts'
+import { LOCALES, type Locale } from '../i18n/index.ts'
+import type { Phase } from '../game/types.ts'
 
 export const HomeScreen = () => {
   const { state, dispatch } = useGameStore()
@@ -12,10 +13,24 @@ export const HomeScreen = () => {
     state.teams.length > 0 &&
     Object.keys(state.board).length > 0
 
+  const menu: { label: string, phase: Phase, primary?: boolean }[] = [
+    { label: m.home.newGame, phase: 'themes', primary: true },
+  ]
+  if (canContinue && state.previousPhase) {
+    menu.push({ label: m.home.continue, phase: state.previousPhase })
+  }
+  menu.push(
+    { label: m.home.editor, phase: 'editor' },
+    { label: m.home.settings, phase: 'settings' },
+    { label: m.home.rules, phase: 'rules' },
+  )
+
   return (
     <div className="home-screen">
-      <div className="home-logo">
+      <div className="home-stage">
+        <p className="home-eyebrow">in onda</p>
         <h1 className="home-title">{m.home.title}</h1>
+        <div className="home-rule" aria-hidden="true" />
         <p className="home-subtitle">{m.home.subtitle}</p>
       </div>
 
@@ -25,55 +40,27 @@ export const HomeScreen = () => {
             key={code}
             type="button"
             aria-pressed={locale === code}
+            aria-label={code.toUpperCase()}
             onClick={() => setLocale(code as Locale)}
           >
-            {LOCALE_LABELS[code]}
+            {code.toUpperCase()}
           </button>
         ))}
       </div>
 
       <nav className="home-menu" aria-label={m.home.title}>
-        <button
-          className="btn btn-primary home-btn"
-          onClick={() => dispatch({ type: 'SET_PHASE', phase: 'themes' })}
-          aria-label={m.home.newGame}
-        >
-          {m.home.newGame}
-        </button>
-
-        {canContinue && (
+        {menu.map((item, i) => (
           <button
-            className="btn btn-secondary home-btn"
-            onClick={() => dispatch({ type: 'SET_PHASE', phase: state.previousPhase ?? 'board' })}
-            aria-label={m.home.continue}
+            key={`${item.phase}-${item.label}`}
+            type="button"
+            className={`home-cue ${item.primary ? 'home-cue--primary' : ''}`}
+            onClick={() => dispatch({ type: 'SET_PHASE', phase: item.phase })}
+            aria-label={item.label}
           >
-            {m.home.continue}
+            <span className="home-cue-idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span className="home-cue-label">{item.label}</span>
           </button>
-        )}
-
-        <button
-          className="btn btn-secondary home-btn"
-          onClick={() => dispatch({ type: 'SET_PHASE', phase: 'editor' })}
-          aria-label={m.home.editor}
-        >
-          {m.home.editor}
-        </button>
-
-        <button
-          className="btn btn-secondary home-btn"
-          onClick={() => dispatch({ type: 'SET_PHASE', phase: 'settings' })}
-          aria-label={m.home.settings}
-        >
-          {m.home.settings}
-        </button>
-
-        <button
-          className="btn btn-secondary home-btn"
-          onClick={() => dispatch({ type: 'SET_PHASE', phase: 'rules' })}
-          aria-label={m.home.rules}
-        >
-          {m.home.rules}
-        </button>
+        ))}
       </nav>
 
       <footer className="home-footer">

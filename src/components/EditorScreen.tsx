@@ -158,10 +158,13 @@ export const EditorScreen = () => {
         )}
 
         <div className="editor-field">
-          <label>Nome del set</label>
+          <label htmlFor="editor-set-name">Nome del set</label>
           <input
+            id="editor-set-name"
             value={editingSet.name}
             onChange={(e) => setEditingSet({ ...editingSet, name: e.target.value })}
+            spellCheck={false}
+            autoComplete="off"
           />
         </div>
 
@@ -265,14 +268,14 @@ export const EditorScreen = () => {
         <div className="editor-set-list">
           {customSets.map((set) => (
             <div key={set.id} className="editor-set-row">
-              <div>
+              <div className="editor-set-meta">
                 <strong>{set.name}</strong>
-                <small> - {set.categories.length} categorie, {set.questions.length} domande</small>
+                <small>{set.categories.length} categorie · {set.questions.length} domande</small>
               </div>
               <div className="editor-set-actions">
-                <button className="btn btn-sm btn-secondary" onClick={() => handleEditSet(set)}>Modifica</button>
-                <button className="btn btn-sm btn-secondary" onClick={() => handleExport(set)}>Esporta</button>
-                <button className="btn btn-sm btn-danger" onClick={() => handleDeleteSet(set.id)}>Elimina</button>
+                <button type="button" className="btn btn-sm btn-secondary" onClick={() => handleEditSet(set)}>Modifica</button>
+                <button type="button" className="btn btn-sm btn-secondary" onClick={() => handleExport(set)}>Esporta</button>
+                <button type="button" className="btn btn-sm btn-danger" onClick={() => handleDeleteSet(set.id)}>Elimina</button>
               </div>
             </div>
           ))}

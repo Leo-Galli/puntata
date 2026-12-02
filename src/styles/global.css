@@ -242,6 +242,31 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   max-width: 28ch;
 }
 
+.home-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 8px 12px 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  transition: border-color var(--duration-fast), color var(--duration-fast), background var(--duration-fast);
+}
+
+.home-github:hover,
+.home-github:focus-visible {
+  color: var(--color-text);
+  border-color: var(--color-gold);
+  background: rgba(255, 213, 74, 0.06);
+  outline: none;
+}
+
 .home-menu {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,7 @@
-import { createContext, useContext, useMemo, useState, useCallback, type ReactNode } from 'react'
+import { createContext, useContext, useMemo, useState, useCallback, useEffect, type ReactNode } from 'react'
 import { createElement } from 'react'
 import { getMessages, isLocale, type Locale, type Messages } from './index.ts'
+import { applyDocumentMeta } from '../seo/documentMeta.ts'
 
 const STORAGE_KEY = 'puntata-locale'
 
@@ -30,8 +31,11 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next)
     localStorage.setItem(STORAGE_KEY, next)
-    document.documentElement.lang = next
   }, [])
+
+  useEffect(() => {
+    applyDocumentMeta(locale)
+  }, [locale])
 
   const value = useMemo(
     () => ({ locale, setLocale, m: getMessages(locale) }),

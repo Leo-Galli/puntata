@@ -2,12 +2,145 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Puntata</title>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07112a" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>Puntata — Quiz a squadre da proiettare</title>
+    <meta
+      name="description"
+      content="Puntata è un quiz a squadre offline stile Jeopardy: tabellone 100–500, 11 lingue, temi curati, host-driven. Perfetto da proiettare in classe o a eventi. Nessun account, nessun server."
+    />
+    <meta
+      name="keywords"
+      content="puntata, quiz a squadre, jeopardy, quiz scuola, quiz proiettore, team quiz, cultura generale, offline, italiano"
+    />
+    <meta name="author" content="Leonardo Galli" />
+    <meta name="creator" content="Leonardo Galli" />
+    <meta name="publisher" content="Leonardo Galli" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="application-name" content="Puntata" />
+    <meta name="apple-mobile-web-app-title" content="Puntata" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Update SITE_URL if the production domain changes -->
+    <link rel="canonical" href="https://puntata.vercel.app/" />
+    <link rel="alternate" hreflang="it" href="https://puntata.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://puntata.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://puntata.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Puntata" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:url" content="https://puntata.vercel.app/" />
+    <meta property="og:title" content="Puntata — Quiz a squadre da proiettare" />
+    <meta
+      property="og:description"
+      content="Quiz a squadre offline stile Jeopardy: tabellone 100–500, 11 lingue, temi curati. Proiettalo in classe. Nessun account."
+    />
+    <meta property="og:image" content="https://puntata.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="Tabellone di Puntata, quiz a squadre" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Puntata — Quiz a squadre da proiettare" />
+    <meta
+      name="twitter:description"
+      content="Quiz a squadre offline stile Jeopardy: tabellone 100–500, 11 lingue, temi curati. Proiettalo in classe."
+    />
+    <meta name="twitter:image" content="https://puntata.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Tabellone di Puntata, quiz a squadre" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://puntata.vercel.app/#website",
+            "url": "https://puntata.vercel.app/",
+            "name": "Puntata",
+            "description": "Quiz a squadre offline stile Jeopardy da proiettare in classe o a eventi.",
+            "inLanguage": ["it", "en", "es", "fr", "de", "pt", "nl", "pl", "ro", "sv", "ca"],
+            "publisher": {
+              "@id": "https://puntata.vercel.app/#author"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://puntata.vercel.app/#app",
+            "name": "Puntata",
+            "url": "https://puntata.vercel.app/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "inLanguage": ["it", "en", "es", "fr", "de", "pt", "nl", "pl", "ro", "sv", "ca"],
+            "description": "Quiz a squadre con tabellone Jeopardy (puntate 100–500), temi curati, rubata opzionale, timer e editor domande. Offline-first, senza account.",
+            "screenshot": "https://puntata.vercel.app/og-image.png",
+            "image": "https://puntata.vercel.app/og-image.png",
+            "author": {
+              "@id": "https://puntata.vercel.app/#author"
+            },
+            "license": "https://opensource.org/licenses/MIT",
+            "codeRepository": "https://github.com/Leo-Galli/puntata"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://puntata.vercel.app/#author",
+            "name": "Leonardo Galli",
+            "url": "https://github.com/Leo-Galli"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://github.com/Leo-Galli/puntata",
+            "name": "puntata",
+            "codeRepository": "https://github.com/Leo-Galli/puntata",
+            "programmingLanguage": ["TypeScript", "React"],
+            "runtimePlatform": "Web",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@id": "https://puntata.vercel.app/#author"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #f0f4fc; background: #07112a">
+        <h1>Puntata</h1>
+        <p>
+          Quiz a squadre offline stile Jeopardy da proiettare in classe. Abilita JavaScript per avviare l'app.
+        </p>
+        <p>
+          Codice open source su
+          <a href="https://github.com/Leo-Galli/puntata" style="color: #ffd54a">GitHub</a>.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
